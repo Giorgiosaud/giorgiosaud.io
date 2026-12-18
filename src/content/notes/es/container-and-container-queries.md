@@ -2,7 +2,7 @@
 draft: false
 selfHealing: CQX001
 starred: true
-title: "Contenedor y @container: Guía completa para tu proyecto"
+title: "container y @container: cómo uso las container queries"
 description: Aquí explico cómo utilicé la consulta @container en el rediseño de mi notebook
 publishDate: 2025-07-22T19:15:00.000Z
 category: development

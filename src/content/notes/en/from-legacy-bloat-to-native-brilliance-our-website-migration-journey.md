@@ -1,7 +1,7 @@
 ---
 draft: false
 selfHealing: FLBTNB
-title: "Website Migration: A Success Story Unveiled"
+title: "How I Migrated My Site from Legacy Bloat to Native Web Standards"
 description: Discover my journey of migrating to modern web standards, overcoming challenges, and achieving a faster, more accessible website.
 image:
   src: from-legacy-bloat-to-native-brilliance-our-website-migration-journey_fuemvo
@@ -20,12 +20,12 @@ date: 2025-08-31T04:14:38.000Z
 cover: ../../../assets/images/from-legacy-bloat-to-native-brilliance-our-website-migration-journey_fuemvo.webp
 coverAlt: "Transforming My Website: A Migration Success Story"
 linkedinCopy: |
-  Fellow devs — I migrated my personal site from a bloated legacy stack to modern native web standards and documented every decision. Faster, more accessible, smaller bundle, less JavaScript. The journey had more gotchas than I expected and I share all of them. Sign in and tell me what your current migration pain point is or what you have already conquered.
+  Dear notebook haha, nah, let's get to the point: today I want to write about migrating my site from legacy bloat to native web standards. I documented every decision. Faster, more accessible, smaller bundle, less JavaScript. The journey had more gotchas than I expected and I share all of them. Sign in and tell me what your current migration pain point is or what you have already conquered.
   Read more: https://www.giorgiosaud.io/notebook/FLBTNB
   
   #WebDev #FrontEnd #Migration #Performance #Evolution #BloatNoBueno #NativeOrNative
 twitterCopy: |
-  Fellow devs — migrated from legacy bloat to native web standards. Faster, leaner, fewer regrets. Sign in and comment: https://www.giorgiosaud.io/notebook/FLBTNB #WebDev #BloatNoBueno #NativeOrNative
+  Dear notebook haha, nah, let's get to the point: migrated from legacy bloat to native web standards. Faster, leaner, fewer regrets. Sign in and comment: https://www.giorgiosaud.io/notebook/FLBTNB #WebDev #BloatNoBueno #NativeOrNative
 ---
 
 Over the past year, I embarked on a mission that many developers know but often dread: refactoring my web application. The project, this notebook and portal in the developers knowledge sector, was weighed down by months of accumulated technical debt, heavy frameworks, and a lot of refactors that led me to make the final one. My goal was clear: migrate to modern, native CSS and HTML features to build a faster, more maintainable, and highly accessible platform for the future.

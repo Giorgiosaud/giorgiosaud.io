@@ -19,13 +19,13 @@ tags:
   - dependencies
   - "2026"
 linkedinCopy: |
-  Fellow devs — pnpm 11 turned on a 24-hour quarantine for new package versions by default, and it fooled me twice in one afternoon. First, pnpm outdated reported versions as "latest" that were already a release behind — it hides anything still in quarantine, without saying so. Second, when I forced the newer version, pnpm silently wrote sixteen bypass entries into pnpm-workspace.yaml, one per transitive dependency. A routine bump had just punched sixteen holes in a supply-chain guard. I wrote up how to see the real latest, how to spot the bypass in a diff, and when an exception is actually justified. Sign in and tell me whether your team keeps the quarantine on.
+  Dear notebook haha, nah, let's get to the point: today I want to write about pnpm 11's release-age quarantine. It turned on a 24-hour quarantine for new package versions by default, and it fooled me twice in one afternoon. First, pnpm outdated reported versions as "latest" that were already a release behind — it hides anything still in quarantine, without saying so. Second, when I forced the newer version, pnpm silently wrote sixteen bypass entries into pnpm-workspace.yaml, one per transitive dependency. A routine bump had just punched sixteen holes in a supply-chain guard. I wrote up how to see the real latest, how to spot the bypass in a diff, and when an exception is actually justified. Sign in and tell me whether your team keeps the quarantine on.
   Read more: https://www.giorgiosaud.io/notebook/pnpm11
 
   #pnpm #SupplyChainSecurity #NodeJS #WebDev #DevOps #WaitADay #QuarantineIsAFeature
 
 twitterCopy: |
-  Fellow devs — pnpm 11: `pnpm outdated` hides versions under 24h old, and forcing one writes bypass entries into pnpm-workspace.yaml. Check your diff. Sign in and comment: https://www.giorgiosaud.io/notebook/pnpm11 #pnpm #QuarantineIsAFeature
+  Dear notebook haha, nah, let's get to the point: pnpm 11: `pnpm outdated` hides versions under 24h old, and forcing one writes bypass entries into pnpm-workspace.yaml. Check your diff. Sign in and comment: https://www.giorgiosaud.io/notebook/pnpm11 #pnpm #QuarantineIsAFeature
 ---
 
 I was doing a routine dependency bump on a project and two things looked like bugs.

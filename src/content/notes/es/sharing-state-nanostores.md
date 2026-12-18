@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 slug: compartiendo-estado-nanostores
 title: "Compartiendo Estado Entre Frameworks con Nanostores"
 description: "Aprende a compartir estado reactivo entre componentes React, Vue y Svelte en la Arquitectura de Islas de Astro usando Nanostores - un gestor de estado diminuto y agnóstico de framework."

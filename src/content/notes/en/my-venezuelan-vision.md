@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Re-platforming Venezuela: A Solution Architect's Perspective"
-selfHealing: "000008"
+selfHealing: rpltfr
 description: "Prioritizing automation processes in Venezuela's core industries—Oil, Mining, and Tourism—during the new age of investment."
 publishDate: 2026-01-10T08:00:00.000Z
 category: strategy
@@ -20,12 +20,12 @@ tags:
 cover: ../../../assets/images/Venezuela.png
 coverAlt: Abstract visualization of industrial automation in Venezuelan landscape
 linkedinCopy: |
-  Fellow devs with a broader perspective — I applied solution architecture thinking to Venezuela's industrial future. Automation in oil, mining, and tourism as priority vectors during a new investment cycle. This is the kind of systems thinking that rarely gets applied to national-scale problems and I think it should. Sign in and tell me how you think about technology and society at scale.
-  Read more: https://www.giorgiosaud.io/notebook/000008
+  Dear notebook haha, nah, let's get to the point: today I want to write about re-platforming Venezuela. I applied solution architecture thinking to Venezuela's industrial future. Automation in oil, mining, and tourism as priority vectors during a new investment cycle. This is the kind of systems thinking that rarely gets applied to national-scale problems and I think it should. Sign in and tell me how you think about technology and society at scale.
+  Read more: https://www.giorgiosaud.io/notebook/rpltfr
   
   #Venezuela #DigitalTransformation #Automation #SolutionArchitecture #IndustrialStrategy #ArchitectingANation #OilButMakeItDigital
 twitterCopy: |
-  Fellow devs — applying solution architecture to Venezuela's industrial recovery. Automation, strategy, and systems thinking at national scale. Sign in and comment: https://www.giorgiosaud.io/notebook/000008 #Venezuela #ArchitectingANation
+  Dear notebook haha, nah, let's get to the point: applying solution architecture to Venezuela's industrial recovery. Automation, strategy, and systems thinking at national scale. Sign in and comment: https://www.giorgiosaud.io/notebook/rpltfr #Venezuela #ArchitectingANation
 ---
 
 When we talk about the recovery of a nation, especially one with the industrial weight of Venezuela, we are not just talking about repairing machinery or opening wells. We are entering an age of investment where the challenge isn't just "bringing it back," but "bringing it forward."

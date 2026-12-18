@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Implementing llms.txt: Make Your Site AI-Friendly"
+title: "How I Implemented llms.txt in Astro"
 description: "Learn the llms.txt standard for providing structured content to AI crawlers. Implement llms.txt and per-page .md endpoints for LLM-optimized content access."
 publishDate: 2026-01-02
 cover: ../../../assets/images/llms-txt-implementation.png
@@ -18,12 +18,12 @@ tags:
   - seo
   - astro
 linkedinCopy: |
-  Fellow devs — llms.txt is a simple standard that makes your site legible to AI crawlers and language models. I implemented it in Astro with per-page .md endpoints and the setup is lighter than you think. If you want your content to be properly indexed and cited by AI tools, this is the right move. Sign in and tell me if you have added llms.txt to your sites yet.
+  Dear notebook haha, nah, let's get to the point: today I want to write about llms.txt in Astro. It's a simple standard that makes your site legible to AI crawlers and language models. I implemented it in Astro with per-page .md endpoints and the setup is lighter than you think. If you want your content to be properly indexed and cited by AI tools, this is the right move. Sign in and tell me if you have added llms.txt to your sites yet.
   Read more: https://www.giorgiosaud.io/notebook/llmstx
   
   #AI #SEO #Astro #WebDev #LLMs #RobotsButFriendly #AIReadableOrInvisible
 twitterCopy: |
-  Fellow devs — llms.txt: make your site readable by AI crawlers. Implemented in Astro in an afternoon. Sign in and comment: https://www.giorgiosaud.io/notebook/llmstx #AI #SEO #AIReadableOrInvisible
+  Dear notebook haha, nah, let's get to the point: llms.txt: make your site readable by AI crawlers. Implemented in Astro in an afternoon. Sign in and comment: https://www.giorgiosaud.io/notebook/llmstx #AI #SEO #AIReadableOrInvisible
 ---
 
 So you've probably noticed that AI assistants are increasingly used to look things up on the web. The problem is that HTML pages are noisy — navigation, footers, cookie banners, ads — and LLMs have to work harder to extract the actual content.

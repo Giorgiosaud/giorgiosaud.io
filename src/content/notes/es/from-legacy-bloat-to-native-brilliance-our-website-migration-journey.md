@@ -1,7 +1,7 @@
 ---
 draft: false
 selfHealing: FLBTNB
-title: "Transformación Web: De Código Legado a Innovación"
+title: "Cómo migré mi sitio de código legado a estándares web nativos"
 description: Descubre cómo transformé mi aplicación web de código legado a innovaciones nativas, mejorando rendimiento y accesibilidad en el proceso.
 publishDate: 2025-07-13
 category: frontend

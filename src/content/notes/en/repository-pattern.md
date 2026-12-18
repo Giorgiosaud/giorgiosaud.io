@@ -19,12 +19,12 @@ tags:
 coverAlt: Repository pattern in frontend
 cover: ../../../assets/images/repository_pattern.webp
 linkedinCopy: |
-  Fellow devs — the Repository pattern has two sides in a Next.js 15 App Router project: a server layer (Drizzle ORM) and a client layer (fetch). Add React Query on top and you get a data stack where every layer knows its job and nothing else. I rewrote my original post with real TypeScript examples for each layer and the same STAR-D principles that made the pattern click the first time. Sign in and tell me if you are using it.
+  Dear notebook haha, nah, let's get to the point: today I want to write about the Repository pattern in a Next.js 15 frontend. It has two sides in a Next.js 15 App Router project: a server layer (Drizzle ORM) and a client layer (fetch). Add React Query on top and you get a data stack where every layer knows its job and nothing else. I rewrote my original post with real TypeScript examples for each layer and the same STAR-D principles that made the pattern click the first time. Sign in and tell me if you are using it.
   Read more: https://www.giorgiosaud.io/notebook/000005
   
   #FrontEnd #Architecture #NextJS #ReactQuery #Drizzle #DesignPatterns #PatternOfTheDay
 twitterCopy: |
-  The Repository pattern for Next.js 15 App Router: server repos, client repos, React Query hooks, thin route handlers. Updated post with real TS examples: https://www.giorgiosaud.io/notebook/000005 #NextJS #ReactQuery #Drizzle
+  Dear notebook haha, nah, let's get to the point: The Repository pattern for Next.js 15 App Router: server repos, client repos, React Query hooks, thin route handlers. Updated post with real TS examples: https://www.giorgiosaud.io/notebook/000005 #NextJS #ReactQuery #Drizzle
 ---
 
 _This is an updated version of my original [Repository pattern in frontend](/notebook/000005) post from May 2024. The core ideas are the same; this edition adds the server/client split and React Query layer that Next.js 15 App Router projects call for._

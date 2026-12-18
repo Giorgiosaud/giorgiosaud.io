@@ -19,13 +19,13 @@ tags:
   - css
   - "2026"
 linkedinCopy: |
-  Fellow devs — your design system documentation was written for humans, and now the main thing reading it is a coding agent. Agents copy examples, and examples carry incidental details that become bugs. So I stopped hand-writing agent docs and made the CSS the contract: public token API, private internals, BEM, layers — all of it extracted at build time into a registry, an AGENTS.md, and an llms.txt. Definitions are the artifact; examples are optional. I also explain the part I have not solved yet, where the generated contract got so complete it started burning the agent's context. Sign in and tell me how your team is handling agents that write UI.
+  Dear notebook haha, nah, let's get to the point: today I want to write about a design system AI agents can actually use. Your design system documentation was written for humans, and now the main thing reading it is a coding agent. Agents copy examples, and examples carry incidental details that become bugs. So I stopped hand-writing agent docs and made the CSS the contract: public token API, private internals, BEM, layers — all of it extracted at build time into a registry, an AGENTS.md, and an llms.txt. Definitions are the artifact; examples are optional. I also explain the part I have not solved yet, where the generated contract got so complete it started burning the agent's context. Sign in and tell me how your team is handling agents that write UI.
   Read more: https://www.giorgiosaud.io/notebook/dfntns
 
   #DesignSystems #AI #CSS #WebDev #Agents #DefinitionsOverExamples #MyCSSIsTheAPI
 
 twitterCopy: |
-  Fellow devs — agents copy your examples, incidental details and all. So I made the CSS the contract and generated the agent docs from it. Definitions over examples. Sign in and comment: https://www.giorgiosaud.io/notebook/dfntns #DesignSystems #AI #DefinitionsOverExamples
+  Dear notebook haha, nah, let's get to the point: agents copy your examples, incidental details and all. So I made the CSS the contract and generated the agent docs from it. Sign in and comment: https://www.giorgiosaud.io/notebook/dfntns #DesignSystems #AI #DefinitionsOverExamples
 ---
 
 Give a coding agent your design system's documentation site and ask it to build a card. It will find an example, copy the markup, and hand you something that renders. Then look closely at what it copied.

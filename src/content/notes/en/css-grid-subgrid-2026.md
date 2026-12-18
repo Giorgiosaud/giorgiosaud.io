@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "CSS Grid & Subgrid 2026: Universal Support Unlocks New Patterns"
+title: "Subgrid Finally Works Everywhere: Card Alignment Without Hacks"
 description: "Subgrid is now supported in all major browsers. Learn alignment patterns, card layouts, and form designs that were impossible before universal subgrid support."
 publishDate: 2026-01-02
 cover: ../../../assets/images/css-grid-subgrid-2026.png
@@ -19,12 +19,12 @@ tags:
   - layout
   - "2026"
 linkedinCopy: |
-  Fellow devs — subgrid landed in all major browsers and it solves the card alignment problem that CSS developers have been workarounding for years. Nested grids that participate in their parent's tracks. I show the patterns: aligned card footers, nested form labels, editorial layouts that actually work. Sign in and share which layout problem you are solving with subgrid.
+  Dear notebook haha, nah, let's get to the point: today I want to write about subgrid. Subgrid landed in all major browsers and it solves the card alignment problem that CSS developers have been workarounding for years. Nested grids that participate in their parent's tracks. I show the patterns: aligned card footers, nested form labels, editorial layouts that actually work. Sign in and share which layout problem you are solving with subgrid.
   Read more: https://www.giorgiosaud.io/notebook/cssgrd
   
   #CSS #Grid #Subgrid #Layout #FrontEnd #WebDev #AlignmentTherapy #GridInAGrid
 twitterCopy: |
-  Fellow devs — CSS subgrid is universal in 2026. Card alignment nightmares: solved. Sign in and comment: https://www.giorgiosaud.io/notebook/cssgrd #CSS #Grid #AlignmentTherapy
+  Dear notebook haha, nah, let's get to the point: CSS subgrid is universal in 2026. Card alignment nightmares: solved. Sign in and comment: https://www.giorgiosaud.io/notebook/cssgrd #CSS #Grid #AlignmentTherapy
 ---
 
 ## Subgrid: The Missing Piece is Now Universal

@@ -2,7 +2,7 @@
 fmContentType: Notas
 draft: false
 selfHealing: "000008"
-title: "Arquitectura de Capa de Datos: El Patrón Repository V1.0"
+title: "Por qué le digo Arquitectura de Capa de Datos al patrón Repository"
 description: Descubre cómo implementar el patrón de repositorio en la arquitectura de capa de datos para simplificar tus conexiones API y mejorar tu UI.
 publishDate: 2024-06-21T13:45:00.000Z
 starred: true

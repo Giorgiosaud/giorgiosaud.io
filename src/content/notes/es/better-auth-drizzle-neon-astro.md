@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: "Better Auth con Drizzle y Neon en Astro"
 description: "Configura Better Auth con Drizzle y Neon en Astro — email/contraseña, OAuth social, passkeys y el patrón de dos archivos de configuración."
 publishDate: 2026-05-24

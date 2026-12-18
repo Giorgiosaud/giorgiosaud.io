@@ -5,7 +5,7 @@ description: "Relato completo de los problemas al actualizar un sitio Astro en p
 publishDate: 2026-05-04
 cover: ../../../assets/images/mock-astro-content-vitest.png
 coverAlt: Conflictos de dependencias en la actualización de Astro
-selfHealing: ctlznd
+selfHealing: pgrdng
 lang: es
 category: Architecture
 author: 000001-jorge-saud

@@ -1,7 +1,7 @@
 ---
-draft: true
+draft: false
 slug: api-summarizer-chrome-2026
-title: "API Summarizer de Chrome 2026: La IA del Navegador Se Vuelve Mainstream"
+title: "La API Summarizer de Chrome en 2026: patrones para producción"
 description: "La API Summarizer integrada en Chrome ahora está disponible para todos los usuarios. Aprende las últimas capacidades, detección de disponibilidad y patrones de producción para resumen con IA en el dispositivo."
 publishDate: 2026-01-02
 cover: ../../../assets/images/summary_api.png

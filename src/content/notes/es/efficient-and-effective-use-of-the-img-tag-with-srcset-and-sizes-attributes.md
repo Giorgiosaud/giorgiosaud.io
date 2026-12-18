@@ -1,7 +1,7 @@
 ---
 draft: false
 selfHealing: "000002"
-title: Uso Efectivo de la Etiqueta <img> en HTML
+title: "srcset y sizes: deja de servir imágenes 2x a pantallas 1x"
 description: Aprende a usar la etiqueta <img> con srcset y sizes para optimizar imágenes y mejorar el rendimiento en dispositivos variados.
 publishDate: 2023-05-08T15:39:00.000Z
 category: Tutoriales

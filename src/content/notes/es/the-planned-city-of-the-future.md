@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: "La Ciudad Digital Planificada: Puerto Ordaz como Beta Test para la Recuperación de Venezuela"
 selfHealing: "000009"
 description: Por qué la recuperación del núcleo industrial de Venezuela requiere una arquitectura digital-first para identidad, transparencia y responsabilidad de infraestructura.
