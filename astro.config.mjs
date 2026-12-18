@@ -124,6 +124,9 @@ export default defineConfig({
 
   redirects: {
     '/about': '/about-this-notebook',
+    // Old selfHealing code of the ES Astro 6 upgrade note (now pgrdng, same as EN)
+    '/es/cuaderno/ctlznd':
+      '/es/cuaderno/upgrading-astro-6-svelte-5-dependency-conflicts',
   },
 
   env: {

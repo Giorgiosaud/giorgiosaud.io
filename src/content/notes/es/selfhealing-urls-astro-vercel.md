@@ -6,7 +6,7 @@ description: "Cómo implementar URLs auto-sanadas en Astro desplegado en Vercel 
 publishDate: 2026-05-27
 cover: ../../../assets/images/selfhealing-urls-astro-vercel.png
 coverAlt: URLs Auto-Sanadas en Astro y Vercel — URL rota redirigida por middleware al slug correcto
-selfHealing: slfhln
+selfHealing: slfhvr
 lang: es
 category: Development
 author: 000001-jorge-saud
