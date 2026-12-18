@@ -2,7 +2,7 @@
 draft: false
 selfHealing: NCSSPG
 starred: true
-title: Uso de Propiedades Globales de CSS en Mi Sitio Web
+title: "Cómo estoy usando las nuevas propiedades globales de CSS en mi sitio"
 description: Descubre cómo usar propiedades globales de CSS para mejorar tu sitio web con soporte de temas y transiciones suaves entre páginas.
 publishDate: 2025-07-17T15:42:00.000Z
 category: migración

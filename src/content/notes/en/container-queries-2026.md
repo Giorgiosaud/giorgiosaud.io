@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Container Queries 2026: Production-Ready Component Design"
+title: "Container Queries in 2026: Style Queries and Named Containers"
 description: "Container queries are now fully mature with 95%+ browser support. Learn advanced patterns, style queries, and production-ready techniques for truly responsive components."
 publishDate: 2026-01-02
 cover: ../../../assets/images/container-query.webp
@@ -18,12 +18,12 @@ tags:
   - responsive-design
   - "2026"
 linkedinCopy: |
-  Fellow devs — container queries hit 95% browser support in 2026 and the advanced patterns are now worth learning. Style queries, named containers, and component-level responsive design are all production-ready. I wrote a practical guide with real card layouts and form designs that were genuinely impossible before universal support. Sign in and share the pattern you are most excited to use.
+  Dear notebook haha, nah, let's get to the point: today I want to write about container queries in 2026. They hit 95% browser support in 2026 and the advanced patterns are now worth learning. Style queries, named containers, and component-level responsive design are all production-ready. I wrote a practical guide with real card layouts and form designs that were genuinely impossible before universal support. Sign in and share the pattern you are most excited to use.
   Read more: https://www.giorgiosaud.io/notebook/cntnrq
   
   #CSS #ContainerQueries #ResponsiveDesign #FrontEnd #2026 #RIPMediaQueries #ComponentFirstForReal
 twitterCopy: |
-  Fellow devs — container queries at 95% support in 2026. Style queries, named containers: all production-ready. Sign in and comment: https://www.giorgiosaud.io/notebook/cntnrq #CSS #RIPMediaQueries
+  Dear notebook haha, nah, let's get to the point: container queries at 95% support in 2026. Style queries, named containers: all production-ready. Sign in and comment: https://www.giorgiosaud.io/notebook/cntnrq #CSS #RIPMediaQueries
 ---
 
 ## Container Queries: Fully Mature in 2026

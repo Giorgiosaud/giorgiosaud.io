@@ -1,7 +1,7 @@
 ---
-draft: true
+draft: false
 slug: container-queries-2026
-title: "Container Queries 2026: Diseño de Componentes Listo para Producción"
+title: "Container queries en 2026: style queries y contenedores con nombre"
 description: "Container queries están completamente maduros con 95%+ de soporte de navegadores. Aprende patrones avanzados, style queries y técnicas listas para producción."
 publishDate: 2026-01-02
 cover: ../../../assets/images/container-query.webp

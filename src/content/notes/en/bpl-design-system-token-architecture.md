@@ -19,13 +19,13 @@ tags:
   - tokens
   - "2026"
 linkedinCopy: |
-  Fellow devs — our design system ships zero JavaScript and works the same in Astro, Next.js or a plain HTML file, because the whole theming API is CSS custom properties. Four levels: raw palette, semantic base tokens, one public slot per component property, and private --_* resolvers nobody outside the component touches. The surprise: we used to register our brand tokens with @property, and we stopped on purpose. A registered color resolves light-dark() where it is declared, so a dark section inside a light page never flips. Unregistered tokens resolve where they are used. I wrote up the chain, the five rules that keep it honest, and the trade-off. Sign in and tell me how you theme nested sections.
+  Dear notebook haha, nah, let's get to the point: today I want to write about how the BPL Design System wires its tokens. Our design system ships zero JavaScript and works the same in Astro, Next.js or a plain HTML file, because the whole theming API is CSS custom properties. Four levels: raw palette, semantic base tokens, one public slot per component property, and private --_* resolvers nobody outside the component touches. The surprise: we used to register our brand tokens with @property, and we stopped on purpose. A registered color resolves light-dark() where it is declared, so a dark section inside a light page never flips. Unregistered tokens resolve where they are used. I wrote up the chain, the five rules that keep it honest, and the trade-off. Sign in and tell me how you theme nested sections.
   Read more: https://www.giorgiosaud.io/notebook/tknsbp
 
   #CSS #DesignSystems #CustomProperties #WebDev #DesignTokens #FourLevelsNoProperty #CSSIsTheAPI
 
 twitterCopy: |
-  Fellow devs — 4 token levels, zero JS, and why we un-registered our theme tokens from @property: light-dark() should resolve where a token is used, not where it is declared. Sign in and comment: https://www.giorgiosaud.io/notebook/tknsbp #CSS #DesignSystems #FourLevelsNoProperty
+  Dear notebook haha, nah, let's get to the point: 4 token levels, zero JS, and why we un-registered our theme tokens from @property: light-dark() should resolve where a token is used, not where it is declared. https://www.giorgiosaud.io/notebook/tknsbp #CSS #FourLevelsNoProperty
 ---
 
 Every design system eventually has to answer the same question: *how does a client change the brand color without forking the CSS?*

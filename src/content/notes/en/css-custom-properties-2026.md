@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "CSS Custom Properties 2026: @property Goes Mainstream"
+title: "@property in 2026: Typed and Animatable Custom Properties"
 description: "CSS custom properties with @property are now universally supported. Learn typed variables, animation capabilities, and inheritance control for bulletproof design systems."
 publishDate: 2026-01-02
 cover: ../../../assets/images/css-custom-properties-2026.png
@@ -18,12 +18,12 @@ tags:
   - design-systems
   - "2026"
 linkedinCopy: |
-  Fellow devs — @property is now universally supported and it changes everything about how we build design systems. Typed variables, animatable custom properties, and inheritance control are all production-ready. I wrote about the patterns that matter: typed tokens, animated gradients, and scoped theming without the usual hacks. Sign in and tell me if you have started using @property in your design system.
+  Dear notebook haha, nah, let's get to the point: today I want to write about @property in 2026. It's now universally supported and it changes everything about how we build design systems. Typed variables, animatable custom properties, and inheritance control are all production-ready. I wrote about the patterns that matter: typed tokens, animated gradients, and scoped theming without the usual hacks. Sign in and tell me if you have started using @property in your design system.
   Read more: https://www.giorgiosaud.io/notebook/csscst
   
   #CSS #DesignSystems #FrontEnd #WebDev #2026 #TypedCSSIsFinally #CustomPropertiesGrowUp
 twitterCopy: |
-  Fellow devs — @property is universal in 2026. Typed variables, animated custom properties, proper design tokens. Sign in and comment: https://www.giorgiosaud.io/notebook/csscst #CSS #TypedCSSIsFinally
+  Dear notebook haha, nah, let's get to the point: @property is universal in 2026. Typed variables, animated custom properties, proper design tokens. Sign in and comment: https://www.giorgiosaud.io/notebook/csscst #CSS #TypedCSSIsFinally
 ---
 
 ## CSS Custom Properties: @property Is Now Universal

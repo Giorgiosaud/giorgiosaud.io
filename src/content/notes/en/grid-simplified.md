@@ -1,7 +1,7 @@
 ---
 draft: false
 selfHealing: GSWBRL
-title: Effortless Grids for Responsive Layouts Made Easy
+title: "One Grid Class for Responsive Layouts, No Media Queries"
 resume: "Effortless Grids: A Simpler Way to Build Responsive Layouts based on Kevin Powell"
 description: Create stunning responsive layouts effortlessly with a single grid class. Simplify your design process and enhance your site's flexibility!
 publishDate: 2025-08-04T22:00:00.000Z
@@ -17,12 +17,12 @@ tags:
 cover: ../../../assets/images/grid-simplified.webp
 coverAlt: Grid elements in preview
 linkedinCopy: |
-  Fellow devs — one CSS grid class to rule responsive layouts. No media queries, no breakpoint juggling, just a grid that adapts. I show how a single reusable grid utility can handle the majority of your layout needs and why it beats a 12-column framework for most projects. Sign in and share your favorite CSS grid trick.
+  Dear notebook haha, nah, let's get to the point: today I want to write about one grid class for responsive layouts. One CSS grid class to rule responsive layouts. No media queries, no breakpoint juggling, just a grid that adapts. I show how a single reusable grid utility can handle the majority of your layout needs and why it beats a 12-column framework for most projects. Sign in and share your favorite CSS grid trick.
   Read more: https://www.giorgiosaud.io/notebook/GSWBRL
   
   #CSS #Grid #FrontEnd #WebDev #ResponsiveDesign #OneClassToRuleThemAll #GridGang
 twitterCopy: |
-  Fellow devs — one CSS grid class for responsive layouts. No breakpoints, no media queries, just math. Sign in and comment: https://www.giorgiosaud.io/notebook/GSWBRL #CSS #Grid #OneClassToRuleThemAll
+  Dear notebook haha, nah, let's get to the point: one CSS grid class for responsive layouts. No breakpoints, no media queries, just math. Sign in and comment: https://www.giorgiosaud.io/notebook/GSWBRL #CSS #Grid #OneClassToRuleThemAll
 ---
 
 ## Intro

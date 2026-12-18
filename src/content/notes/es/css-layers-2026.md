@@ -1,7 +1,7 @@
 ---
-draft: true
+draft: false
 slug: capas-css-2026
-title: "CSS @layer 2026: Soporte Universal para Control de Cascada"
+title: "@layer en 2026: las guerras de especificidad ya son opcionales"
 description: "Las Capas de Cascada CSS ahora son universales con 98% de soporte. Aprende patrones de producción para organizar estilos, integrar frameworks y eliminar guerras de especificidad."
 publishDate: 2026-01-02
 cover: ../../../assets/images/css-layers-2026.png

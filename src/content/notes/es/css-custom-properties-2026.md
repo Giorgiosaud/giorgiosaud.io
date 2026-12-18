@@ -1,7 +1,7 @@
 ---
-draft: true
+draft: false
 slug: propiedades-personalizadas-css-2026
-title: "CSS Custom Properties 2026: @property Se Vuelve Mainstream"
+title: "@property en 2026: custom properties tipadas y animables"
 description: "Las propiedades personalizadas CSS con @property ahora tienen soporte universal. Aprende variables tipadas, capacidades de animación y control de herencia para sistemas de diseño robustos."
 publishDate: 2026-01-02
 cover: ../../../assets/images/css-custom-properties-2026.png

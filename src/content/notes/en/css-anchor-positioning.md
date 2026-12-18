@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "CSS Anchor Positioning: The Future of UI Placement"
+title: "CSS Anchor Positioning: Tooltips and Popovers Without JavaScript"
 description: "Learn how to use CSS Anchor Positioning to position tooltips, modals, and popovers without JavaScript libraries. Native CSS for precise element placement."
 publishDate: 2026-01-02
 cover: ../../../assets/images/css-anchor-positioning.png
@@ -19,12 +19,12 @@ tags:
   - tooltips
   - modals
 linkedinCopy: |
-  Fellow devs — CSS Anchor Positioning is the feature that lets you throw away every JavaScript tooltip library you have ever reluctantly installed. Position popovers, dropdowns, and modals relative to any element, natively, with CSS. I built real examples: tooltips, dropdown menus, and context menus with no JavaScript. Sign in and tell me which JS positioning library you are finally ready to delete.
+  Dear notebook haha, nah, let's get to the point: today I want to write about CSS Anchor Positioning. It's the feature that lets you throw away every JavaScript tooltip library you have ever reluctantly installed. Position popovers, dropdowns, and modals relative to any element, natively, with CSS. I built real examples: tooltips, dropdown menus, and context menus with no JavaScript. Sign in and tell me which JS positioning library you are finally ready to delete.
   Read more: https://www.giorgiosaud.io/notebook/cssnch
   
   #CSS #FrontEnd #WebDev #UI #GoodbyePopper #CSSDoingThingsAgain #TooltipsNeedNoJS
 twitterCopy: |
-  Fellow devs — CSS Anchor Positioning is here and your tooltip library can finally retire. Sign in and comment: https://www.giorgiosaud.io/notebook/cssnch #CSS #GoodbyePopper #CSSDoingThingsAgain
+  Dear notebook haha, nah, let's get to the point: CSS Anchor Positioning is here and your tooltip library can finally retire. Sign in and comment: https://www.giorgiosaud.io/notebook/cssnch #CSS #GoodbyePopper #CSSDoingThingsAgain
 ---
 
 ## The Problem with JavaScript Positioning

@@ -2,7 +2,7 @@
 draft: false
 selfHealing: LVCSTP
 starred: false
-title: Propiedades CSS con valores predeterminados
+title: "Custom properties con valores por defecto: pseudo-privadas vs @property"
 description: Aprende a manejar valores predeterminados en variables CSS usando la técnica clásica "pseudo-privada" y la moderna regla @property.
 publishDate: 2026-01-01T12:00:00.000Z
 category: development

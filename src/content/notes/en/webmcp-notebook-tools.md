@@ -19,13 +19,13 @@ tags:
   - astro
   - "2026"
 linkedinCopy: |
-  Fellow devs — right now a browser agent reading your site takes screenshots and guesses which div is the search box. WebMCP flips that: the page registers tools with a name, a JSON Schema and a function, and the agent calls them. I added two to this notebook: search_notes and read_note, both read-only, both thin wrappers over endpoints the site already had. One thing to know before you copy old tutorials: the API moved from navigator.modelContext to document.modelContext this year, and unregisterTool never existed — you remove tools with an AbortSignal. No mainstream agent consumes these tools yet, so I explain why I shipped it anyway and what I still haven't verified. Sign in and tell me what tools your site would expose.
+  Dear notebook haha, nah, let's get to the point: today I want to write about giving my notebook a WebMCP interface. Right now a browser agent reading your site takes screenshots and guesses which div is the search box. WebMCP flips that: the page registers tools with a name, a JSON Schema and a function, and the agent calls them. I added two to this notebook: search_notes and read_note, both read-only, both thin wrappers over endpoints the site already had. One thing to know before you copy old tutorials: the API moved from navigator.modelContext to document.modelContext this year, and unregisterTool never existed — you remove tools with an AbortSignal. No mainstream agent consumes these tools yet, so I explain why I shipped it anyway and what I still haven't verified. Sign in and tell me what tools your site would expose.
   Read more: https://www.giorgiosaud.io/notebook/wbmcpn
 
   #WebMCP #AI #Agents #WebDev #Astro #ToolsNotScreenshots #AgentReadyWeb
 
 twitterCopy: |
-  Fellow devs — my notebook now registers WebMCP tools: search_notes and read_note. Heads up: it's document.modelContext now, and tools unregister via AbortSignal. Sign in and comment: https://www.giorgiosaud.io/notebook/wbmcpn #WebMCP #ToolsNotScreenshots
+  Dear notebook haha, nah, let's get to the point: my notebook now registers WebMCP tools: search_notes and read_note. Heads up: it's document.modelContext now, and tools unregister via AbortSignal. Sign in and comment: https://www.giorgiosaud.io/notebook/wbmcpn #WebMCP #ToolsNotScreenshots
 ---
 
 Watch a browser agent use a website today and it's a little painful. It takes a screenshot, reads the accessibility tree, guesses which input is the search box, types, waits, takes another screenshot, and hopes the results it's looking at are the ones it asked for.

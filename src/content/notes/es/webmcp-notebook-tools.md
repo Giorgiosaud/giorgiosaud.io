@@ -19,7 +19,7 @@ tags:
   - astro
   - "2026"
 linkedinCopy: |
-  Compañeros devs — hoy un agente de IA que lee tu sitio toma screenshots y adivina cuál div es la caja de búsqueda.
+  Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de la interfaz WebMCP de mi cuaderno: hoy un agente de IA que lee tu sitio toma screenshots y adivina cuál div es la caja de búsqueda.
 
   WebMCP le da la vuelta. La página registra tools: un nombre, un JSON Schema y una función. El agente las llama directo.
 
@@ -40,7 +40,7 @@ linkedinCopy: |
 
   #WebMCP #IA #Agentes #DesarrolloWeb #Astro #ToolsNoScreenshots #WebListaParaAgentes
 twitterCopy: |
-  Compañeros devs — le di a mi cuaderno dos tools WebMCP de solo lectura para agentes en el navegador. Ojo: ahora es document.modelContext y las tools se quitan con un AbortSignal: https://www.giorgiosaud.io/es/cuaderno/wbmcpn #WebMCP #ToolsNoScreenshots
+  Querido notebook jajaja, naaaa vamos al grano: le di a mi cuaderno dos tools WebMCP de solo lectura para agentes en el navegador. Ojo: ahora es document.modelContext y las tools se quitan con un AbortSignal: https://www.giorgiosaud.io/es/cuaderno/wbmcpn #WebMCP #ToolsNoScreenshots
 ---
 
 Ver a un agente de navegador usar un sitio web hoy es un poco doloroso. Toma un screenshot, lee el árbol de accesibilidad, adivina cuál input es el buscador, escribe, espera, toma otro screenshot y cruza los dedos para que los resultados que está viendo sean los que pidió.

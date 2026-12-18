@@ -1,5 +1,5 @@
 ---
-title: Introducing the New Summary API in Browsers
+title: "The New Summary API in Browsers: A First Look"
 description: Learn about the new Summary API, which enables browsers to generate AI-powered summaries of web content.
 publishDate: 2025-09-25
 cover: ../../../assets/images/summary_api.png
@@ -16,12 +16,12 @@ tags:
   - evolution
 slug: introducing-summary-api-browsers
 linkedinCopy: |
-  Fellow devs — browser-native AI summarization is no longer a proposal, it is shipping. The Summary API lets browsers generate AI-powered summaries of web content without any external service. I introduce the API, show what it can do today, and where it is heading. Sign in and share how you are thinking about integrating browser AI into your apps.
+  Dear notebook haha, nah, let's get to the point: today I want to write about the new Summary API in browsers. Browser-native AI summarization is no longer a proposal, it is shipping. The Summary API lets browsers generate AI-powered summaries of web content without any external service. I introduce the API, show what it can do today, and where it is heading. Sign in and share how you are thinking about integrating browser AI into your apps.
   Read more: https://www.giorgiosaud.io/notebook/SMMPPN
   
   #AI #FrontEnd #WebDev #BrowserAPI #Evolution #SummarizeAllTheThings #BrowserAIHasArrived
 twitterCopy: |
-  Fellow devs — browser-native AI summarization is shipping. The Summary API is here and worth your attention. Sign in and comment: https://www.giorgiosaud.io/notebook/SMMPPN #AI #SummarizeAllTheThings
+  Dear notebook haha, nah, let's get to the point: browser-native AI summarization is shipping. The Summary API is here and worth your attention. Sign in and comment: https://www.giorgiosaud.io/notebook/SMMPPN #AI #SummarizeAllTheThings
 ---
 
 ## What is the Summary API?

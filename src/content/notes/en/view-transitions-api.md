@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "View Transitions API: Smooth Page Navigation"
+title: "Smooth Page Transitions with One CSS Rule: View Transitions"
 description: "Learn how to add smooth page transitions with a single CSS rule, customize animations for specific elements, and create SPA-like experiences without JavaScript."
 publishDate: 2026-01-02
 cover: ../../../assets/images/view-transitions-api.png
@@ -18,12 +18,12 @@ tags:
   - navigation
   - animation
 linkedinCopy: |
-  Fellow devs — smooth page transitions with a single CSS rule felt impossible until the View Transitions API shipped. No JavaScript animation library, no SPA overhead, just native browser transitions between pages. I show how to customize animations for specific elements and create SPA-like experiences that actually respect progressive enhancement. Sign in and tell me if you have shipped view transitions in production.
+  Dear notebook haha, nah, let's get to the point: today I want to write about the View Transitions API. Smooth page transitions with a single CSS rule felt impossible until the View Transitions API shipped. No JavaScript animation library, no SPA overhead, just native browser transitions between pages. I show how to customize animations for specific elements and create SPA-like experiences that actually respect progressive enhancement. Sign in and tell me if you have shipped view transitions in production.
   Read more: https://www.giorgiosaud.io/notebook/vwtrns
   
   #CSS #WebDev #FrontEnd #Animation #ViewTransitions #SpaVibesWithoutTheSpa #TransitionsForFree
 twitterCopy: |
-  Fellow devs — smooth page transitions with one CSS rule. The View Transitions API is better than it looks. Sign in and comment: https://www.giorgiosaud.io/notebook/vwtrns #CSS #TransitionsForFree
+  Dear notebook haha, nah, let's get to the point: smooth page transitions with one CSS rule. The View Transitions API is better than it looks. Sign in and comment: https://www.giorgiosaud.io/notebook/vwtrns #CSS #TransitionsForFree
 ---
 
 Here's something that stopped me in my tracks when I first saw it: smooth page transitions across a multi-page site with a single line of CSS. No JavaScript, no library, no framework magic.

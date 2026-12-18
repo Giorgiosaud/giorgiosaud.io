@@ -19,7 +19,7 @@ tags:
   - tokens
   - "2026"
 linkedinCopy: |
-  Compañeros devs — antes registrábamos los colores de marca con @property. Lo dejamos de hacer a propósito.
+  Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo el BPL Design System conecta sus tokens: antes registrábamos los colores de marca con @property. Lo dejamos de hacer a propósito.
 
   Nuestro design system no tiene ni una línea de JavaScript. El mismo CSS funciona en Astro, Next.js o un HTML plano, porque toda la API de theming son custom properties, en cuatro niveles:
 
@@ -37,7 +37,7 @@ linkedinCopy: |
 
   #CSS #DesignSystems #CustomProperties #DesarrolloWeb #DesignTokens #CuatroNivelesSinProperty #ElCSSEsLaAPI
 twitterCopy: |
-  Compañeros devs — dejamos de registrar los tokens de color con @property: un color registrado resuelve light-dark() donde se declara y rompe el theming anidado. Cuatro niveles y cinco reglas: https://www.giorgiosaud.io/es/cuaderno/tknsbp #CSS #ElCSSEsLaAPI
+  Querido notebook jajaja, naaaa vamos al grano: dejamos de registrar los tokens de color con @property: un color registrado resuelve light-dark() donde se declara y rompe el theming anidado. Cuatro niveles y cinco reglas: https://www.giorgiosaud.io/es/cuaderno/tknsbp #CSS #ElCSSEsLaAPI
 ---
 
 Todo design system termina enfrentando la misma pregunta: *¿cómo cambia un cliente el color de marca sin hacer fork del CSS?*

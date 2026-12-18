@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "CSS Carousels 2026: Native Scroll Markers Finally Here"
+title: "CSS Carousels in 2026: Scroll Markers and Buttons, No JS Library"
 description: "Build carousels with pure CSS using scroll-marker, scroll-button, and scroll snap. No JavaScript libraries needed for pagination dots and navigation."
 publishDate: 2026-01-02
 cover: ../../../assets/images/css-carousels-2026.png
@@ -18,12 +18,12 @@ tags:
   - scroll-snap
   - "2026"
 linkedinCopy: |
-  Fellow devs — building carousels with pure CSS is no longer a hack. scroll-marker, scroll-button, and scroll snap are all here in 2026 and they give you pagination dots, previous/next buttons, and keyboard navigation without touching JavaScript. I put together a full guide from zero to production-ready. Sign in and tell me if you are finally ready to delete that carousel library from your package.json.
+  Dear notebook haha, nah, let's get to the point: today I want to write about CSS carousels in 2026. Building carousels with pure CSS is no longer a hack. scroll-marker, scroll-button, and scroll snap are all here in 2026 and they give you pagination dots, previous/next buttons, and keyboard navigation without touching JavaScript. I put together a full guide from zero to production-ready. Sign in and tell me if you are finally ready to delete that carousel library from your package.json.
   Read more: https://www.giorgiosaud.io/notebook/csscrs
   
   #CSS #Carousels #FrontEnd #WebDev #2026 #DeletingSwiper #NativeOrNothingNow #ScrollSnapFTW
 twitterCopy: |
-  Fellow devs — CSS carousels in 2026: native scroll markers, snap, and buttons. No JS library needed. Sign in and comment: https://www.giorgiosaud.io/notebook/csscrs #CSS #DeletingSwiper #ScrollSnapFTW
+  Dear notebook haha, nah, let's get to the point: CSS carousels in 2026: native scroll markers, snap, and buttons. No JS library needed. Sign in and comment: https://www.giorgiosaud.io/notebook/csscrs #CSS #DeletingSwiper #ScrollSnapFTW
 ---
 
 ## CSS Carousels: Finally No JavaScript Required

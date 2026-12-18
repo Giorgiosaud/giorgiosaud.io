@@ -1,6 +1,6 @@
 ---
 draft: false
-title: Preflight request and Cors
+title: "Preflight Requests and CORS: What Actually Happens"
 selfHealing: "000007"
 description: Understand CORS and Preflight Requests to enhance your web app's security and optimize cross-domain resource sharing.
 publishDate: 2024-05-30T21:46:00.000Z
@@ -20,12 +20,12 @@ tags:
 cover: ../../../assets/images/preflight-request-12.webp
 coverAlt: PReflight plane from pc
 linkedinCopy: |
-  Fellow devs — CORS errors in the browser console are one of the most common and most confusing integration problems. Preflight requests, OPTIONS methods, allowed headers — I break it all down clearly with real examples of what goes wrong and how to fix it on both the client and server side. Sign in and share your most memorable CORS war story.
+  Dear notebook haha, nah, let's get to the point: today I want to write about preflight requests and CORS. CORS errors in the browser console are one of the most common and most confusing integration problems. Preflight requests, OPTIONS methods, allowed headers — I break it all down clearly with real examples of what goes wrong and how to fix it on both the client and server side. Sign in and share your most memorable CORS war story.
   Read more: https://www.giorgiosaud.io/notebook/000007
   
   #CORS #WebDev #FrontEnd #Security #Integration #CORSisNotACurse #PreflightFrenzy
 twitterCopy: |
-  Fellow devs — CORS and preflight requests demystified. What actually happens and how to fix it. Sign in and comment: https://www.giorgiosaud.io/notebook/000007 #CORS #CORSisNotACurse
+  Dear notebook haha, nah, let's get to the point: CORS and preflight requests demystified. What actually happens and how to fix it. Sign in and comment: https://www.giorgiosaud.io/notebook/000007 #CORS #CORSisNotACurse
 ---
 
 When we talk about client-side applications, advantages of microservices and micro-frontend, integrations from the client-side, and make our apps more independent we are talking about these common issues lets describe them briefly.

@@ -1,7 +1,7 @@
 ---
-draft: true
+draft: false
 slug: arquitectura-islas-multi-framework
-title: "Islands Architecture: Componentes Multi-Framework"
+title: "React, Vue y Svelte en un mismo proyecto Astro con islands"
 description: "Aprende cómo la Arquitectura de Islas de Astro te permite usar React, Vue y Svelte juntos en un proyecto con hidratación selectiva para rendimiento óptimo."
 publishDate: 2026-01-02
 cover: ../../../assets/images/islands-architecture.png

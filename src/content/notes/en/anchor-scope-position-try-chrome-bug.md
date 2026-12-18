@@ -19,13 +19,13 @@ tags:
   - chrome
   - "2026"
 linkedinCopy: |
-  Fellow devs — I tried to delete an API from my design system. CSS anchor-scope promised to make tooltip anchoring automatic, so consumers would stop writing a unique name per instance. It worked beautifully until a position-try fallback engaged, and then a tooltip anchored itself to a completely different button on the page. Verified in Chrome 150. Baseline told me both features were available; it did not tell me they compose. I documented the repro, the theory, and what I shipped instead. Sign in and tell me which shiny new CSS feature betrayed you in production.
+  Dear notebook haha, nah, let's get to the point: today I want to write about a Chrome bug with anchor-scope and position-try-fallbacks. I tried to delete an API from my design system. CSS anchor-scope promised to make tooltip anchoring automatic, so consumers would stop writing a unique name per instance. It worked beautifully until a position-try fallback engaged, and then a tooltip anchored itself to a completely different button on the page. Verified in Chrome 150. Baseline told me both features were available; it did not tell me they compose. I documented the repro, the theory, and what I shipped instead. Sign in and tell me which shiny new CSS feature betrayed you in production.
   Read more: https://www.giorgiosaud.io/notebook/nchrsc
 
   #CSS #AnchorPositioning #WebDev #Chrome #Baseline #BaselineIsNotAPromise #MyTooltipsWentRogue
 
 twitterCopy: |
-  Fellow devs — anchor-scope + position-try-fallbacks in Chrome 150: my tooltip anchored to a different button entirely. Repro and workaround inside. Sign in and comment: https://www.giorgiosaud.io/notebook/nchrsc #CSS #BaselineIsNotAPromise
+  Dear notebook haha, nah, let's get to the point: anchor-scope + position-try-fallbacks in Chrome 150: my tooltip anchored to a different button entirely. Repro and workaround inside. Sign in and comment: https://www.giorgiosaud.io/notebook/nchrsc #CSS #BaselineIsNotAPromise
 ---
 
 I wanted to delete an API.

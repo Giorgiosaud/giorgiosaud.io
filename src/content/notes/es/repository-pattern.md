@@ -20,12 +20,12 @@ cover: ../../../assets/images/repository_pattern.webp
 coverAlt: Patrón Repository en frontend
 slug: patron-repositorio
 linkedinCopy: |
-  Compañeros devs — el patrón Repository tiene dos lados en un proyecto Next.js 15 App Router: una capa de servidor (Drizzle ORM) y una capa de cliente (fetch). Agrega React Query encima y obtienes un stack de datos donde cada capa conoce su trabajo y nada más. Reescribí mi post original con ejemplos reales en TypeScript para cada capa y los mismos principios STAR-D. Inicia sesión y cuéntame si lo estás usando.
+  Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir del patrón Repository en un frontend con Next.js 15: tiene dos lados en un proyecto Next.js 15 App Router: una capa de servidor (Drizzle ORM) y una capa de cliente (fetch). Agrega React Query encima y obtienes un stack de datos donde cada capa conoce su trabajo y nada más. Reescribí mi post original con ejemplos reales en TypeScript para cada capa y los mismos principios STAR-D. Inicia sesión y cuéntame si lo estás usando.
   Leer más: https://www.giorgiosaud.io/notebook/000005
   
   #FrontEnd #Architecture #NextJS #ReactQuery #Drizzle #DesignPatterns #PatternOfTheDay
 twitterCopy: |
-  El patrón Repository para Next.js 15 App Router: repos de servidor, repos de cliente, hooks React Query, route handlers delgados. Post actualizado con ejemplos TS reales: https://www.giorgiosaud.io/notebook/000005 #NextJS #ReactQuery #Drizzle
+  Querido notebook jajaja, naaaa vamos al grano: El patrón Repository para Next.js 15 App Router: repos de servidor, repos de cliente, hooks React Query, route handlers delgados. Post actualizado con ejemplos TS reales: https://www.giorgiosaud.io/notebook/000005 #NextJS #ReactQuery #Drizzle
 ---
 
 _Esta es una versión actualizada de mi post original [El patrón Repository en frontend](/notebook/000005) de mayo de 2024. Las ideas centrales son las mismas; esta edición incorpora la separación servidor/cliente y la capa de React Query que los proyectos con Next.js 15 App Router demandan._
