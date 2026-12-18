@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: "Node 26 y JSON.parse: cuando try/catch no te salva"
 description: "Un bug crítico en el JSON.parse de Node 26 deja la memoria corrupta después de un documento malformado, aunque captures el SyntaxError. Qué dice el aviso, cómo saber cuáles de tus procesos corren 26 de verdad y por qué actualizar es el único fix."
 publishDate: 2026-12-18

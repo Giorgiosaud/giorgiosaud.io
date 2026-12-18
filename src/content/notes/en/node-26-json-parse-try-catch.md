@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: "Node 26 and JSON.parse: When try/catch Doesn't Save You"
 description: "A critical bug in Node 26's JSON.parse leaves memory corrupted after a malformed document, even when you catch the SyntaxError. What the advisory says, how to find out which of your processes actually run 26, and why upgrading is the only fix."
 publishDate: 2026-12-18
