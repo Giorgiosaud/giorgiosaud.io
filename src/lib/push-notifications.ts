@@ -3,7 +3,7 @@ import { VAPID_PRIVATE_KEY, VAPID_SUBJECT } from 'astro:env/server'
 import { db } from '@db'
 import { pushSubscriptions } from '@db/schema'
 import { and, eq } from 'drizzle-orm'
-import webpush from 'web-push'
+import * as webpush from 'web-push'
 
 // Configure web-push with VAPID keys
 function configureWebPush() {
