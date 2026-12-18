@@ -19,9 +19,9 @@ tags:
   - json
   - "2026"
 linkedinCopy: |
-  Node.js just shipped a critical fix for JSON.parse in Node 26, and the scary part isn't the parser. It's that try/catch doesn't help.
+  A malformed JSON document can leave Node 26's memory corrupted even if you catch it with try/catch.
 
-  A deeply nested, malformed JSON document throws a SyntaxError exactly as expected. Your catch block runs. The request fails cleanly. And the process keeps going with corrupted memory. Framework body parsers are affected too.
+  Node.js fixed it in 26.15.1. The document has to be deeply nested: it throws a SyntaxError exactly as expected, your catch block runs, the request fails cleanly, and the process keeps going with corrupted memory. Framework body parsers are affected too.
 
   Node 22 and 24 are fine. Node 26 below 26.15.1 is not, and the only fix is upgrading and restarting.
 
@@ -32,7 +32,7 @@ linkedinCopy: |
 
   #NodeJS #Security #JavaScript #V8 #DevOps #TryCatchIsNotAShield #UpgradeAndRestart
 twitterCopy: |
-  Node 26 below 26.15.1: a malformed JSON document can corrupt memory even if you catch the SyntaxError. Upgrade and restart. Sign in and comment: https://www.giorgiosaud.io/notebook/nd26nd #NodeJS #TryCatchIsNotAShield
+  A malformed JSON document can leave Node 26's memory corrupted even if you catch it with try/catch. Upgrade to 26.15.1 and restart. Sign in and comment: https://www.giorgiosaud.io/notebook/nd26nd #NodeJS #TryCatchIsNotAShield
 ---
 
 When I read the Node.js advisory about `JSON.parse` this week, the line that stopped me was this one: "Catching the error does not help."
