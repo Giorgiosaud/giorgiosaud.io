@@ -19,7 +19,7 @@ tags:
   - json
   - "2026"
 linkedinCopy: |
-  Compañeros devs — Node.js acaba de publicar un fix crítico para JSON.parse en Node 26, y lo que asusta no es el parser. Es que try/catch no ayuda.
+  Node.js acaba de publicar un fix crítico para JSON.parse en Node 26, y lo que asusta no es el parser. Es que try/catch no ayuda.
 
   Un JSON profundamente anidado y malformado lanza un SyntaxError tal como esperas. Tu catch corre. El request falla limpio. Y el proceso sigue con la memoria corrupta. Los body parsers de los frameworks también están afectados.
 
@@ -32,7 +32,7 @@ linkedinCopy: |
 
   #NodeJS #Seguridad #JavaScript #V8 #DevOps #TryCatchNoEsUnEscudo #ActualizaYReinicia
 twitterCopy: |
-  Compañeros devs — Node 26 antes de 26.15.1: un JSON malformado puede corromper la memoria aunque captures el SyntaxError. Actualiza y reinicia: https://www.giorgiosaud.io/es/cuaderno/nd26nd #NodeJS #TryCatchNoEsUnEscudo
+  Node 26 antes de 26.15.1: un JSON malformado puede corromper la memoria aunque captures el SyntaxError. Actualiza y reinicia: https://www.giorgiosaud.io/es/cuaderno/nd26nd #NodeJS #TryCatchNoEsUnEscudo
 ---
 
 Cuando leí esta semana el aviso de Node.js sobre `JSON.parse`, la línea que me frenó fue esta: "Catching the error does not help." Capturar el error no sirve.
