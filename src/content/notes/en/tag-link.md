@@ -24,6 +24,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: link tags done right: preload, prefetch, preconnect. The ones that help vs the ones that hurt. Sign in and comment: https://www.giorgiosaud.io/notebook/000004 #WebDev #PreloadOrDieSlowly
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about the ways to load CSS on a page (inline, internal and with the `<link>` tag) and what each one does to performance.
+
 Here is a short story about a small trick that can help us separate constraints, optimize performance, and have a cool way to insert styles into our pages.
 
 Anyone who has created a website knows there are many ways to include CSS, so let's talk about the main ones.

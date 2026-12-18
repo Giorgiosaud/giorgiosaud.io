@@ -21,6 +21,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de las URLs auto-sanadas en Astro + Vercel, el truco que mantiene vivos mis links aunque cambie el slug de un post.
+
 Una URL auto-sanada es un código corto incrustado en una URL que permite al servidor redirigir al destino correcto incluso si el resto de la URL es incorrecto o está desactualizado. Este post documenta el camino de implementación real — incluyendo cada enfoque que falló — en un sitio Astro desplegado en Vercel.
 
 ## Qué Resuelven las URLs Auto-Sanadas

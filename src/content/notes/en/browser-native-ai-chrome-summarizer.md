@@ -27,6 +27,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: Chrome's Summarizer API: AI in the browser, no backend, no keys, just works. Sign in and comment: https://www.giorgiosaud.io/notebook/brwsrn #AI #Chrome #BrowserDoingHeavyLifting
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about Chrome's Summarizer API, AI summaries that run inside the browser with no API bill and no data leaving the page.
+
 ## Why Browser-Native AI Matters
 
 Imagine generating AI summaries without paying for API calls, without sending user data to external servers, and with zero latency from network round-trips. That's exactly what Chrome's Summarizer API offers - AI capabilities running directly in the browser.

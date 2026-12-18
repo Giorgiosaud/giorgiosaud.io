@@ -25,6 +25,7 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: CSS carousels with pagination dots and snap, zero JavaScript. scroll-marker is here. Sign in and comment: https://www.giorgiosaud.io/notebook/0JSCRS #CSS #NoJS #JavaScriptWentForCigarettes
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about carousels made with pure CSS, using scroll snap plus the new `scroll-marker` and `scroll-marker-group` for native dots, zero JavaScript.
 
 ## Pure CSS Carousel with Snap and Native Dots (No JS!)
 

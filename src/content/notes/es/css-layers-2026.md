@@ -20,6 +20,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de `@layer` de CSS en 2026, y de por qué las guerras de especificidad ahora son algo que eliges, no algo que sufres.
+
 ## CSS @layer: El Problema de Especificidad Está Resuelto
 
 Las guerras de especificidad CSS han plagado a los desarrolladores por décadas. Hacks con `!important`, selectores demasiado específicos y escapes a CSS-in-JS eran soluciones comunes. En 2026, `@layer` tiene soporte universal y cambia fundamentalmente cómo organizamos estilos.

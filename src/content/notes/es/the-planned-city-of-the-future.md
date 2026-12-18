@@ -21,6 +21,8 @@ cover: ../../../assets/images/PuertoOrdaz.png
 coverAlt: Horizonte moderno de Puerto Ordaz fusionado con capas de datos digitales
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de Puerto Ordaz y de por qué creo que puede ser el beta test para reconstruir Venezuela con una red digital.
+
 Crecer en **Puerto Ordaz** te hace sentir la geometría de la ciudad. Fue la última gran ciudad "planificada desde cero" en la historia latinoamericana. Fue diseñada con un propósito específico: ser el corazón industrial de una nación. Pero como Arquitecto de Soluciones, veo que la cuadrícula física ya no es suficiente. Para recuperar el sur—y el país—necesitamos construir una **Red Digital**.
 
 A medida que Venezuela entra en una nueva era de inversión, el enfoque naturalmente recae en nuestras enormes reservas de Petróleo, Oro, Bauxita y Hierro. Pero desde una perspectiva de TI, la prioridad no debería ser solo la extracción; debería ser la **Integridad Arquitectónica**.

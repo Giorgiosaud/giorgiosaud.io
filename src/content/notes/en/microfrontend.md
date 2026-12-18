@@ -24,6 +24,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: micro frontend architecture: what it actually is, when it makes sense, real tradeoffs. Sign in and comment: https://www.giorgiosaud.io/notebook/000003 #Architecture #MicrofrontendsAreJustFrontends
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about micro frontends, what they really are as an architecture and when they actually make sense.
+
 In a [previous article at modyo blog](https://blog.modyo.com/posts/micro-frontends-empower-your-developers-to-build-better-digital-products), we talked about how micro frontends offer more freedom for teams and deliver more efficient applications. Because of this, they are becoming popular among architects and developers because large organizations and industry leaders are successfully managing their own web applications using micro frontend architectures.
 
 We can begin by first explaining how to determine if something is a trend that won’t last long, a new way of making things that people are beginning to adopt, or a widely accepted architecture. Let’s start by defining the word, architecture:

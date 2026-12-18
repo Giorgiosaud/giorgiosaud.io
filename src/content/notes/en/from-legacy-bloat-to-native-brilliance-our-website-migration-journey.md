@@ -28,6 +28,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: migrated from legacy bloat to native web standards. Faster, leaner, fewer regrets. Sign in and comment: https://www.giorgiosaud.io/notebook/FLBTNB #WebDev #BloatNoBueno #NativeOrNative
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about how I migrated this site from legacy frameworks to native HTML and CSS, and what I learned on the way.
+
 Over the past year, I embarked on a mission that many developers know but often dread: refactoring my web application. The project, this notebook and portal in the developers knowledge sector, was weighed down by months of accumulated technical debt, heavy frameworks, and a lot of refactors that led me to make the final one. My goal was clear: migrate to modern, native CSS and HTML features to build a faster, more maintainable, and highly accessible platform for the future.
 
 This is the story of my journey – the tools I adopted, the challenges I faced, and the rewarding results.

@@ -20,6 +20,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de las scroll-driven animations en CSS, que en 2026 por fin están listas para reemplazar a `IntersectionObserver` en producción.
+
 ## Scroll Animations: Ahora Listas para Producción
 
 Lo que era experimental en 2024 ahora es estable en 2026. Las animaciones impulsadas por scroll tienen amplio soporte de navegadores y están listas para producción sin intersection observers de JavaScript.

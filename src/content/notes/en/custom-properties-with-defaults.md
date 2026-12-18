@@ -24,6 +24,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: CSS custom properties with defaults: pseudo-private vs @property. When to use each. Sign in and comment: https://www.giorgiosaud.io/notebook/LVCSTP #CSS #CSSVariablesHaveDefaultsToo
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about default values in CSS custom properties: the classic pseudo-private `--_` pattern versus the modern `@property` rule.
+
 Back in 2021, Lea Verou shared a brilliant pattern for handling default values in CSS variables. Now, in 2026, while that pattern remains useful, we also have the powerful `@property` rule as a standard feature. Let's look at both the "Classic" and "Modern" ways to handle component defaults.
 
 ### The "Classic" Way: The `--_property` Pattern

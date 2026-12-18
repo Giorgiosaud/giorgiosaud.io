@@ -21,6 +21,8 @@ coverAlt: "Web Push Notifications con Astro y Vercel"
 lang: es
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de Web Push Notifications en un sitio Astro desplegado en Vercel, desde las VAPID keys hasta todo lo que se rompe en el camino.
+
 Web Push te permite enviar notificaciones a usuarios incluso cuando no están en tu sitio. Lo agregué a este blog para que los lectores puedan optar por recibir alertas de nuevos posts. La implementación es directa en principio — pero hay suficientes piezas móviles como para que valga la pena recorrerlas todas, incluyendo qué se rompe cuando falta una.
 
 ## Cómo funciona Web Push

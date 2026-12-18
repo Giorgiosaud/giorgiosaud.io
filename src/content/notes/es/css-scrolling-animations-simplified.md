@@ -19,6 +19,8 @@ coverAlt: mouse and css logo
 slug: css-animaciones-con-scroll-simplificado
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de animaciones de scroll con CSS puro, usando `animation-timeline` y `animation-range` en vez de un montón de JavaScript.
+
 ## Introducción
 
 Aquí hablaremos sobre la versión simplificada de las Animaciones de Scroll CSS, nos concentraremos en 2 maneras principales de implementar esta animación de scroll solo con css, ambas usando la notación `animation-timeline` y ``animation-range```

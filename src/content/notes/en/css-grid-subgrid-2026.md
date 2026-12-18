@@ -27,6 +27,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: CSS subgrid is universal in 2026. Card alignment nightmares: solved. Sign in and comment: https://www.giorgiosaud.io/notebook/cssgrd #CSS #Grid #AlignmentTherapy
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about subgrid, which finally works in every major browser and lets me align cards without hacks.
+
 ## Subgrid: The Missing Piece is Now Universal
 
 CSS Grid revolutionized layout in 2017. Subgrid, which allows nested elements to participate in their parent's grid, took years to achieve full browser support. In 2026, it's everywhere - and it changes everything about complex layouts.

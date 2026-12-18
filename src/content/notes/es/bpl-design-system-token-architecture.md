@@ -40,6 +40,8 @@ twitterCopy: |
   Querido notebook jajaja, naaaa vamos al grano: dejamos de registrar los tokens de color con @property: un color registrado resuelve light-dark() donde se declara y rompe el theming anidado. Cuatro niveles y cinco reglas: https://www.giorgiosaud.io/es/cuaderno/tknsbp #CSS #ElCSSEsLaAPI
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo el BPL Design System conecta sus tokens: cuatro niveles, solo custom properties de CSS y nada de `@property`.
+
 Todo design system termina enfrentando la misma pregunta: *¿cómo cambia un cliente el color de marca sin hacer fork del CSS?*
 
 La mayoría la resuelve con un build step: un archivo de tema, un mapa de Sass, una config de Tailwind, un provider de JavaScript. [BPL DS](https://ds.bepartnerlabs.com), el design system que usamos en Be Partner Labs, la resuelve solo con custom properties de CSS. No hay runtime ni build step del lado del consumidor: importas una hoja de estilos y defines una variable. Eso es también lo que lo hace framework-agnostic. El mismo `@import '@be-partner-labs/ds/full'` funciona en un layout de Astro, en una app de Next.js o en un HTML estático, porque a las custom properties no les importa quién renderiza el markup.

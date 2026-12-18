@@ -23,6 +23,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: self-healing URLs in Astro: rename your posts without breaking a single link. Sign in and comment: https://www.giorgiosaud.io/notebook/000010 #Astro #SelfHealingNotSelfHelp
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about self-healing URLs in Astro, so I can rename a post without breaking every link that already points to it.
+
 First start to define what a self-healing URL is, a self-healing URL is like [medium. com](https://giorgiosaud.medium.com) posts a URL that has a unique identifier to allow redirect to a beauty URL path the structure of the URL normally is `https://giorgiosaud.medium.com/arquitectura-de-micro-frontend-trabaja-inteligentemente-no-m%C3%A1s-duro-8995417d821a` this structure is the ${baseUrl}/${post-name}-${id} this is the one which allows us to detect a malformed URL, if this is in the name will be replaced with the original one for example `https://giorgiosaud.medium.com/anything-8995417d821a` will redirect you to the self-healed original URL,
 
 In other frameworks, it is easy to find information about it but in Astro, I can't find any doc related to it I made my implementation in which I use a self-healing ID in the content post, manually generated and I will add this ID to all my shareable links, and I made the implementation o a new [redirect] page inside /notebook path in pages folder:

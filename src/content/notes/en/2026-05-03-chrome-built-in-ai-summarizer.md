@@ -27,6 +27,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: Chrome now ships a native Summarizer API. No keys, no server, no cost. Runs on device. Sign in and comment: https://www.giorgiosaud.io/notebook/chrmbl #AI #Chrome #FreeAIUntilItIsnt
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about the Summarizer API that comes built into Chrome, and why I put it on this blog.
+
 So you've probably noticed the 🤖 button floating on this page. That's Chrome's built-in Summarizer API in action — no server, no API key, the model runs entirely on your device. I thought it was worth writing about because it changes how we think about adding AI to the web.
 
 ## What's going on here?

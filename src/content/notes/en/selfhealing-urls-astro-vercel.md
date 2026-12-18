@@ -27,6 +27,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: self-healing URLs on Astro + Vercel: the gotchas that silently break things and the fix. Sign in and comment: https://www.giorgiosaud.io/notebook/slfhvr #Astro #Vercel #VercelGotchasAreReal
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about self-healing URLs in Astro + Vercel, the trick that keeps my links alive even when a post's slug changes.
+
 A self-healing URL is a short code embedded in a URL that lets the server redirect to the correct destination even if the rest of the URL is wrong or outdated. This post documents the real implementation path — including every approach that failed — on an Astro site deployed to Vercel.
 
 ## What Self-Healing URLs Solve

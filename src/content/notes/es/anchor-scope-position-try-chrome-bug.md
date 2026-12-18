@@ -20,6 +20,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de un bug de Chrome en el que `anchor-scope` más `position-try-fallbacks` ancló mis tooltips al elemento equivocado.
+
 Quería eliminar una API.
 
 El tooltip de mi design system soporta CSS Anchor Positioning, pero solo si haces opt-in por instancia. Tienes que colgarle tú mismo un dashed-ident único al wrapper:

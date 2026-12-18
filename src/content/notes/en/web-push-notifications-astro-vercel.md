@@ -28,6 +28,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: web push notifications in Astro + Vercel: VAPID keys, service workers, and everything that can go wrong. Sign in and comment: https://www.giorgiosaud.io/notebook/wbpshn #Astro #VAPIDKeysAreNotEasyOkay
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about Web Push Notifications in an Astro site on Vercel, from VAPID keys to everything that breaks along the way.
+
 Web Push lets you send notifications to users even when they're not on your site. I added it to this blog so readers can opt in to new post alerts. The implementation is straightforward in principle — but there are enough moving parts that it's worth walking through all of them, including what breaks when one is missing.
 
 ## How Web Push works

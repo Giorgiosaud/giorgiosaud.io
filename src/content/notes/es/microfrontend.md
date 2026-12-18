@@ -17,6 +17,8 @@ cover: ../../../assets/images/microfrontend_klswbm.webp
 coverAlt: Multi apps en un page
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de micro frontends, qué son de verdad como arquitectura y cuándo tienen sentido.
+
 En un [artículo anterior](https://es.modyo.com/blog/los-micro-frontends-permiten-a-tus-desarrolladores-crear-mejores-productos-digitales), hablamos de cómo los micro frontends ofrecen más libertad a los equipos y aplicaciones más eficientes. Por ello, se están haciendo populares entre los arquitectos y desarrolladores porque grandes organizaciones y líderes de la industria están gestionando con éxito sus propias aplicaciones web utilizando arquitecturas de micro frontends.
 
 Podemos empezar explicando primero cómo determinar si algo es una tendencia que solo está de moda, una nueva forma de hacer las cosas que la gente está empezando a adoptar, o una arquitectura ampliamente aceptada. Empecemos por definir la palabra, arquitectura:

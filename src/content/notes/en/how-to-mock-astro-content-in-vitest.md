@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: mocking astro:content in Vitest is not obvious. Here is the exact pattern that works. Sign in and comment: https://www.giorgiosaud.io/notebook/hwtmck #Astro #Vitest #MockItLikeYouMeanIt
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about how to mock `astro:content` in Vitest so my collection helpers get real unit tests.
+
 If you've built helpers that call `getCollection` from `astro:content`, you've probably noticed that unit testing them is non-trivial. The module is virtual — it doesn't exist on disk — so Vitest can't resolve it like a normal import. And if your helper reads `import.meta.env.DEV` to decide whether to include drafts, you've got a second problem on top of that.
 
 Here's exactly how I got it working.

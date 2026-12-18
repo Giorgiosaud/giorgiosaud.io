@@ -27,6 +27,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: analyzing Venezuela's recovery as a system refactoring problem. Critical path, dependencies, rollback. Sign in and comment: https://www.giorgiosaud.io/notebook/rfctrn #Venezuela #RefactoringANation
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about Venezuela as a system that needs refactoring, and why I think Puerto Ordaz should be its root node.
+
 We are witnessing what could be the most ambitious **deployment** of the modern era: the transformation of Venezuela under a tutelage or integration model with the United States ("State 51"). As a Solution Architect, I view this process not as a loss, but as a necessary **systemic refactoring** for a country whose institutional "source code" was corrupted by decades of caudillismo.
 
 The true light of hope is not a new messiah, but the definitive elimination of that figure through an **imported system of checks and balances**.

@@ -43,6 +43,8 @@ twitterCopy: |
   Querido notebook jajaja, naaaa vamos al grano: le di a mi cuaderno dos tools WebMCP de solo lectura para agentes en el navegador. Ojo: ahora es document.modelContext y las tools se quitan con un AbortSignal: https://www.giorgiosaud.io/es/cuaderno/wbmcpn #WebMCP #ToolsNoScreenshots
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de WebMCP y de las dos herramientas de solo lectura que agregué para que los agentes de navegador puedan buscar y leer este cuaderno sin hacer scraping.
+
 Ver a un agente de navegador usar un sitio web hoy es un poco doloroso. Toma un screenshot, lee el árbol de accesibilidad, adivina cuál input es el buscador, escribe, espera, toma otro screenshot y cruza los dedos para que los resultados que está viendo sean los que pidió.
 
 Este cuaderno ya tiene una API de búsqueda. Ya sirve cada nota como Markdown limpio (así es como [funciona llms.txt aquí](https://www.giorgiosaud.io/es/cuaderno/llms-txt-implementation-llmstx)). Un agente no debería tener que *inferir* nada de eso a partir de píxeles.

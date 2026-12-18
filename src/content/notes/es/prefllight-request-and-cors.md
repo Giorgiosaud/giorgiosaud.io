@@ -22,6 +22,8 @@ coverAlt: Entendiendo peticiones Preflight y CORS
 slug: peticiones-preflight
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de CORS y las peticiones preflight, lo que hace realmente el navegador antes de que tu request cross-domain salga.
+
 Cuando hablamos de aplicaciones del lado del cliente, ventajas de los microservicios y micro-frontend, integraciones desde el lado del cliente y cómo hacer que nuestras aplicaciones sean más independientes, estamos hablando de estos problemas comunes, describámoslos brevemente.
 
 CORS (intercambio de recursos entre orígenes): por razones de seguridad de comunicación, los navegadores restringen las solicitudes entre dominios, pero ¿qué es una solicitud entre dominios? Imagine una web servida desde una URL

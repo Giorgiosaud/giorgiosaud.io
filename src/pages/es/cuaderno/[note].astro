@@ -57,7 +57,6 @@ llmPath={`/es/cuaderno/${page.id}.md`}
 <ScrollTracker client:idle noteId={selfHealing} lang="es" threshold={0.5} />
 <figure style={`view-transition-name:note-img-${page.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`}>
   {cover && coverAlt && <Picture src={cover} alt={coverAlt} width={500}/>}
-  <figcaption>{coverAlt}</figcaption>
 </figure>
 <AISummarizer lang="es" noteId={selfHealing} />
 <article id="content">

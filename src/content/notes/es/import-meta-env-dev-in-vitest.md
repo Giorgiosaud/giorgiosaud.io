@@ -19,6 +19,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de por qué `vi.stubEnv('DEV', 'false')` no hace lo que esperarías con `import.meta.env.DEV` en Vitest.
+
 Este me costó una sesión de debugging. Post corto, pero vale la pena escribirlo.
 
 ## El Problema

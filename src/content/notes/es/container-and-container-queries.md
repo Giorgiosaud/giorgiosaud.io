@@ -19,6 +19,8 @@ coverAlt: Marquesinas de contenedores
 slug: container-y-query-containers
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de `@container` y de cómo usé las container queries en el rediseño de este notebook.
+
 Las consultas de contenedor (container queries) son una característica de Baseline 2023, ya disponible en todos los navegadores principales, incluidos Chrome, Edge, Firefox y Safari.
 
 - [Aquí está la especificación](https://developer.mozilla.org/en-US/docs/Web/CSS/@container)

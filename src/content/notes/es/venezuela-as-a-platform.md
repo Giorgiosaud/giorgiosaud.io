@@ -21,6 +21,8 @@ coverAlt: Red abstracta de nodos industriales conectando a Venezuela con el mund
 slug: venezuela-como-plataforma
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de Venezuela como plataforma, y de lo que haría falta para re-arquitecturar el país para la inversión global en 2026.
+
 Esta es una serie de post que realizare basados en mi experiencia como Venezolano y lo que he aprendido en mi carrera profesional.
 
 En el mundo del software, cuando un sistema se vuelve tan legado, tan fragmentado y tan desconectado que ya no puede servir a sus usuarios, no solo aplicamos parches: hacemos un **re-platforming**.

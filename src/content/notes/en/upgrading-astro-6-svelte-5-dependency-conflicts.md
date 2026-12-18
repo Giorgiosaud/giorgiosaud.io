@@ -27,6 +27,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: upgrading Astro 6 + Svelte 5 + Better Auth 1.6 in production. Everything that broke and how I fixed it. Sign in and comment: https://www.giorgiosaud.io/notebook/pgrdng #Astro #UpgradeOrDieTrying
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about what broke when I upgraded this site to Astro 6 and how I fixed it.
+
 I spent a Sunday upgrading giorgiosaud.io from Astro 5 to Astro 6, `@astrojs/svelte` 7 to 8, and `better-auth` 1.4 to 1.6. The build broke in three distinct ways. Here's a post-mortem so you don't have to rediscover each one.
 
 ## Issue 1: Async IIFE inside `onMount` breaks Svelte TypeScript preprocessing

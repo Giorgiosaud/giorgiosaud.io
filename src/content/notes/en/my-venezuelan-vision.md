@@ -28,6 +28,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: applying solution architecture to Venezuela's industrial recovery. Automation, strategy, and systems thinking at national scale. Sign in and comment: https://www.giorgiosaud.io/notebook/rpltfr #Venezuela #ArchitectingANation
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about Venezuela, and how I would prioritize automation in oil, mining and tourism if I look at the country as a system to re-platform.
+
 When we talk about the recovery of a nation, especially one with the industrial weight of Venezuela, we are not just talking about repairing machinery or opening wells. We are entering an age of investment where the challenge isn't just "bringing it back," but "bringing it forward."
 
 As an Industrial Engineer working as a Solution Architect, I look at Venezuela's landscape—the massive oil reservoirs, the strategic mining arc in the south (Gold, Bauxite, Aluminum, Iron), and the immense potential of the tourism industry—and I see a complex system architecture that requires a critical refactoring.

@@ -25,6 +25,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: one CSS grid class for responsive layouts. No breakpoints, no media queries, just math. Sign in and comment: https://www.giorgiosaud.io/notebook/GSWBRL #CSS #Grid #OneClassToRuleThemAll
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about the single `.content-grid` class I use for the responsive layouts on this site, with no media queries.
+
 ## Intro
 
 I’m a big fan of Kevin Powell’s YouTube channel, and while I can’t recall the exact video, his grid structure ideas inspired the layout for my site. If you want to dive deeper, check out Kevin’s [grid videos here](https://www.youtube.com/@KevinPowell/search?query=grid).

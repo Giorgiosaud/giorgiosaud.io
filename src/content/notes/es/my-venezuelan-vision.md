@@ -21,6 +21,8 @@ cover: ../../../assets/images/Venezuela.png
 coverAlt: Visualización abstracta de la automatización industrial en el paisaje venezolano
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de Venezuela, y de cómo priorizaría la automatización en petróleo, minería y turismo si miro al país como un sistema que hay que re-plataformar.
+
 Cuando hablamos de la recuperación de una nación, especialmente una con el peso industrial de Venezuela, no estamos hablando solo de reparar maquinaria o abrir pozos. Estamos entrando en una era de inversión donde el desafío no es solo "traerla de vuelta", sino "llevarla hacia adelante".
 
 Como Ingeniero Industrial que trabaja como Arquitecto de Soluciones, observo el panorama de Venezuela—los enormes yacimientos de petróleo, el estratégico arco minero del sur (Oro, Bauxita, Aluminio, Hierro) y el inmenso potencial de la industria turística—y veo una arquitectura de sistemas complejos que requiere una refactorización crítica.

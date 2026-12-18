@@ -28,6 +28,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: my notebook now registers WebMCP tools: search_notes and read_note. Heads up: it's document.modelContext now, and tools unregister via AbortSignal. Sign in and comment: https://www.giorgiosaud.io/notebook/wbmcpn #WebMCP #ToolsNotScreenshots
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about WebMCP and the two read-only tools I added so browser agents can search and read this notebook without scraping it.
+
 Watch a browser agent use a website today and it's a little painful. It takes a screenshot, reads the accessibility tree, guesses which input is the search box, types, waits, takes another screenshot, and hopes the results it's looking at are the ones it asked for.
 
 This notebook already has a search API. It already serves every note as clean Markdown (that's how [llms.txt works here](https://www.giorgiosaud.io/notebook/llms-txt-implementation-llmstx)). An agent shouldn't have to *infer* any of that from pixels.

@@ -20,6 +20,8 @@ coverAlt: "CSP sin unsafe-inline en Astro y Vercel"
 lang: es
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo saqué `'unsafe-inline'` de mi Content Security Policy en un sitio Astro desplegado en Vercel.
+
 Estaba auditando los headers de seguridad de este sitio y me di cuenta de que mi `script-src` tenía `'unsafe-inline'`. Esa directiva hace inútil casi toda la protección contra XSS — cualquier script inline se ejecuta, incluidos los que un atacante inyectó. El problema: Astro genera scripts inline por todos lados y no quería agregar middleware solo para manejar nonces.
 
 Los hashes resultaron ser el enfoque correcto para un sitio mayormente estático. Pero llegar ahí no fue camino recto. Este post cubre la implementación completa *y* cada error que cometí en producción.

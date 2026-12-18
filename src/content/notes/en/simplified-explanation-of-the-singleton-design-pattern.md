@@ -29,6 +29,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: the Singleton pattern: simplified, honest, and when to actually use it. Sign in and comment: https://www.giorgiosaud.io/notebook/000011 #DesignPatterns #OnlyOneInstance
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about the Singleton pattern, explained simply, and the few cases where it actually earns its place.
+
 in this blog post, I will try to explain the pattern in a simplified way the Singleton Design Pattern, its main purpose is to reconstruct the instantiation of a class to a singular instance, I need to clarify that the use case is very difficult to find but if you think about it in a deeper way I found some interesting uses.
 
 The more known use case is to use a class to define the configuration of an application, to make use of this pattern in this use case we need to define a Class with the definitions and a configuration that can instantiate the class only if this instance does not exist like this

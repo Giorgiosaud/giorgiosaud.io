@@ -24,6 +24,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: browser-native AI summarization is shipping. The Summary API is here and worth your attention. Sign in and comment: https://www.giorgiosaud.io/notebook/SMMPPN #AI #SummarizeAllTheThings
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about the new Summary API, which lets you generate AI summaries of web content directly in the browser.
+
 ## What is the Summary API?
 
 The new Summary API is a browser feature that allows developers and users to generate AI-powered summaries of web content directly in the browser. This API leverages advanced language models to provide concise, relevant, and readable summaries for articles, documentation, and more.

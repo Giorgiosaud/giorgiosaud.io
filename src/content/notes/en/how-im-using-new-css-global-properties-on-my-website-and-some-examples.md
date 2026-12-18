@@ -24,6 +24,9 @@ linkedinCopy: |
 twitterCopy: |
   Dear notebook haha, nah, let's get to the point: new CSS global properties in production: cleaner theming, simpler transitions. Real examples. Sign in and comment: https://www.giorgiosaud.io/notebook/NCSSPG #CSS #CSSEvolvesAgain
 ---
+
+Dear notebook haha, nah, let's get to the point: today I want to write about the new CSS global properties I'm using on this site, like `color-scheme` for light and dark themes and view transitions between pages.
+
 In my latest project, I explored some exciting CSS features that simplify web development and enhance the user experience. These tools are perfect for creating modern, dynamic websites with surprisingly little code.
 
 In this notebook post, I’ll share my experience with new CSS global properties that are particularly useful for implementing light-dark theme support directly in CSS and creating smooth view transitions between pages. Let's dive in!

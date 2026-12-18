@@ -22,6 +22,8 @@ coverAlt: Hombre en pc
 slug: problemas-comunes-en-integraciones-front
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de CSP, el header `Content-Security-Policy`: qué es y qué te deja restringir.
+
 Hola, bienvenido a otra mini publicación. Se trata de CSP. Comencemos definiendo la política de seguridad de contenido de CSP. Esta es una capa de seguridad basada en la mitigación de ataques XSS e inyección de datos.
 starred: true
 

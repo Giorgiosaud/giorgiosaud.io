@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: llms.txt: make your site readable by AI crawlers. Implemented in Astro in an afternoon. Sign in and comment: https://www.giorgiosaud.io/notebook/llmstx #AI #SEO #AIReadableOrInvisible
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about `llms.txt` and how I implemented it in Astro for giorgiosaud.io.
+
 So you've probably noticed that AI assistants are increasingly used to look things up on the web. The problem is that HTML pages are noisy — navigation, footers, cookie banners, ads — and LLMs have to work harder to extract the actual content.
 
 `llms.txt` is an emerging standard (think `robots.txt` but for AI) that lets you provide a structured index of your site's content in plain text. I added it to giorgiosaud.io and it took about 20 minutes.

@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: type-safe i18n in TypeScript with full autocomplete for nested translation keys. No codegen. Sign in and comment: https://www.giorgiosaud.io/notebook/typsf1 #TypeScript #AutocompleteOrAnarchy
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about how I made my translation keys type-safe in TypeScript with a recursive type.
+
 So you've been there: you write `t('nav.hoem')` instead of `t('nav.home')`, ship it, and a user reports a blank link on production. Runtime error. No warning at build time. Nothing.
 
 The usual approach to i18n treats translation keys as plain strings — which means TypeScript can't help you. I wanted autocomplete and compile-time errors for every key used on giorgiosaud.io, so I built a type that extracts all valid key paths from the translation object itself.

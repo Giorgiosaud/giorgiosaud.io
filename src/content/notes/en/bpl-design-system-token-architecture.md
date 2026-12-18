@@ -28,6 +28,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: 4 token levels, zero JS, and why we un-registered our theme tokens from @property: light-dark() should resolve where a token is used, not where it is declared. https://www.giorgiosaud.io/notebook/tknsbp #CSS #FourLevelsNoProperty
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about how the BPL Design System wires its tokens: four levels, plain CSS custom properties and no `@property`.
+
 Every design system eventually has to answer the same question: *how does a client change the brand color without forking the CSS?*
 
 Most answer it with a build step — a theme file, a Sass map, a Tailwind config, a JavaScript provider. [BPL DS](https://ds.bepartnerlabs.com), the design system we use at Be Partner Labs, answers it with nothing but CSS custom properties. There's no runtime and no build step on the consumer side: you import a stylesheet and set a variable. That's also what makes it framework-agnostic. The same `@import '@be-partner-labs/ds/full'` works in an Astro layout, a Next.js app or a static HTML file, because custom properties don't care who renders the markup.

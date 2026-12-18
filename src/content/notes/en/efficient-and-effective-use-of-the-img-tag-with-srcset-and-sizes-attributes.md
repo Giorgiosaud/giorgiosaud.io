@@ -24,6 +24,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: srcset and sizes: stop serving 2x images to 1x screens. Your CWV will thank you. Sign in and comment: https://www.giorgiosaud.io/notebook/000002 #WebDev #SrcsetIsNotScary
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about `srcset` and `sizes`, the two `<img>` attributes that stop you from sending a 2x image to a 1x screen.
+
 In this blog post, Jorge Saud explains the efficient and effective use of the
 
 ```html

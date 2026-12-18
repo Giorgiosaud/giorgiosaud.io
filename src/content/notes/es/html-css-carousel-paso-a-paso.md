@@ -21,6 +21,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo construir un carousel completo solo con HTML y CSS: scroll snap, scroll markers y scroll buttons.
+
 Esta es la referencia de implementación definitiva para carouseles HTML + CSS — escrita para que un desarrollador (o un agente de IA) pueda seguirla desde cero hasta un carousel completamente funcional sin tocar JavaScript.
 
 ## Qué Vas a Construir

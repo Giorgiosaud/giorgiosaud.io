@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: CSS Scroll Animations are production-ready in 2026. No JS, no observers, just CSS doing what we always wanted. Sign in and comment: https://www.giorgiosaud.io/notebook/cssscr #CSS #NoMoreJSForThis #CSSWins
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about scroll-driven animations in CSS, which in 2026 are finally ready to replace `IntersectionObserver` in production.
+
 ## Scroll Animations: Now Production-Ready
 
 What was experimental in 2024 is now stable in 2026. Scroll-driven animations have broad browser support and are ready for production use without JavaScript intersection observers.

@@ -20,6 +20,8 @@ coverAlt: css props and layers examples
 slug: como-uso-layer-en-css-para-organizar-estilos-en-mi-proyecto
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de `@layer`, la regla de CSS que uso para mantener en orden los estilos de mi sitio sin pelear con la especificidad.
+
 La regla `@layer` es una de las novedades más útiles de CSS moderno para organizar y controlar el css en en proyectos grandes. Permite definir capas (layers) de estilos, facilitando la gestión de prioridades y evitando conflictos entre componentes, utilidades y estilos globales.
 
 En este post te explico cómo la estoy usando en mi sitio web y por qué puede mejorar la mantenibilidad de tus hojas de estilo.

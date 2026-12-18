@@ -20,6 +20,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de la Summarizer API de Chrome en 2026, ahora que dejó atrás el origin trial, y de los patrones para usarla en producción.
+
 ## API Summarizer de Chrome: De Experimental a Producción
 
 Lo que comenzó como un origin trial en 2024 ahora es una característica estándar de Chrome en 2026. La API Summarizer trae resumen de texto impulsado por IA directamente al navegador - sin claves de API, sin costos de servidor, sin datos saliendo del dispositivo.

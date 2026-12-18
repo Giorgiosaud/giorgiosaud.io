@@ -28,6 +28,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: sharing state between React, Vue, and Svelte in Astro with Nanostores. Tiny library, big clarity. Sign in and comment: https://www.giorgiosaud.io/notebook/shrngs #Astro #NanoButMighty
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about sharing state between islands built with different frameworks in Astro.
+
 Here's a problem that's specific to Astro's islands model: you have a React component, a Vue component, and a Svelte component on the same page. They need to share state. How?
 
 Redux is React-only. Vuex is Vue-only. Svelte's built-in stores don't cross framework boundaries. Props drilling doesn't work between independent islands — there's no shared parent.

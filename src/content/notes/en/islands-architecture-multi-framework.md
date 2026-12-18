@@ -27,6 +27,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: React + Vue + Svelte in one project, only hydrating what needs to be interactive. Astro Islands. Sign in and comment: https://www.giorgiosaud.io/notebook/slndsr #Astro #HydrateResponsibly
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about how I run React, Vue and Svelte in the same Astro project thanks to islands.
+
 This site uses React, Vue, and Svelte — all on the same page in some places. That's not an accident or a sign of chaos. It's Astro's islands architecture doing exactly what it's designed for.
 
 The core idea: your page is static HTML by default. JavaScript only ships for the specific components that need it, and each component ("island") hydrates independently. The header? Zero JS. The interactive counter demo? Hydrated when it enters the viewport. The contact form? Hydrated immediately on load. You control each one.

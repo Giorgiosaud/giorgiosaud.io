@@ -22,6 +22,8 @@ tags:
   - astro
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo compartir estado entre islands hechas con frameworks distintos en Astro.
+
 En Islands Architecture podés tener un componente en React, otro en Vue y otro en Svelte en la misma página. El problema es que cada framework tiene su propio sistema de estado — Redux no le habla a Svelte stores, y el Context de React no cruza límites de framework.
 
 La solución que uso en este sitio es Nanostores. Son ~300 bytes, sin dependencias, y funcionan igual en React, Vue y Svelte.

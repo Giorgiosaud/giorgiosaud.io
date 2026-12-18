@@ -20,6 +20,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de `@property` en 2026: custom properties tipadas y animables que ya funcionan en todos los navegadores principales.
+
 ## CSS Custom Properties: @property Es Ahora Universal
 
 Las propiedades personalizadas CSS (`--variable`) existen desde 2017, pero `@property` - que agrega tipos, valores por defecto y animación - era experimental hasta hace poco. En 2026, tiene soporte universal y cambia cómo construimos sistemas de diseño.

@@ -21,6 +21,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de un pequeño plugin de zsh que armé para ver la latencia de la API de Claude directo en el prompt de mi terminal.
+
 Si pasas mucho tiempo en Claude Code o la API de Anthropic, probablemente te has preguntado: *¿está lento ahora, o soy solo yo?* Este post explica cómo construí un pequeño plugin zsh que responde esa pregunta directamente en el prompt del terminal.
 
 ## Qué hace

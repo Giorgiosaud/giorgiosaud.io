@@ -20,6 +20,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo actualicé mis URLs autocorregidas para las nuevas content collections de Astro 5.
+
 Cuando publicás un artículo y alguien lo comparte, ese link puede vivir años. Si después renombrás el post o cambiás el slug, el link se rompe. Medium lo resuelve con un ID al final de la URL — `mi-articulo-abc123` — que siempre apunta al post correcto sin importar cómo cambió el título.
 
 Implementé lo mismo en este sitio con un campo `selfHealing` en cada nota.

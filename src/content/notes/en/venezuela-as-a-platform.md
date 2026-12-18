@@ -32,6 +32,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: Venezuela as a platform: a solution architect's take on the technical priorities for global repositioning. Sign in and comment: https://www.giorgiosaud.io/notebook/VPRNFG #Venezuela #NationScaleThinking
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about Venezuela as a platform, and what it would take to re-architect the country for global investment in 2026.
+
 This is a series of posts I will be writing based on my experience as a Venezuelan and what I have learned in my professional career.
 
 In the world of software, when a system becomes so legacy, so fragmented, and so disconnected that it can no longer serve its users, we don't just patch it—we **re-platform**.
