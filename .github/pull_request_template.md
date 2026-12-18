@@ -1,5 +1,3 @@
-# Pull Request Template
-
 <!-- Keep PRs focused and scoped. Aim for < ~300 lines changed when possible. -->
 
 ## Summary
