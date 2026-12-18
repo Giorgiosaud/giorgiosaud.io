@@ -6,12 +6,7 @@ export const prerender = false
 
 // Event types supported by the tracking API
 type TrackEventType =
-  | 'scroll_depth'
-  | 'page_view'
-  | 'engagement'
-  | 'click'
-  | 'video'
-  | 'custom'
+  'scroll_depth' | 'page_view' | 'engagement' | 'click' | 'video' | 'custom'
 
 interface TrackEvent {
   type: TrackEventType
