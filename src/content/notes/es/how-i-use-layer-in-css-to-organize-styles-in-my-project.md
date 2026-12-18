@@ -2,7 +2,7 @@
 draft: false
 selfHealing: LYRCSS
 starred: true
-title: Organiza Estilos en CSS con @layer Eficazmente
+title: "Cómo uso @layer en CSS para organizar los estilos de mi proyecto"
 description: Descubre cómo la regla @layer de CSS ayuda a estructurar y priorizar estilos de forma moderna y mantenible.
 publishDate: 2025-07-28T16:00:00.000Z
 category: migración

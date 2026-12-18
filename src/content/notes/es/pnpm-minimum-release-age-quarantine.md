@@ -19,7 +19,7 @@ tags:
   - dependencias
   - "2026"
 linkedinCopy: |
-  Compañeros devs — pnpm 11 me engañó dos veces en una tarde.
+  Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de la cuarentena de pnpm 11: me engañó dos veces en una tarde.
 
   Ahora retiene las versiones nuevas en una cuarentena de 24 horas por defecto. Buena decisión: la mayoría de los ataques de supply chain en npm se detectan y se retiran en horas.
 
@@ -38,7 +38,7 @@ linkedinCopy: |
 
   #pnpm #SeguridadSupplyChain #NodeJS #DesarrolloWeb #DevOps #EsperaUnDía #LaCuarentenaEsUnaFeature
 twitterCopy: |
-  Compañeros devs — pnpm 11: `pnpm outdated` esconde versiones de menos de 24 h, y forzar una escribe excepciones en pnpm-workspace.yaml. Revisa tu diff: https://www.giorgiosaud.io/es/cuaderno/pnpm11 #pnpm #LaCuarentenaEsUnaFeature
+  Querido notebook jajaja, naaaa vamos al grano: pnpm 11: `pnpm outdated` esconde versiones de menos de 24 h, y forzar una escribe excepciones en pnpm-workspace.yaml. Revisa tu diff: https://www.giorgiosaud.io/es/cuaderno/pnpm11 #pnpm #LaCuarentenaEsUnaFeature
 ---
 
 Estaba haciendo un bump rutinario de dependencias en un proyecto y dos cosas parecían bugs.

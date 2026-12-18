@@ -1,7 +1,7 @@
 ---
-draft: true
+draft: false
 slug: animaciones-scroll-css-2026
-title: "CSS Scroll Animations 2026: View Timeline Ahora Estable"
+title: "Animaciones de scroll en CSS en 2026: adiós IntersectionObserver"
 description: "Las animaciones impulsadas por scroll están listas para producción. Aprende view timeline, scroll timeline y animation-range para efectos sin JavaScript."
 publishDate: 2026-01-02
 cover: ../../../assets/images/css-scroll-animations-2026.png

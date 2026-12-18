@@ -1,7 +1,7 @@
 ---
 fmContentType: Notas
 draft: false
-title: Entendiendo el Header Content Security Policy (CSP)
+title: "El header CSP: qué es y qué puede restringir"
 selfHealing: "000001"
 description: Descubre cómo implementar Content Security Policy (CSP) para proteger tu sitio web de ataques XSS e inyección de datos.
 starred: true

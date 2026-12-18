@@ -1,7 +1,7 @@
 ---
 draft: false
 selfHealing: "000002"
-title: "Mastering the <img> Tag: srcset and sizes Explained"
+title: "srcset and sizes: Stop Serving 2x Images to 1x Screens"
 description: Learn to optimize images with the <img> tag using srcset and sizes for better performance and responsiveness in web design.
 publishDate: 2023-05-08T15:39:00.000Z
 category: Tutorials
@@ -16,12 +16,12 @@ tags:
 cover: ../../../assets/images/link_siloo8.webp
 coverAlt: Link from zelds viewen pics
 linkedinCopy: |
-  Fellow devs — most of us use img tags every day and most of us are leaving performance on the table by not using srcset and sizes correctly. The browser can pick the right image for the right screen but only if you give it the right hints. I break down the exact syntax, the mental model for sizes, and the real-world impact on Core Web Vitals. Sign in and tell me if you have tackled this in your projects.
+  Dear notebook haha, nah, let's get to the point: today I want to write about srcset and sizes on the img tag. Most of us use img tags every day and most of us are leaving performance on the table by not using srcset and sizes correctly. The browser can pick the right image for the right screen but only if you give it the right hints. I break down the exact syntax, the mental model for sizes, and the real-world impact on Core Web Vitals. Sign in and tell me if you have tackled this in your projects.
   Read more: https://www.giorgiosaud.io/notebook/000002
   
   #WebDev #FrontEnd #Performance #Images #CoreWebVitals #SrcsetIsNotScary #ResponsiveImages
 twitterCopy: |
-  Fellow devs — srcset and sizes: stop serving 2x images to 1x screens. Your CWV will thank you. Sign in and comment: https://www.giorgiosaud.io/notebook/000002 #WebDev #SrcsetIsNotScary
+  Dear notebook haha, nah, let's get to the point: srcset and sizes: stop serving 2x images to 1x screens. Your CWV will thank you. Sign in and comment: https://www.giorgiosaud.io/notebook/000002 #WebDev #SrcsetIsNotScary
 ---
 
 In this blog post, Jorge Saud explains the efficient and effective use of the

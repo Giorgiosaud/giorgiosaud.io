@@ -1,7 +1,7 @@
 ---
-draft: true
+draft: false
 slug: api-view-transitions
-title: "View Transitions API: Navegación Fluida entre Páginas"
+title: "Transiciones entre páginas con una regla CSS: View Transitions"
 description: "Aprende a agregar transiciones suaves entre páginas con una sola regla CSS, personalizar animaciones para elementos específicos y crear experiencias tipo SPA sin JavaScript."
 publishDate: 2026-01-02
 cover: ../../../assets/images/view-transitions-api.png

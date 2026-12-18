@@ -2,7 +2,7 @@
 draft: false
 selfHealing: "000016"
 starred: true
-title: Mastering CSS Scrolling Animations Easily
+title: "animation-timeline and animation-range: Scroll Animations Simplified"
 description: Master CSS scrolling animations with our simplified guide, focusing on native solutions using animation-timeline and animation-range.
 publishDate: 2025-02-10T18:15:00.000Z
 category: development
@@ -16,12 +16,12 @@ tags:
 cover: ../../../assets/images/css-animations.webp
 coverAlt: CSS Scrolling Animations Simplified
 linkedinCopy: |
-  Fellow devs — animation-timeline and animation-range are the two CSS properties that make scroll-driven animations actually readable. I wrote a simplified guide that skips the academic spec-speak and goes straight to the patterns you will actually use. If you have been putting off learning scroll animations because the docs look intimidating, this is the starting point. Sign in and tell me which animation you are building first.
+  Dear notebook haha, nah, let's get to the point: today I want to write about animation-timeline and animation-range. They're the two CSS properties that make scroll-driven animations actually readable. I wrote a simplified guide that skips the academic spec-speak and goes straight to the patterns you will actually use. If you have been putting off learning scroll animations because the docs look intimidating, this is the starting point. Sign in and tell me which animation you are building first.
   Read more: https://www.giorgiosaud.io/notebook/000016
   
   #CSS #Animation #FrontEnd #WebDev #SimplifiedOrBust #ScrollAndLearn #CSSIsNotSoScary
 twitterCopy: |
-  Fellow devs — CSS scroll animations demystified. animation-timeline, animation-range: the parts that actually matter. Sign in and comment: https://www.giorgiosaud.io/notebook/000016 #CSS #SimplifiedOrBust
+  Dear notebook haha, nah, let's get to the point: CSS scroll animations demystified. animation-timeline, animation-range: the parts that actually matter. Sign in and comment: https://www.giorgiosaud.io/notebook/000016 #CSS #SimplifiedOrBust
 ---
 
 ## Introduction

@@ -1,5 +1,5 @@
 ---
-title: Introducing the New Summary API in Browsers
+title: "La nueva API Summary del navegador: un primer vistazo"
 description: Learn about the new Summary API, which enables browsers to generate AI-powered summaries of web content.
 publishDate: 2025-09-25T13:15:32.449Z
 cover: ../../../assets/images/summary_api.png

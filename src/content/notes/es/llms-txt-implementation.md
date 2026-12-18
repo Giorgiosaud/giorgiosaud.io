@@ -1,7 +1,7 @@
 ---
-draft: true
+draft: false
 slug: implementacion-llms-txt
-title: "Implementando llms.txt: Haz Tu Sitio Amigable para IA"
+title: "Cómo implementé llms.txt en Astro"
 description: "Aprende el estándar llms.txt para proporcionar contenido estructurado a crawlers de IA. Implementa llms.txt y endpoints .md por página para acceso de contenido optimizado para LLMs."
 publishDate: 2026-01-02
 cover: ../../../assets/images/llms-txt-implementation.png

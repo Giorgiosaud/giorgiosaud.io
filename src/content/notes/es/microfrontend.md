@@ -2,7 +2,7 @@
 fmContentType: Notas
 draft: false
 selfHealing: "000003"
-title: Micro Frontend Architecture
+title: "Micro frontends: qué son y cuándo tienen sentido"
 description: Mostrando los beneficios de la arquitectura de microfrontend y como aplicarla
 publishDate: 2023-05-08T15:39:00.000Z
 category: architecture

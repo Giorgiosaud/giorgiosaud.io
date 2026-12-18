@@ -1,7 +1,7 @@
 ---
-draft: true
+draft: false
 slug: urls-auto-reparables-astro-5
-title: "URLs Auto-Reparables en Astro 5: Actualización de Content Collections"
+title: "Actualicé mis URLs autocorregidas para las content collections de Astro 5"
 description: "Implementación actualizada de URLs auto-reparables para la nueva API de content collections de Astro 5. Aprende los cambios de getCollection a glob loaders y curación de URLs type-safe."
 publishDate: 2026-01-02
 cover: ../../../assets/images/selfhealing_url_lygv2g.webp

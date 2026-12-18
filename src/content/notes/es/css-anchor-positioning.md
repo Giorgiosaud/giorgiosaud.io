@@ -1,7 +1,7 @@
 ---
-draft: true
+draft: false
 slug: posicionamiento-css-anchor
-title: "CSS Anchor Positioning: El Futuro del Posicionamiento UI"
+title: "CSS Anchor Positioning: tooltips y popovers sin JavaScript"
 description: "Aprende a usar CSS Anchor Positioning para posicionar tooltips, modales y popovers sin librerías JavaScript. CSS nativo para ubicación precisa de elementos."
 publishDate: 2026-01-02
 cover: ../../../assets/images/css-anchor-positioning.png

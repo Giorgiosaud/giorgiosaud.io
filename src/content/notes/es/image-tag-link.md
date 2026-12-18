@@ -1,7 +1,7 @@
 ---
 fmContentType: Notas
 draft: false
-title: Entendiendo los Tag Links en Desarrollo Web
+title: "Formas de cargar CSS: inline, interna y con la etiqueta link"
 selfHealing: "000004"
 description: Descubre cómo optimizar el rendimiento de tu sitio web con técnicas efectivas para insertar CSS y mejorar la experiencia del usuario.
 publishDate: 2023-05-08T15:39:00.000Z
