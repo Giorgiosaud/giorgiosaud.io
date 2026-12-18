@@ -24,8 +24,6 @@ Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de `@layer`, 
 
 La regla `@layer` es una de las novedades más útiles de CSS moderno para organizar y controlar el css en en proyectos grandes. Permite definir capas (layers) de estilos, facilitando la gestión de prioridades y evitando conflictos entre componentes, utilidades y estilos globales.
 
-En este post te explico cómo la estoy usando en mi sitio web y por qué puede mejorar la mantenibilidad de tus hojas de estilo.
-
 ---
 
 ## ¿Qué es `@layer` en CSS?

@@ -24,7 +24,7 @@ slug: problemas-comunes-en-integraciones-front
 
 Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de CSP, el header `Content-Security-Policy`: qué es y qué te deja restringir.
 
-Hola, bienvenido a otra mini publicación. Se trata de CSP. Comencemos definiendo la política de seguridad de contenido de CSP. Esta es una capa de seguridad basada en la mitigación de ataques XSS e inyección de datos.
+Comencemos definiéndola: CSP es una capa de seguridad basada en la mitigación de ataques XSS e inyección de datos.
 starred: true
 
 Para activar CSP debes realizar una configuración en tu servidor para agregar este encabezado `Content-Security-Policy` en algunas versiones anteriores este encabezado era `X-Content-Security-Policy` `X-WebKit-CSP`
