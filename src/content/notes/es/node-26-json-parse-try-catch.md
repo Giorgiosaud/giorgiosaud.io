@@ -19,7 +19,7 @@ tags:
   - json
   - "2026"
 linkedinCopy: |
-  Un JSON mal formado puede dejar corrupta la memoria de Node 26 aunque lo atrapes con try/catch.
+  Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de JSON.parse en Node 26: un JSON mal formado puede dejar corrupta la memoria aunque lo atrapes con try/catch.
 
   Node.js lo corrigió en 26.15.1. El JSON tiene que venir profundamente anidado: lanza un SyntaxError tal como esperas, tu catch corre, el request falla limpio y el proceso sigue con la memoria corrupta. Los body parsers de los frameworks también están afectados.
 
@@ -32,7 +32,7 @@ linkedinCopy: |
 
   #NodeJS #Seguridad #JavaScript #V8 #DevOps #TryCatchNoEsUnEscudo #ActualizaYReinicia
 twitterCopy: |
-  Un JSON mal formado puede dejar corrupta la memoria de Node 26 aunque lo atrapes con try/catch. Actualiza a 26.15.1 y reinicia: https://www.giorgiosaud.io/es/cuaderno/nd26nd #NodeJS #TryCatchNoEsUnEscudo
+  Querido notebook jajaja, naaaa vamos al grano: en Node 26 un JSON mal formado puede corromper la memoria aunque lo atrapes. Actualiza a 26.15.1 y reinicia: https://www.giorgiosaud.io/es/cuaderno/nd26nd #NodeJS #TryCatchNoEsUnEscudo
 ---
 
 Cuando leí esta semana el aviso de Node.js sobre `JSON.parse`, la línea que me frenó fue esta: "Catching the error does not help." Capturar el error no sirve.
