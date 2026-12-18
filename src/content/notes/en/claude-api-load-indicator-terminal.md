@@ -30,7 +30,7 @@ twitterCopy: |
 
 Dear notebook haha, nah, let's get to the point: today I want to write about a little zsh plugin I built to show Claude API latency right in my terminal prompt.
 
-If you spend a lot of time in Claude Code or the Anthropic API, you've probably wondered: *is it slow right now, or is it just me?* This post walks through how I built a small zsh plugin that answers that question directly in my terminal prompt.
+If you spend a lot of time in Claude Code or the Anthropic API, you've probably wondered: *is it slow right now, or is it just me?* This plugin answers that question directly in my prompt.
 
 ## What It Does
 

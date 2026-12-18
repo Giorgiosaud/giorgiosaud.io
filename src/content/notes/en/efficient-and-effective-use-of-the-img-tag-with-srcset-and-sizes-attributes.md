@@ -26,13 +26,7 @@ twitterCopy: |
 
 Dear notebook haha, nah, let's get to the point: today I want to write about `srcset` and `sizes`, the two `<img>` attributes that stop you from sending a 2x image to a 1x screen.
 
-In this blog post, Jorge Saud explains the efficient and effective use of the
-
-```html
-<img />
-```
-
-tag in HTML, focusing on the srcset and sizes attributes. These attributes optimize resource usage based on the device displaying the content, enhancing performance and responsiveness.
+These attributes optimize resource usage based on the device displaying the content, enhancing performance and responsiveness.
 
 First than all, appreciate to Kevin Powell for his video at the end of the post that nspired me to make this.
 

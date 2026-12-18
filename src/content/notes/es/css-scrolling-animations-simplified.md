@@ -23,7 +23,7 @@ Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de animacione
 
 ## Introducción
 
-Aquí hablaremos sobre la versión simplificada de las Animaciones de Scroll CSS, nos concentraremos en 2 maneras principales de implementar esta animación de scroll solo con css, ambas usando la notación `animation-timeline` y ``animation-range```
+Hay 2 maneras principales de implementar esta animación de scroll solo con CSS, ambas usando la notación `animation-timeline` y ``animation-range```
 
 - [link a la especificacion](https://drafts.csswg.org/scroll-animations/#view-notation)
 

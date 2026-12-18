@@ -21,7 +21,7 @@ slug: uso-eficiente-efectivo-img-srcset-sizes
 
 Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de `srcset` y `sizes`, los dos atributos de `<img>` que evitan que le mandes una imagen 2x a una pantalla 1x.
 
-En este post, Jorge Saud explica el uso eficiente y efectivo de la etiqueta HTML `<img />`, enfocándose en los atributos srcset y sizes. Estos atributos optimizan el uso de recursos según el dispositivo que muestra el contenido, mejorando el rendimiento y la capacidad de respuesta.
+Estos atributos optimizan el uso de recursos según el dispositivo que muestra el contenido, mejorando el rendimiento y la capacidad de respuesta.
 
 Primero que todo, quiero agradecer a Kevin Powell por su video al final del post, que me inspiró a escribir esto.
 

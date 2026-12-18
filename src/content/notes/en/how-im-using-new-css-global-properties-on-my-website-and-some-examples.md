@@ -29,8 +29,6 @@ Dear notebook haha, nah, let's get to the point: today I want to write about the
 
 In my latest project, I explored some exciting CSS features that simplify web development and enhance the user experience. These tools are perfect for creating modern, dynamic websites with surprisingly little code.
 
-In this notebook post, I’ll share my experience with new CSS global properties that are particularly useful for implementing light-dark theme support directly in CSS and creating smooth view transitions between pages. Let's dive in!
-
 
 ## Light-Dark Theme Support with ```color-scheme```
 

@@ -23,8 +23,6 @@ Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de las nuevas
 
 En mi último proyecto, exploré algunas características emocionantes de CSS que simplifican el desarrollo web y mejoran la experiencia del usuario. Estas herramientas son perfectas para crear sitios web modernos y dinámicos con sorprendentemente poco código.
 
-En este post, compartiré mi experiencia con nuevas propiedades globales de CSS que son particularmente útiles para implementar soporte de temas claro-oscuro directamente en CSS y crear transiciones suaves entre páginas. ¡Vamos a ello!
-
 
 ## Soporte de Tema Claro-Oscuro con ```color-scheme```
 

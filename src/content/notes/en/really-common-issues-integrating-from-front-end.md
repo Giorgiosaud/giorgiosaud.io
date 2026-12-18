@@ -28,7 +28,7 @@ twitterCopy: |
 
 Dear notebook haha, nah, let's get to the point: today I want to write about CSP, the `Content-Security-Policy` header: what it is and what it lets you restrict.
 
-Hi welcome to another mini-post, this is about CSP let's start defining CSP content security policy this is a security layer based on mitigation of XSS attacks and data injection.
+Let's start by defining it: CSP is a security layer based on mitigation of XSS attacks and data injection.
 
 To activate CSP you must make a setup in your server configuration to add this header `Content-Security-Policy` in some older versions, this header was `X-Content-Security-Policy` `X-WebKit-CSP`
 

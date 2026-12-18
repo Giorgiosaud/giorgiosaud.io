@@ -21,15 +21,15 @@ slug: singleton-simplificado
 
 Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de Singleton explicado simple, y de los pocos casos donde de verdad se gana su lugar.
 
-in this blog post, I will try to explain the pattern in a simplified way the Singleton Design Pattern, its main purpose is to reconstruct the instantiation of a class to a singular instance, I need to clarify that the use case is very difficult to find but if you think about it in a deeper way I found some interesting uses.
+Su propósito principal es restringir la instanciación de una clase a una única instancia. Tengo que aclarar que el caso de uso es muy difícil de encontrar, pero si lo piensas más a fondo, encontré algunos usos interesantes.
 
-The more known use case is to use a class to define the configuration of an application, to make use of this pattern in this use case we need to define a Class with the definitions and a configuration that can instantiate the class only if this instance does not exist like this
+El caso de uso más conocido es usar una clase para definir la configuración de una aplicación. Para usar este patrón en ese caso necesitamos definir una clase con las definiciones y una configuración que solo instancie la clase si esa instancia no existe, así:
 
 ```js
 class AppConfig {
   constructor() {
     this.apiEndpoint = "https://api.example.com";
-    // Other configuration options
+    // Otras opciones de configuración
   }
 }
 
@@ -53,9 +53,9 @@ const AppConfiguration = (() => {
 const config = AppConfiguration.getInstance();
 ```
 
-This use case can be some const defined in a simplified way centralizing them or defining them in the env vars of the deployment process that is because is typically known as an antipattern and not a real pattern.
+Este caso de uso se puede resolver de forma más simple con unas constantes centralizadas o definiéndolas en las variables de entorno del proceso de deploy. Por eso se le conoce típicamente como un antipatrón y no como un patrón real.
 
-There are 2 ways very handful to use it, one is to use this pattern to govern the state of an application in a simplified way like a JS vanilla application there is an example of this use case
+Hay 2 formas muy útiles de usarlo. Una es usar este patrón para gobernar el estado de una aplicación de forma simple, por ejemplo en una aplicación de JS vanilla. Aquí va un ejemplo de este caso de uso:
 
 ```js
 class GlobalState {
@@ -89,16 +89,16 @@ const AppState = (() => {
   };
 })();
 
-// Usage
+// Uso
 const appState = AppState.getInstance();
-// Set Data
+// Guardar datos
 appState.setData("user", { id: 1, name: "John Doe" });
-// Get Data
+// Leer datos
 ```
 
-With this use case, we can resolve a simple state management centralized
+Con este caso de uso podemos resolver un manejo de estado simple y centralizado.
 
-The other common use case is to use as a Bus or a PubSub system to communicate 2 elements of different scopes
+El otro caso de uso común es usarlo como un Bus o un sistema PubSub para comunicar 2 elementos de scopes distintos:
 
 ```js
 class EventBus {
@@ -137,9 +137,9 @@ const EventManager = (() => {
   };
 })();
 
-// Usage
+// Uso
 const eventBus = EventManager.getInstance();
 eventBus.subscribe("userLoggedIn", (user) => {});
 ```
 
-> There are some simple examples of this implementation of the more complex to-understand design pattern the Singleton Pattern.
+> Estos son algunos ejemplos simples de cómo implementar el Singleton, uno de los patrones de diseño más difíciles de entender.

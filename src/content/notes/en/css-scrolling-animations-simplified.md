@@ -28,7 +28,7 @@ Dear notebook haha, nah, let's get to the point: today I want to write about scr
 
 ## Introduction
 
-Here we will talk about simplified version of the CSS Scrolling Animations, we will focus in 2 main ways of implementing this scroll animation only with css all both using the `animation-timeline` and ``animation-range```
+There are 2 main ways of implementing this scroll animation only with CSS, both using the `animation-timeline` and ``animation-range```
 
 - [here is the specification](https://drafts.csswg.org/scroll-animations/#view-notation)
 

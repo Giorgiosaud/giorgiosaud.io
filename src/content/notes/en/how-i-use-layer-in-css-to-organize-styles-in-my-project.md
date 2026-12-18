@@ -30,8 +30,6 @@ Dear notebook haha, nah, let's get to the point: today I want to write about `@l
 
 The `@layer` rule is one of the most useful innovations in modern CSS for organizing and controlling CSS in large projects. It allows you to define style layers, making it easier to manage priorities and avoid conflicts between components, utilities, and global styles.
 
-In this post, I’ll explain how I’m using it on my website and why it can improve the maintainability of your stylesheets.
-
 ---
 
 ## What is `@layer` in CSS?
