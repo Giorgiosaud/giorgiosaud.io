@@ -53,7 +53,7 @@ function parseFrontmatter(content: string): Record<string, string> {
   return result
 }
 
-async function collectPosts(pattern: string): Promise<PostMeta[]> {
+export async function collectPosts(pattern: string): Promise<PostMeta[]> {
   const posts: PostMeta[] = []
   for await (const file of glob(pattern, { cwd: ROOT })) {
     const fm = parseFrontmatter(readFileSync(resolve(ROOT, file), 'utf-8'))
@@ -127,6 +127,42 @@ export async function planNotifications(
   return decisions
 }
 
+export type BroadcastResult =
+  | { ok: true; sent: number }
+  | { ok: false; status: number; error: string }
+
+/**
+ * Sends the language-aware "new post" push for one EN/ES pair through the
+ * broadcast endpoint. Shared by this script and scripts/announcePosts.ts.
+ */
+export async function broadcastNewPost(
+  siteUrl: string,
+  secret: string,
+  en: PostMeta,
+  es: PostMeta,
+  fetchImpl: typeof fetch = fetch,
+): Promise<BroadcastResult> {
+  const res = await fetchImpl(`${siteUrl}/api/push/broadcast.json`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-notify-secret': secret,
+    },
+    body: JSON.stringify({
+      type: 'new-post',
+      postSlug: en.slug,
+      postTitle: en.title,
+      postExcerpt: en.excerpt,
+      postSlugEs: es.slug,
+      postTitleEs: es.title,
+      postExcerptEs: es.excerpt,
+    }),
+  })
+  if (!res.ok) return { ok: false, status: res.status, error: await res.text() }
+  const data = (await res.json()) as { result?: { sent?: number } }
+  return { ok: true, sent: data.result?.sent ?? 0 }
+}
+
 async function main() {
   const siteUrl = process.env.SITE_URL || 'https://www.giorgiosaud.io'
   const secret = process.env.NOTIFY_SECRET || ''
@@ -174,32 +210,13 @@ async function main() {
     }
 
     console.log(`[notify] Broadcasting new post: ${en.slug}`)
-    const res = await fetch(`${siteUrl}/api/push/broadcast.json`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-notify-secret': secret,
-      },
-      body: JSON.stringify({
-        type: 'new-post',
-        postSlug: en.slug,
-        postTitle: en.title,
-        postExcerpt: en.excerpt,
-        postSlugEs: es.slug,
-        postTitleEs: es.title,
-        postExcerptEs: es.excerpt,
-      }),
-    })
-
-    if (res.ok) {
-      const data = await res.json()
-      console.log(`[notify] Sent to ${data.result?.sent ?? 0} subscriber(s)`)
+    const result = await broadcastNewPost(siteUrl, secret, en, es)
+    if (result.ok) {
+      console.log(`[notify] Sent to ${result.sent} subscriber(s)`)
       notified.add(en.slug)
       sent++
     } else {
-      console.error(
-        `[notify] Broadcast failed (${res.status}): ${await res.text()}`,
-      )
+      console.error(`[notify] Broadcast failed (${result.status}): ${result.error}`)
     }
   }
 

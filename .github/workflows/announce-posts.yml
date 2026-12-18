@@ -1,0 +1,53 @@
+name: Announce notes
+
+# Manual push announcement for notes that are already live: a note whose automatic
+# announcement on deploy failed, a batch published together, or an older note worth
+# sharing again. Runs scripts/announcePosts.ts, which sends the same "new post" push
+# as the deploy, one note at a time. Dry run is on by default and only lists what
+# would be sent.
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: selfHealing codes, separated by commas or spaces (e.g. nd26nd, bttrth)
+        required: true
+        type: string
+      dry_run:
+        description: Only list what would be sent
+        required: false
+        default: true
+        type: boolean
+      delay_seconds:
+        description: Pause between notes, in seconds
+        required: false
+        default: '5'
+        type: string
+
+concurrency:
+  group: announce-notes
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    name: Announce notes
+    runs-on: ubuntu-24.04
+    environment:
+      name: Production
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - name: Announce
+        # Inputs go through env, never interpolated into the command
+        run: |
+          args=(--delay="$DELAY_SECONDS")
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          bun scripts/announcePosts.ts "${args[@]}"
+        env:
+          NOTES: ${{ inputs.notes }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          DELAY_SECONDS: ${{ inputs.delay_seconds }}
+          SITE_URL: https://giorgiosaud.io
+          # Same secret the deploy uses for the post-build notifier
+          NOTIFY_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
