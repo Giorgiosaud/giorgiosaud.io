@@ -24,6 +24,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: CSS scroll animations demystified. animation-timeline, animation-range: the parts that actually matter. Sign in and comment: https://www.giorgiosaud.io/notebook/000016 #CSS #SimplifiedOrBust
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about scroll animations with pure CSS, using `animation-timeline` and `animation-range` instead of a pile of JavaScript.
+
 ## Introduction
 
 Here we will talk about simplified version of the CSS Scrolling Animations, we will focus in 2 main ways of implementing this scroll animation only with css all both using the `animation-timeline` and ``animation-range```

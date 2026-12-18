@@ -23,6 +23,8 @@ tags:
   - passkeys
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo conectar Better Auth con Drizzle y Neon en un proyecto Astro: email, OAuth y passkeys.
+
 La autenticación es de esas cosas que parecen simples hasta que llevas una hora metido y te das cuenta de que has reimplementado a mano un almacén de sesiones. Better Auth es una librería de autenticación pensada para TypeScript que se encarga de todo eso — sesiones, proveedores OAuth, passkeys, roles de administrador — y se integra limpiamente con Drizzle ORM.
 
 Este post recorre la configuración completa en un proyecto Astro: aprovisionar la base de datos, conectar el schema y dejar funcionando los cuatro métodos de autenticación.

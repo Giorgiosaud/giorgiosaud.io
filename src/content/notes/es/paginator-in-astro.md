@@ -20,6 +20,8 @@ coverAlt: Paginas de libro
 slug: paginador-en-astro
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de paginación en Astro: cómo dividir una colección de contenido en páginas sin castigar el performance.
+
 # Basis of Pagination
 
 Astro como muchos otros frameworks tiene un sistema de paginación basado en contenido repetible, este contenido debe pertenecer a un único repositorio, Astro tiene colecciones, las colecciones son archivos escritos en .md y almacenados en el sistema de archivos que pueden ser procesados ​​internamente por Astro, esto permite utilizar en el proceso de construcción algunas técnicas para generar de 3 maneras el sitio web, podemos configurar la salida como **estática** donde la construcción generará todas las rutas estáticas **servidor** donde el proceso de construcción generará un servidor que procesa todas las solicitudes soportando SSR (server-side renderizado) o **híbrido** donde algunos elementos son estáticos y otros son SSR.

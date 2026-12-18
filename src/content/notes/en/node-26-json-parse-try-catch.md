@@ -35,7 +35,7 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: in Node 26, a malformed JSON document can corrupt memory even if you catch it. Upgrade to 26.15.1 and restart. Sign in and comment: https://www.giorgiosaud.io/notebook/nd26nd #NodeJS #TryCatchIsNotAShield
 ---
 
-When I read the Node.js advisory about `JSON.parse` this week, the line that stopped me was this one: "Catching the error does not help."
+Dear notebook haha, nah, let's get to the point: today I want to write about `JSON.parse` in Node 26. When I read the Node.js advisory this week, the line that stopped me was this one: "Catching the error does not help."
 
 Every Node service I've written assumes the opposite. Bad JSON comes in, `JSON.parse` throws, the `catch` turns it into a 400, and life goes on. That assumption is exactly what this bug breaks.
 

@@ -27,6 +27,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: CSS Anchor Positioning is here and your tooltip library can finally retire. Sign in and comment: https://www.giorgiosaud.io/notebook/cssnch #CSS #GoodbyePopper #CSSDoingThingsAgain
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about CSS Anchor Positioning, the native way to place tooltips and popovers without pulling in a JavaScript library.
+
 ## The Problem with JavaScript Positioning
 
 For years, positioning tooltips, popovers, and dropdown menus required JavaScript libraries like Popper.js or Floating UI. You'd calculate positions, handle viewport collisions, manage scroll events, and fight z-index wars.

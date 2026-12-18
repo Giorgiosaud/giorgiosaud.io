@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: smooth page transitions with one CSS rule. The View Transitions API is better than it looks. Sign in and comment: https://www.giorgiosaud.io/notebook/vwtrns #CSS #TransitionsForFree
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about the View Transitions API and how little it takes to use it.
+
 Here's something that stopped me in my tracks when I first saw it: smooth page transitions across a multi-page site with a single line of CSS. No JavaScript, no library, no framework magic.
 
 ```css

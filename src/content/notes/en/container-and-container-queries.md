@@ -24,6 +24,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: container queries: stop asking the viewport, ask the parent. Game changer for component design. Sign in and comment: https://www.giorgiosaud.io/notebook/CQX001 #CSS #ViewportQueriesAreForBoomers
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about `@container` and how I used container queries in the redesign of this notebook.
+
 Container queries are a Baseline 2023 feature, now available in all major browsers including Chrome, Edge, Firefox, and Safari.
 
 - [Here is the specification](https://developer.mozilla.org/en-US/docs/Web/CSS/@container)

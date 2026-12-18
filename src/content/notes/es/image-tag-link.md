@@ -18,6 +18,8 @@ cover: ../../../assets/images/link_siloo8.webp
 coverAlt: Link watching pics
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de las formas de cargar CSS en una página (inline, interna y con la etiqueta `<link>`) y lo que cada una le hace al rendimiento.
+
 Aquí hay una pequeña historia sobre un pequeño truco que nos puede ayudar a separar restricciones, optimizar el rendimiento y tener una forma genial de insertar estilos en nuestras páginas.
 
 Cualquiera que haya creado un sitio web sabe que hay muchas formas de incluir CSS, así que hablemos de las principales.

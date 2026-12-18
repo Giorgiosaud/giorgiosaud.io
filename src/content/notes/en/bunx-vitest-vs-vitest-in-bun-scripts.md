@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: bun run test works but vitest says command not found? One word fix: bunx. Here is why: https://www.giorgiosaud.io/notebook/bnxvts #Bun #Vitest #OneWordFix
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about `bunx vitest` versus plain `vitest` inside Bun scripts.
+
 Short one. If `bun run test` is failing with `vitest: command not found` even though vitest is clearly in your `devDependencies`, read on.
 
 ## What's Happening

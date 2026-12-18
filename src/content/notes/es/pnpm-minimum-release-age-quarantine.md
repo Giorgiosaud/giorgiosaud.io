@@ -41,6 +41,8 @@ twitterCopy: |
   Querido notebook jajaja, naaaa vamos al grano: pnpm 11: `pnpm outdated` esconde versiones de menos de 24 h, y forzar una escribe excepciones en pnpm-workspace.yaml. Revisa tu diff: https://www.giorgiosaud.io/es/cuaderno/pnpm11 #pnpm #LaCuarentenaEsUnaFeature
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de la cuarentena de 24 horas de pnpm 11, y de por qué `pnpm outdated` empezó a esconderme versiones.
+
 Estaba haciendo un bump rutinario de dependencias en un proyecto y dos cosas parecían bugs.
 
 `pnpm outdated` decía que la versión "latest" de un paquete era una que yo sabía que ya estaba una release atrás. Y después de forzar la versión nueva, el diff incluía un archivo que yo no había tocado: a `pnpm-workspace.yaml` le habían salido dieciséis líneas nuevas.

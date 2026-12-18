@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: @property is universal in 2026. Typed variables, animated custom properties, proper design tokens. Sign in and comment: https://www.giorgiosaud.io/notebook/csscst #CSS #TypedCSSIsFinally
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about `@property` in 2026: typed, animatable custom properties that now work in every major browser.
+
 ## CSS Custom Properties: @property Is Now Universal
 
 CSS custom properties (`--variable`) have been around since 2017, but `@property` - which adds types, defaults, and animation - was experimental until recently. In 2026, it's universally supported and changes how we build design systems.

@@ -20,6 +20,8 @@ tags:
   - built-in-ai
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de la API Summarizer que viene integrada en Chrome, y de por qué la puse en este blog.
+
 Si estás en Chrome con el flag habilitado, habrás notado el botón 🤖 flotando en esta página. Eso es la API Summarizer integrada de Chrome funcionando — sin servidor, sin clave de API, el modelo corre completamente en tu dispositivo. Me pareció que valía la pena escribir sobre esto porque cambia la forma en que pensamos en agregar IA a la web.
 
 ## ¿Qué está pasando acá?

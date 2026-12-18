@@ -25,6 +25,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: Astro pagination done right, including the edge cases tutorials skip. Sign in and comment: https://www.giorgiosaud.io/notebook/000006 #Astro #PageTwoExistsApparently
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about pagination in Astro: how to split a content collection into pages without hurting performance.
+
 # Basis of Pagination
 
 Astro like many other frameworks has a pagination system based on repeatable content, this content should belong to a single repository, Astro has collections, the collections are files written in .md and stored in the filesystem that can be processed internally by Astro, this allows to use in the build process some techniques to generate in 3 ways the website, we can configure the output as **static** where the build will generate all the static paths **server** where the build process will generate a server which processes all request supporting SSR (server-side rendering) or **hybrid** where some elements are statics and other are SSR ones.

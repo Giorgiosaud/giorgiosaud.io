@@ -19,6 +19,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo mockear `astro:content` en Vitest para que mis helpers de collections tengan unit tests de verdad.
+
 Si construiste helpers que llaman a `getCollection` de `astro:content`, probablemente notaste que hacer unit testing de ellos no es trivial. El módulo es virtual — no existe en disco — así que Vitest no puede resolverlo como un import normal. Y si tu helper lee `import.meta.env.DEV` para decidir si incluye drafts, tenés un segundo problema encima del primero.
 
 Acá está exactamente cómo lo hice funcionar.

@@ -28,6 +28,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: agents copy your examples, incidental details and all. So I made the CSS the contract and generated the agent docs from it. Sign in and comment: https://www.giorgiosaud.io/notebook/dfntns #DesignSystems #AI #DefinitionsOverExamples
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about why coding agents copy your design system examples too literally, and how I made definitions the contract instead.
+
 Give a coding agent your design system's documentation site and ask it to build a card. It will find an example, copy the markup, and hand you something that renders. Then look closely at what it copied.
 
 It brought the wrapper div that only existed because the docs page needed a preview frame. It brought an inline `style` attribute someone left in an example three months ago. It picked a modifier class that happened to be in the snippet rather than the one your case needs. Everything incidental in that example is now load-bearing in your product.

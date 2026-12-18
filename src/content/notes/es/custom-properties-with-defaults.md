@@ -17,6 +17,8 @@ cover: ../../../assets/images/custom-properties-with-defaults.jpeg
 coverAlt: CSS Private and public props
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de valores por defecto en custom properties de CSS: el patrón clásico pseudo-privado `--_` contra la regla moderna `@property`.
+
 En 2021, Lea Verou compartió un patrón brillante para manejar valores predeterminados en variables CSS. Ahora, en 2026, aunque ese patrón sigue siendo útil, también tenemos la poderosa regla `@property` como una característica estándar. Veamos las formas "Clásica" y "Moderna" de manejar los valores predeterminados de los componentes.
 
 ## La Forma "Clásica": El Patrón `--_`

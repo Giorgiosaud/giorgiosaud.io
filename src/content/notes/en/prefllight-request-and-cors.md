@@ -28,6 +28,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: CORS and preflight requests demystified. What actually happens and how to fix it. Sign in and comment: https://www.giorgiosaud.io/notebook/000007 #CORS #CORSisNotACurse
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about CORS and preflight requests, what the browser actually does before your cross-domain request goes out.
+
 When we talk about client-side applications, advantages of microservices and micro-frontend, integrations from the client-side, and make our apps more independent we are talking about these common issues lets describe them briefly.
 
 CORS(cross-origin resource sharing) for security communicational reasons browsers restrict cross-domain requests, but what is a cross-domain request? imagine a web served from an URL

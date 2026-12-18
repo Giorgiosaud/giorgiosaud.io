@@ -20,6 +20,8 @@ coverAlt: Diagrama de flujo de inversión y recursos estratégicos en Venezuela
 slug: venezuela-instalacion-limpia
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de Venezuela en 2026 y de por qué su reconstrucción necesita un clean install del hardware nacional: acero, oro, petróleo y vialidad.
+
 En mi post anterior definí a Venezuela como una plataforma que requiere un **re-platforming**. Pero para que el software corra, el hardware físico debe ser eficiente. 
 
 Al iniciar este 2026, la ventaja no es solo nuestra ubicación, sino la capacidad de ejecutar una **"Instalación Limpia" (Greenfield)**. No buscaremos parchar la infraestructura obsoleta; montaremos sistemas de última generación que, por competencia y eficiencia, obliguen a lo existente a modernizarse o ser reemplazado.

@@ -20,6 +20,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de por qué los agentes de código copian demasiado literal los ejemplos de tu design system, y de cómo hice que las definiciones fueran el contrato.
+
 Dale a un agente la documentación de tu design system y pídele que construya una card. Va a encontrar un ejemplo, copiar el markup y entregarte algo que renderiza. Ahora mira con calma qué fue lo que copió.
 
 Se trajo el div contenedor que solo existía porque la página de docs necesitaba un marco de preview. Se trajo un atributo `style` inline que alguien dejó en un ejemplo hace tres meses. Eligió la clase modificadora que estaba en el snippet, no la que tu caso necesita. Todo lo accidental de ese ejemplo ahora carga peso en tu producto.

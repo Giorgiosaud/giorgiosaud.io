@@ -28,6 +28,8 @@ twitterCopy: |
   Querido notebook jajaja, naaaa vamos al grano: El patrón Repository para Next.js 15 App Router: repos de servidor, repos de cliente, hooks React Query, route handlers delgados. Post actualizado con ejemplos TS reales: https://www.giorgiosaud.io/notebook/000005 #NextJS #ReactQuery #Drizzle
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo aplico el Repository Pattern en un proyecto Next.js 15 App Router: repos de servidor, repos de cliente, hooks de React Query y route handlers delgados.
+
 _Esta es una versión actualizada de mi post original [El patrón Repository en frontend](/notebook/000005) de mayo de 2024. Las ideas centrales son las mismas; esta edición incorpora la separación servidor/cliente y la capa de React Query que los proyectos con Next.js 15 App Router demandan._
 
 ---

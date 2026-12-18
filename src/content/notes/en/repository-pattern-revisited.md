@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: the Repository pattern is actually called Data Layer Architecture and here is why the name matters. Sign in and comment: https://www.giorgiosaud.io/notebook/000008 #Architecture #DataLayerUp
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about why I call the Repository pattern Data Layer architecture, and how it keeps network calls out of my UI code.
+
 This post is created because @Kevcastle talk to me about the complex structure of the previous post related to Repository pattern and I try to resolve it in a simples way in more than one post, this is the first of Datalayer series.
 
 Now that we are aligned with the world we can talk in a more light way about Datalayer Pattern.

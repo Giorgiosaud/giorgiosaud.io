@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: container queries at 95% support in 2026. Style queries, named containers: all production-ready. Sign in and comment: https://www.giorgiosaud.io/notebook/cntnrq #CSS #RIPMediaQueries
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about container queries in 2026, now that they are fully mature: style queries, named containers and the patterns I trust in production.
+
 ## Container Queries: Fully Mature in 2026
 
 In 2023, container queries were "newly available." In 2026, they're production-ready with **95%+ global browser support**. No more caveats, no more fallbacks needed for most use cases.

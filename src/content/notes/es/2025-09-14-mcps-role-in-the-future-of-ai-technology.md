@@ -19,6 +19,9 @@ tags:
    - secure integration
 fmContentType: Notes
 ---
+
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de MCP y lo que yo espero que desbloquee: una IA que no solo responda, sino que actúe sobre las apps que uso todos los días.
+
 Estamos entrando en una nueva era de la Inteligencia Artificial donde la interacción entre humanos y máquinas será mucho más **personal, contextual y útil**. Los Modelos de Lenguaje (LLMs) como GPT o Gemini son muy poderosos hoy en día, pero suelen vivir en aislamiento: limitados a la generación de texto y desconectados de las herramientas que realmente usamos a diario.  
 
 Aquí es donde entra **MCP (Model Context Protocol)**. MCP puede ser el eslabón perdido que permita a tu asistente de IA conectarse de manera segura con tus aplicaciones y servicios sin exponer nunca información sensible. Para mí, la verdadera promesa de MCP no son solo respuestas más inteligentes, sino **acciones más inteligentes**.  

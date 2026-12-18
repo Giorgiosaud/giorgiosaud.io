@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: vi.stubEnv('DEV', 'false') sets a string. Strings are truthy. Your tests lie. Here is the fix: https://www.giorgiosaud.io/notebook/mprtmt #Vitest #BooleanLies #TrustYourTestsNot
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about why `vi.stubEnv('DEV', 'false')` doesn't do what you'd expect with `import.meta.env.DEV` in Vitest.
+
 This one cost me a debugging session. Short post, but worth writing down.
 
 ## The Problem

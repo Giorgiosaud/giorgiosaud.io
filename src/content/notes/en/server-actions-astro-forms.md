@@ -27,6 +27,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: Astro server actions: forms with Zod validation, type-safe errors, and bot protection. No API route needed. Sign in and comment: https://www.giorgiosaud.io/notebook/srvrct #Astro #ZodToTheRescue
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about Astro server actions and how I use them to handle forms with validation, error handling and bot protection.
+
 ## Why Server Actions?
 
 Before Astro's server actions, handling forms in static sites meant either:

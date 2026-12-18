@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: @layer in CSS: I refactored my whole style architecture around it and I am not going back. Sign in and comment: https://www.giorgiosaud.io/notebook/LYRCSS #CSS #LayeredAndProud
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about `@layer`, the CSS rule I use to keep the styles of my site in order without fighting specificity.
+
 The `@layer` rule is one of the most useful innovations in modern CSS for organizing and controlling CSS in large projects. It allows you to define style layers, making it easier to manage priorities and avoid conflicts between components, utilities, and global styles.
 
 In this post, I’ll explain how I’m using it on my website and why it can improve the maintainability of your stylesheets.

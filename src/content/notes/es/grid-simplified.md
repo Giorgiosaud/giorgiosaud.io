@@ -18,6 +18,8 @@ cover: ../../../assets/images/grid-simplified.webp
 coverAlt: Sistema de grid
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de la única clase `.content-grid` que uso para los layouts responsivos de este sitio, sin media queries.
+
 ## Introducción
 
 Soy fan del canal de YouTube de Kevin Powell, y aunque no recuerdo el video exacto, sus ideas sobre grillas inspiraron el layout de mi sitio. Si quieres profundizar, mira sus [videos sobre grid aquí](https://www.youtube.com/@KevinPowell/search?query=grid).

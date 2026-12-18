@@ -21,6 +21,8 @@ tags:
   - modals
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de CSS Anchor Positioning, la forma nativa de ubicar tooltips y popovers sin meter una librería JavaScript.
+
 ## El Problema con el Posicionamiento JavaScript
 
 Durante años, posicionar tooltips, popovers y menús desplegables requería librerías JavaScript como Popper.js o Floating UI. Calculabas posiciones, manejabas colisiones con el viewport, gestionabas eventos de scroll y luchabas guerras de z-index.

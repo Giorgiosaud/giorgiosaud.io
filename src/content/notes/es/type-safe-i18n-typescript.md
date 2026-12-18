@@ -20,6 +20,8 @@ tags:
   - design-patterns
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo hice que mis claves de traducción fueran type-safe en TypeScript con un tipo recursivo.
+
 El problema con la mayoría de librerías i18n es que las claves son strings sueltos:
 
 ```typescript

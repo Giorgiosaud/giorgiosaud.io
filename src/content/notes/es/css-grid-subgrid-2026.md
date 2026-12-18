@@ -21,6 +21,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de subgrid, que por fin funciona en todos los navegadores principales y me deja alinear cards sin hacks.
+
 ## Subgrid: La Pieza Faltante Ahora Es Universal
 
 CSS Grid revolucionó el layout en 2017. Subgrid, que permite a elementos anidados participar en el grid de su padre, tardó años en lograr soporte completo de navegadores. En 2026, está en todas partes - y cambia todo sobre layouts complejos.

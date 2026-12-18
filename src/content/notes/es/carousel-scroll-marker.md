@@ -20,6 +20,8 @@ coverAlt: Ejemplo de carrusel solo con CSS
 slug: carouseles-y-scroll-marker
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de carruseles hechos solo con CSS, usando scroll snap y los nuevos `scroll-marker` y `scroll-marker-group` para tener dots nativos, cero JavaScript.
+
 ## Carrusel CSS puro con Snap y Dots nativos (¡Sin JS!)
 
 ¿Listo para hacer que tu web destaque—sin una sola línea de JavaScript? Vamos a crear un carrusel que no solo es funcional, sino divertido, rápido y preparado para el futuro. Así puedes impresionar a tus usuarios (¡y a ti mismo!) solo con HTML y CSS:

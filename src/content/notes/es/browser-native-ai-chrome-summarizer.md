@@ -21,6 +21,8 @@ tags:
   - javascript
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de la API Summarizer de Chrome, resúmenes con IA que corren dentro del navegador sin factura de API y sin que los datos salgan de la página.
+
 ## Por Qué Importa la IA Nativa del Navegador
 
 Imagina generar resúmenes con IA sin pagar por llamadas API, sin enviar datos de usuarios a servidores externos, y con cero latencia por viajes de red. Eso es exactamente lo que ofrece la API Summarizer de Chrome - capacidades de IA ejecutándose directamente en el navegador.

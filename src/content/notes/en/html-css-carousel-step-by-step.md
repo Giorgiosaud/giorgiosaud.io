@@ -27,6 +27,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: the complete HTML+CSS carousel guide: snap, markers, buttons, no JS. Copy-paste ready. Sign in and comment: https://www.giorgiosaud.io/notebook/htmlcs #CSS #CopyPasteAndShip #ScrollSnapFTW
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about building a full carousel with only HTML and CSS: scroll snap, scroll markers and scroll buttons.
+
 This is the definitive implementation reference for HTML + CSS carousels — written so a developer (or an AI agent) can follow it from zero to a fully working carousel without touching JavaScript.
 
 ## What You Are Building

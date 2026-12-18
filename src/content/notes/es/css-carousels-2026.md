@@ -20,6 +20,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de carruseles CSS en 2026, con puntos y flechas nativos y sin ninguna librería JavaScript.
+
 ## CSS Carousels: Finalmente Sin JavaScript
 
 Durante años, los carruseles significaban librerías JavaScript, consideraciones complejas de accesibilidad y debates sobre tamaño de bundle. En 2026, CSS puede manejarlo nativamente con los pseudo-elementos `::scroll-marker` y `::scroll-button`.

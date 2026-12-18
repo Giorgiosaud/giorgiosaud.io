@@ -20,6 +20,8 @@ tags:
   - astro
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de `llms.txt` y de cómo lo implementé en Astro para giorgiosaud.io.
+
 `llms.txt` es básicamente `robots.txt` pero para modelos de lenguaje. Es un archivo de texto plano en la raíz del sitio que le dice a los crawlers de IA qué hay acá y dónde encontrarlo.
 
 Lo agregué a este sitio porque cada vez más gente llega a contenido técnico a través de asistentes de IA, y si el contenido no está estructurado para que un LLM lo entienda, simplemente se pierde.

@@ -20,6 +20,8 @@ author: 000001-jorge-saud
 category: IA
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de la nueva API de Summary, que te deja generar resúmenes con IA de contenido web directamente en el navegador.
+
 ## ¿Qué es la API de Summary?
 
 La nueva API de Summary es una función del navegador que permite a desarrolladores y usuarios generar resúmenes inteligentes de contenido web directamente en el navegador. Utiliza modelos de lenguaje avanzados para crear resúmenes concisos y relevantes de artículos, documentación y más.

@@ -28,6 +28,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: Puerto Ordaz as a beta test for Venezuela's digital recovery. Digital identity, smart contracts, city-scale architecture. Sign in and comment: https://www.giorgiosaud.io/notebook/000009 #Venezuela #PuertoOrdazAlpha
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about Puerto Ordaz and why I think it could be the beta test for rebuilding Venezuela with a digital grid.
+
 Growing up in **Puerto Ordaz**, you feel the geometry of the city. It was the last major "planned from scratch" city in Latin American history. It was designed with a specific purpose: to be the industrial heart of a nation. But as a Solution Architect, I see that the physical grid is no longer enough. To recover the south—and the country—we need to build a **Digital Grid**.
 
 As Venezuela enters a new age of investment, the focus is naturally on our massive reservoirs of Oil, Gold, Bauxite, and Iron. But from an IT perspective, the priority shouldn't just be extraction; it should be **Architectural Integrity**.

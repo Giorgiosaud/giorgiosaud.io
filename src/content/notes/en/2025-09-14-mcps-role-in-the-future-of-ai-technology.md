@@ -27,6 +27,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: MCP is changing how AI connects to real apps and it is moving fast. Are you building with it yet? Sign in and comment: https://www.giorgiosaud.io/notebook/MCPNRF #AI #MCP #WhoNeedsPluginsAnymore
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about MCP and what I personally expect it to unlock: an AI that doesn't just answer, but acts on the apps I use every day.
+
 We are entering a new era of Artificial Intelligence where the interaction between humans and machines will feel much more **personal, contextual, and useful**. Large Language Models (LLMs) like GPT or Gemini are powerful today, but they often live in isolation—limited to text generation and disconnected from the daily tools we actually use.  
 
 This is why **MCP (Model Context Protocol)** is so important. MCP can be the missing link that allows your AI assistant to securely connect to your apps and services without ever exposing sensitive data. For me, the real promise of MCP is not just smarter answers, but **smarter actions**.  

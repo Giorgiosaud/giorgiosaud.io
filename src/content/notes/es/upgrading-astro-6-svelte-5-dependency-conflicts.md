@@ -20,6 +20,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de lo que se rompió cuando actualicé este sitio a Astro 6 y de cómo lo arreglé.
+
 Me pasé un domingo actualizando giorgiosaud.io de Astro 5 a Astro 6, `@astrojs/svelte` 7 a 8, y `better-auth` 1.4 a 1.6. El build se rompió de tres maneras distintas. Acá va el post-mortem para que no tengas que redescubrir cada una.
 
 ## Problema 1: Async IIFE dentro de `onMount` rompe el preprocesamiento TypeScript de Svelte

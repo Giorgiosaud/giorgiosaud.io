@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: CSS @layer at 98% support in 2026. Specificity wars are now a choice, not a fate. Sign in and comment: https://www.giorgiosaud.io/notebook/csslyr #CSS #SpecificityWarsAreOver
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about CSS `@layer` in 2026, and why specificity wars are now something you choose, not something you suffer.
+
 ## CSS @layer: The Specificity Problem is Solved
 
 CSS specificity wars have plagued developers for decades. `!important` hacks, overly specific selectors, and CSS-in-JS escape hatches were common workarounds. In 2026, `@layer` is universally supported and fundamentally changes how we organize styles.

@@ -18,6 +18,8 @@ coverAlt: Imagen que se autocura
 slug: url-autocorregidas
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de las URLs autocorregidas (self-healing URLs) en Astro, para poder renombrar un post sin romper cada link que ya apunta a él.
+
 Primero comenzemos por definir que es una url auto sanada, o self-healing URL, esta tecnica la vi por primera vez en [medium. com](https://giorgiosaud.medium.com), cuando hacia post estos generaban una url que contenia un hash este hash es unico por cada publicacion y permite hacer que si alguien escribe mal la URL, esta se corrija automaticamente y pinte la url real, una url en medium puede ser esta `https://giorgiosaud.medium.com/arquitectura-de-micro-frontend-trabaja-inteligentemente-no-m%C3%A1s-duro-8995417d821a` esta sería la estructura de cada post de medium ${baseUrl}/${post-name}-${id} este id es el que nos permitiria detectar una url mal formada, si este existe la url se autocorregira y generara una redireccion a la url real por ejemplo `https://giorgiosaud.medium.com/anything-8995417d821a` con ello logramos hacer que la url real se autocorrija.
 
 En otros frameworks es facil consiguir informacion de como realizar esto pero en astro no he conseguido mucha, para ello he creado mi implementacion donde utilizo un id de autocorreccion en el post, generado manualmente y lo añado a todas las enlaces compartibles, y he hecho la implementacion en una nueva [redirect] page dentro de la ruta /notebook o /cuaderno dependiendo de la traduccion en la carpeta pages:

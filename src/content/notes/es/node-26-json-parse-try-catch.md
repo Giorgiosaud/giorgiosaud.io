@@ -35,7 +35,7 @@ twitterCopy: |
   Querido notebook jajaja, naaaa vamos al grano: en Node 26 un JSON mal formado puede corromper la memoria aunque lo atrapes. Actualiza a 26.15.1 y reinicia: https://www.giorgiosaud.io/es/cuaderno/nd26nd #NodeJS #TryCatchNoEsUnEscudo
 ---
 
-Cuando leí esta semana el aviso de Node.js sobre `JSON.parse`, la línea que me frenó fue esta: "Catching the error does not help." Capturar el error no sirve.
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de `JSON.parse` en Node 26. Cuando leí esta semana el aviso de Node.js, la línea que me frenó fue esta: "Catching the error does not help." Capturar el error no sirve.
 
 Todos los servicios de Node que he escrito asumen lo contrario. Llega un JSON malo, `JSON.parse` lanza, el `catch` lo convierte en un 400 y la vida sigue. Justo esa suposición es la que rompe este bug.
 

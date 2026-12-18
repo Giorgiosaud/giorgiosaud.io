@@ -17,6 +17,8 @@ coverAlt: Cables y enredos a simpleza led
 slug: de-la-carga-del-legado-a-la-brillantez-nativa-mi-viaje-de-migracion-web
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo migré este sitio de frameworks legados a HTML y CSS nativos, y lo que aprendí en el camino.
+
 Durante el último año, emprendí una misión que muchos desarrolladores conocen pero a menudo temen: refactorizar mi aplicación web. El proyecto, este cuaderno y portal en el sector del conocimiento de desarrolladores, estaba cargado con meses de deuda técnica acumulada, frameworks pesados y muchas refactorizaciones que me llevaron a realizar la definitiva. Mi objetivo era claro: migrar a características modernas y nativas de CSS y HTML para construir una plataforma más rápida, más mantenible y altamente accesible para el futuro.
 
 Esta es la historia de mi viaje: las herramientas que adopté, los desafíos que enfrenté y los resultados gratificantes.

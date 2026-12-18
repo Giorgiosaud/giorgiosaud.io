@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: Chrome's Summarizer API is mainstream in 2026. Here are the production patterns. Sign in and comment: https://www.giorgiosaud.io/notebook/chrmsm #AI #Chrome #AIRanOutOfExcuses
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about Chrome's Summarizer API in 2026, now that it left the origin trial behind, and the patterns to use it in production.
+
 ## Chrome Summarizer API: From Experimental to Production
 
 What started as an origin trial in 2024 is now a standard Chrome feature in 2026. The Summarizer API brings AI-powered text summarization directly to the browser - no API keys, no server costs, no data leaving the device.

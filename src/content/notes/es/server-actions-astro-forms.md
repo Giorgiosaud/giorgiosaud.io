@@ -21,6 +21,8 @@ tags:
   - backend
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de los server actions de Astro y de cómo los uso para manejar formularios con validación, manejo de errores y protección contra bots.
+
 ## ¿Porque Server Actions?
 
 Antes de los server actions de Astro, manejar formularios en sitios estáticos significaba:

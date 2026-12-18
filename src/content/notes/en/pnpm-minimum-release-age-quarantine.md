@@ -28,6 +28,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: pnpm 11: `pnpm outdated` hides versions under 24h old, and forcing one writes bypass entries into pnpm-workspace.yaml. Check your diff. Sign in and comment: https://www.giorgiosaud.io/notebook/pnpm11 #pnpm #QuarantineIsAFeature
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about pnpm 11's 24-hour release-age quarantine, and why `pnpm outdated` started hiding versions from me.
+
 I was doing a routine dependency bump on a project and two things looked like bugs.
 
 `pnpm outdated` said the "latest" version of a package was one I already knew was a release behind. And after I forced the newer version, the diff included a file I hadn't touched: `pnpm-workspace.yaml` had grown sixteen new lines.

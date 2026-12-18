@@ -21,6 +21,8 @@ coverAlt: Transparent Data
 slug: patron-repository-revisitado
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de por qué le digo arquitectura de Data Layer al patrón Repository, y cómo mantiene las llamadas de red fuera de mi código de UI.
+
 Este post es creado porque @Kevcastle hablaba conmigo sobre la estructura compleja de la publicación anterior relacionada con el patrón de repositorio y trato de resolverlo de una manera simple en más de un post, este es el primer de la serie de Datalayer.
 
 Ahora que estamos alineados con el mundo podemos hablar de una manera más ligera sobre el patrón de capa de datos.

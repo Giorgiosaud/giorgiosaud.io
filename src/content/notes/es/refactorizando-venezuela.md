@@ -20,6 +20,8 @@ tags:
 fmContentType: Notes
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de Venezuela como un sistema que necesita refactoring, y de por qué creo que Puerto Ordaz debe ser su root node.
+
 Estamos ante lo que podría ser el **deployment** más ambicioso de la era moderna: la transformación de Venezuela bajo un modelo de tutela o integración con los Estados Unidos (el "Estado 51"). Como Solution Architect, veo este proceso no como una pérdida, sino como un **refactoring sistémico** necesario para un país cuyo "código fuente" institucional fue corrompido por décadas de caudillismo.
 
 La verdadera luz de esperanza no es un nuevo mesías, sino la eliminación definitiva de esa figura mediante un **sistema de pesos y contrapesos** importado del norte.

@@ -20,6 +20,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de las container queries en 2026, ahora que están maduras: style queries, contenedores con nombre y los patrones en los que confío en producción.
+
 ## Container Queries: Completamente Maduros en 2026
 
 En 2023, container queries estaban "recién disponibles." En 2026, están listos para producción con **95%+ de soporte global de navegadores**. No más advertencias, no más fallbacks necesarios para la mayoría de casos.

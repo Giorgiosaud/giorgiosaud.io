@@ -21,6 +21,8 @@ tags:
   - architecture
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo corro React, Vue y Svelte en un mismo proyecto Astro gracias a las islands.
+
 Este sitio usa React, Vue y Svelte al mismo tiempo. No es un experimento — es la forma en que Astro funciona, y tiene mucho sentido cuando lo entendés.
 
 La idea de Islands Architecture es que tu página es HTML estático por defecto. Solo las partes que necesitan interactividad se hidratan, y cada una puede usar el framework que quieras.

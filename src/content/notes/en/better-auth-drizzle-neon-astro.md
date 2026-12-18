@@ -31,6 +31,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: Better Auth + Drizzle + Neon in Astro: email, OAuth, passkeys explained without the maze. Sign in and comment: https://www.giorgiosaud.io/notebook/bttrth #Astro #Auth #PasskeysForever
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about wiring Better Auth with Drizzle and Neon in an Astro project: email, OAuth and passkeys.
+
 Authentication is one of those things that looks simple until you're an hour deep and realize you've reimplemented a session store by hand. Better Auth is a TypeScript-first auth library that handles all of that for you — sessions, OAuth providers, passkeys, admin roles — and integrates cleanly with Drizzle ORM.
 
 This post walks through the full setup in an Astro project: provisioning the database, wiring the schema, and getting all four auth methods working.

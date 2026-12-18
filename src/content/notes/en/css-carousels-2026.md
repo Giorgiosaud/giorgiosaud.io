@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: CSS carousels in 2026: native scroll markers, snap, and buttons. No JS library needed. Sign in and comment: https://www.giorgiosaud.io/notebook/csscrs #CSS #DeletingSwiper #ScrollSnapFTW
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about CSS carousels in 2026, with native dots and arrows and no JavaScript library at all.
+
 ## CSS Carousels: Finally No JavaScript Required
 
 For years, carousels meant JavaScript libraries, complex accessibility considerations, and bundle size debates. In 2026, CSS can handle it natively with `::scroll-marker` and `::scroll-button` pseudo-elements.

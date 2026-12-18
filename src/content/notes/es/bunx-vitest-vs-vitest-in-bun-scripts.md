@@ -19,6 +19,8 @@ tags:
   - "2026"
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de `bunx vitest` contra `vitest` a secas dentro de los scripts de Bun.
+
 Corto. Si `bun run test` falla con `vitest: command not found` aunque vitest claramente está en tus `devDependencies`, seguí leyendo.
 
 ## Qué Está Pasando

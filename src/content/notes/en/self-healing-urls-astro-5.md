@@ -26,6 +26,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: self-healing URLs updated for Astro 5: glob loaders, new API, same resilient links. Sign in and comment: https://www.giorgiosaud.io/notebook/slfhln #Astro #Astro5OrBust
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about how I updated my self-healing URLs for the new content collections in Astro 5.
+
 Here's a short story about link rot. You publish a post called "Getting Started with Astro". The URL is `/notebook/getting-started-with-astro`. Someone shares it on Twitter. Six months later you rename the post to "Astro Quickstart Guide" because the old title was boring. Now that tweet link is dead.
 
 Medium solved this years ago with URLs like `/my-post-title-a3f7b2` — a short code at the end that never changes even when the title does. I built the same thing for giorgiosaud.io, and it runs on every note you're reading right now.

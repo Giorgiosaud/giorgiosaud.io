@@ -20,6 +20,8 @@ tags:
   - animation
 ---
 
+Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de la View Transitions API y de lo poco que cuesta usarla.
+
 Este sitio tiene transiciones suaves entre páginas. No hay ninguna librería de animaciones, no hay JavaScript especial — solo una regla CSS.
 
 ```css

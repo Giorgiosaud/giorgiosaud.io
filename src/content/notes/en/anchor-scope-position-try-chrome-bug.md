@@ -28,6 +28,8 @@ twitterCopy: |
   Dear notebook haha, nah, let's get to the point: anchor-scope + position-try-fallbacks in Chrome 150: my tooltip anchored to a different button entirely. Repro and workaround inside. Sign in and comment: https://www.giorgiosaud.io/notebook/nchrsc #CSS #BaselineIsNotAPromise
 ---
 
+Dear notebook haha, nah, let's get to the point: today I want to write about a Chrome bug where `anchor-scope` plus `position-try-fallbacks` anchored my tooltips to the wrong element.
+
 I wanted to delete an API.
 
 The tooltip in my design system supports CSS Anchor Positioning, but only if you opt in per instance. You have to hang a unique dashed-ident on the wrapper yourself:
