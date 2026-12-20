@@ -10,7 +10,13 @@ export interface PathStep {
   title: string
   /** Spanish title, when it differs (course names stay in English) */
   titleEs?: string
-  provider: 'Anthropic' | 'Google Cloud' | 'Notebook'
+  provider:
+    | 'Anthropic'
+    | 'Google Cloud'
+    | 'AWS'
+    | 'Notebook'
+    | 'GitHub'
+    | 'Community'
   url: string
   /** Effort in hours */
   hours: number
@@ -239,6 +245,170 @@ export const learningPath: PathPhase[] = [
         why: {
           en: 'Proof of learning, and a guide for whoever comes next.',
           es: 'Prueba de aprendizaje, y una guía para quien venga después.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'aws-ai-practitioner',
+    title: {
+      en: 'AI on AWS',
+      es: 'IA en AWS',
+    },
+    goal: {
+      en: 'A second exam-backed certification, on AI, from a third cloud.',
+      es: 'Una segunda certificación con examen, en IA, de una tercera nube.',
+    },
+    steps: [
+      {
+        id: 'aws-aip-1-2',
+        title: 'Becoming an AI Practitioner, parts 1 and 2',
+        titleEs: 'Becoming an AI Practitioner, partes 1 y 2',
+        provider: 'AWS',
+        url: 'https://educationprograms.skillbuilder.aws/skillscenters/dashboard',
+        hours: 6,
+        due: '2027-07-25',
+        badge: false,
+        why: {
+          en: 'Live AWS Skills Center classes: AI and generative AI basics.',
+          es: 'Clases en vivo del AWS Skills Center: bases de IA e IA generativa.',
+        },
+      },
+      {
+        id: 'aws-aip-3-5',
+        title: 'Becoming an AI Practitioner, parts 3 to 5',
+        titleEs: 'Becoming an AI Practitioner, partes 3 a 5',
+        provider: 'AWS',
+        url: 'https://educationprograms.skillbuilder.aws/skillscenters/dashboard',
+        hours: 9,
+        due: '2027-08-22',
+        badge: false,
+        why: {
+          en: 'Prompts, customization, responsible AI and implementation on Bedrock.',
+          es: 'Prompts, personalización, IA responsable e implementación en Bedrock.',
+        },
+      },
+      {
+        id: 'aws-aip-prep',
+        title: 'Exam Prep: AWS Certified AI Practitioner',
+        provider: 'AWS',
+        url: 'https://educationprograms.skillbuilder.aws/skillscenters/dashboard',
+        hours: 3.5,
+        due: '2027-09-05',
+        badge: false,
+        why: {
+          en: 'The official review before the exam.',
+          es: 'El repaso oficial antes del examen.',
+        },
+      },
+      {
+        id: 'aws-aip-exam',
+        title: 'AWS Certified AI Practitioner (AIF-C01) exam',
+        titleEs: 'Examen AWS Certified AI Practitioner (AIF-C01)',
+        provider: 'AWS',
+        url: 'https://aws.amazon.com/certification/certified-ai-practitioner/',
+        hours: 1.5,
+        due: '2027-09-26',
+        badge: true,
+        why: {
+          en: 'Same AI skills, validated by another provider.',
+          es: 'Las mismas habilidades de IA, validadas por otro proveedor.',
+        },
+      },
+      {
+        id: 'note-aws',
+        title: 'Notebook note: Claude on Bedrock versus the direct API',
+        titleEs:
+          'Nota en el cuaderno: Claude en Bedrock frente a la API directa',
+        provider: 'Notebook',
+        url: '/notebook',
+        hours: 4,
+        due: '2027-10-03',
+        badge: false,
+        why: {
+          en: 'Proof of learning: the same feature on two platforms.',
+          es: 'Prueba de aprendizaje: la misma funcionalidad en dos plataformas.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'apply-teach',
+    title: {
+      en: 'Apply it and teach it',
+      es: 'Aplicarlo y enseñarlo',
+    },
+    goal: {
+      en: 'Turn the year into things other people can use: code, a talk and a retrospective.',
+      es: 'Convertir el año en cosas que otros puedan usar: código, una charla y una retrospectiva.',
+    },
+    steps: [
+      {
+        id: 'ai-capabilities',
+        title: 'AI capabilities and limitations',
+        provider: 'Anthropic',
+        url: academy('ai-capabilities-and-limitations'),
+        hours: 3.5,
+        due: '2027-10-17',
+        badge: true,
+        why: {
+          en: 'Knowing where AI fails is part of designing with it.',
+          es: 'Saber dónde falla la IA es parte de diseñar con ella.',
+        },
+      },
+      {
+        id: 'human-agent-teams',
+        title: 'Building effective human-agent teams',
+        provider: 'Anthropic',
+        url: academy('building-effective-human-agent-teams'),
+        hours: 0.75,
+        due: '2027-10-31',
+        badge: true,
+        why: {
+          en: 'How teams like ours split work with agents.',
+          es: 'Cómo equipos como el nuestro reparten trabajo con agentes.',
+        },
+      },
+      {
+        id: 'oss-mcp',
+        title: 'Open source MCP server for this notebook',
+        titleEs: 'Servidor MCP open source para este cuaderno',
+        provider: 'GitHub',
+        url: 'https://github.com/giorgiosaud',
+        hours: 12,
+        due: '2027-11-21',
+        badge: false,
+        why: {
+          en: 'Everything from phases 1 and 2, as code anyone can read.',
+          es: 'Todo lo de las fases 1 y 2, como código que cualquiera puede leer.',
+        },
+      },
+      {
+        id: 'talk',
+        title: 'One public talk about the year',
+        titleEs: 'Una charla pública sobre el año',
+        provider: 'Community',
+        url: '/contact',
+        hours: 10,
+        due: '2027-12-05',
+        badge: false,
+        why: {
+          en: 'Explaining it out loud is the real test.',
+          es: 'Explicarlo en voz alta es la prueba real.',
+        },
+      },
+      {
+        id: 'note-retro',
+        title: 'Notebook note: 2027 retrospective',
+        titleEs: 'Nota en el cuaderno: retrospectiva 2027',
+        provider: 'Notebook',
+        url: '/notebook',
+        hours: 4,
+        due: '2027-12-19',
+        badge: false,
+        why: {
+          en: 'What I finished, what I missed and why.',
+          es: 'Qué terminé, qué no cumplí y por qué.',
         },
       },
     ],

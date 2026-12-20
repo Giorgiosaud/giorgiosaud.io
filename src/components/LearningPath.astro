@@ -48,14 +48,25 @@ const hours = (h: number) =>
     ? `${Math.round(h * 60)} min`
     : `${h.toLocaleString(es ? 'es-ES' : 'en-US')} h`
 const stepUrl = (url: string) =>
-  url === '/notebook' ? translatePath('notebook', lang) : url
+  url === '/notebook'
+    ? translatePath('notebook', lang)
+    : url === '/contact'
+      ? translatePath('contact', lang)
+      : url
+const providerLabel = (p: string) =>
+  es
+    ? ({
+        Notebook: 'Cuaderno',
+        Community: 'Comunidad',
+      }[p] ?? p)
+    : p
 ---
 
 <PageHero
-  title={es ? 'Ruta de aprendizaje' : 'Learning path'}
+  title={es ? 'Plan 2027' : '2027 plan'}
   lede={es
-    ? 'Lo que voy a estudiar en 2027, con fecha para cada paso. Lo publico para obligarme a cumplirlo: si una fecha pasa, aquí se ve como atrasada.'
-    : 'What I’m studying in 2027, with a date for every step. I publish it to hold myself to it: if a date passes, it shows here as overdue.'}
+    ? 'Mi plan para crecer como arquitecto de soluciones con IA: cinco fases, una fecha para cada paso y una nota pública al cierre de cada fase. Lo publico para obligarme a cumplirlo: si una fecha pasa, aquí se ve como atrasada.'
+    : 'My plan to grow as a solutions architect for AI: five phases, a date for every step and a public note at the end of each phase. I publish it to hold myself to it: if a date passes, it shows here as overdue.'}
 >
   <dl class="stats">
     <div class="stat">
@@ -91,7 +102,7 @@ const stepUrl = (url: string) =>
                 <p>{step.why[lang]}</p>
               </div>
               <span class="meta">
-                {es && step.provider === 'Notebook' ? 'Cuaderno' : step.provider} · {hours(step.hours)}{step.badge ? (es ? ' · insignia' : ' · badge') : ''}
+                {providerLabel(step.provider)} · {hours(step.hours)}{step.badge ? (es ? ' · insignia' : ' · badge') : ''}
               </span>
               <span class="meta date">
                 {step.done
