@@ -246,8 +246,8 @@ export const learningPath: PathPhase[] = [
       es: 'Certificación de arquitectura cloud',
     },
     goal: {
-      en: 'An exam-backed certification for the title I already use: Solutions Architect.',
-      es: 'Una certificación con examen para el título que ya uso: Solutions Architect.',
+      en: 'Understand cloud architecture end to end, including hybrid links to on-premises systems, with an exam to prove it.',
+      es: 'Entender la arquitectura cloud de punta a punta, incluidas las conexiones híbridas con sistemas on premises, con un examen que lo demuestre.',
     },
     steps: [
       {
@@ -293,84 +293,105 @@ export const learningPath: PathPhase[] = [
     ],
   },
   {
-    id: 'aws-ai-practitioner',
+    id: 'ai-cloud-onprem',
     title: {
-      en: 'AI on AWS',
-      es: 'IA en AWS',
+      en: 'AI on the cloud and on premises',
+      es: 'IA en la nube y on premises',
     },
     goal: {
-      en: 'A second exam-backed certification, on AI, from a third cloud.',
-      es: 'Una segunda certificación con examen, en IA, de una tercera nube.',
+      en: 'Know where an AI workload should run, a managed cloud service or your own GPUs, and certify both sides.',
+      es: 'Saber dónde debe correr una carga de IA, en un servicio cloud administrado o en GPUs propias, y certificar ambos lados.',
     },
     steps: [
       {
-        id: 'aws-aip-1-2',
-        title: 'Becoming an AI Practitioner, parts 1 and 2',
-        titleEs: 'Becoming an AI Practitioner, partes 1 y 2',
+        id: 'aws-aip-classes',
+        title: 'Becoming an AI Practitioner, parts 1 to 5 (AWS Skills Center)',
+        titleEs:
+          'Becoming an AI Practitioner, partes 1 a 5 (AWS Skills Center)',
         provider: 'AWS',
         url: 'https://educationprograms.skillbuilder.aws/skillscenters/dashboard',
-        hours: 6,
-        due: '2027-07-25',
+        hours: 15,
+        due: '2027-08-01',
         badge: false,
         why: {
-          en: 'Live AWS Skills Center classes: AI and generative AI basics.',
-          es: 'Clases en vivo del AWS Skills Center: bases de IA e IA generativa.',
+          en: 'Live classes as a base: Bedrock, prompts, customization and responsible AI.',
+          es: 'Clases en vivo como base: Bedrock, prompts, personalización e IA responsable.',
         },
       },
       {
-        id: 'aws-aip-3-5',
-        title: 'Becoming an AI Practitioner, parts 3 to 5',
-        titleEs: 'Becoming an AI Practitioner, partes 3 a 5',
+        id: 'aws-genai-prep',
+        title:
+          'Exam Prep Plan: AWS Certified Generative AI Developer, Professional',
         provider: 'AWS',
-        url: 'https://educationprograms.skillbuilder.aws/skillscenters/dashboard',
-        hours: 9,
-        due: '2027-08-22',
-        badge: false,
-        why: {
-          en: 'Prompts, customization, responsible AI and implementation on Bedrock.',
-          es: 'Prompts, personalización, IA responsable e implementación en Bedrock.',
-        },
-      },
-      {
-        id: 'aws-aip-prep',
-        title: 'Exam Prep: AWS Certified AI Practitioner',
-        provider: 'AWS',
-        url: 'https://educationprograms.skillbuilder.aws/skillscenters/dashboard',
-        hours: 3.5,
+        url: 'https://skillbuilder.aws/',
+        hours: 30,
         due: '2027-09-05',
         badge: false,
         why: {
-          en: 'The official review before the exam.',
-          es: 'El repaso oficial antes del examen.',
+          en: 'The official prep on AWS Skill Builder: RAG, agents and GenAI in production.',
+          es: 'La preparación oficial en AWS Skill Builder: RAG, agentes e IA generativa en producción.',
         },
       },
       {
-        id: 'aws-aip-exam',
-        title: 'AWS Certified AI Practitioner (AIF-C01) exam',
-        titleEs: 'Examen AWS Certified AI Practitioner (AIF-C01)',
+        id: 'aws-genai-exam',
+        title:
+          'AWS Certified Generative AI Developer, Professional (AIP-C01) exam',
+        titleEs:
+          'Examen AWS Certified Generative AI Developer, Professional (AIP-C01)',
         provider: 'AWS',
-        url: 'https://aws.amazon.com/certification/certified-ai-practitioner/',
-        hours: 1.5,
-        due: '2027-09-26',
+        url: 'https://aws.amazon.com/certification/certified-generative-ai-developer-professional/',
+        hours: 3.5,
+        due: '2027-09-19',
         badge: true,
         why: {
-          en: 'Same AI skills, validated by another provider.',
-          es: 'Las mismas habilidades de IA, validadas por otro proveedor.',
+          en: 'Professional level, not entry level: AI on the biggest cloud.',
+          es: 'Nivel profesional, no de entrada: IA en la nube más grande.',
+        },
+      },
+      {
+        id: 'nvidia-prep',
+        title: 'AI infrastructure and operations fundamentals',
+        titleEs: 'Fundamentos de infraestructura y operación de IA',
+        provider: 'NVIDIA',
+        url: 'https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/',
+        hours: 12,
+        due: '2027-10-03',
+        badge: false,
+        why: {
+          en: 'GPUs, data centers and running models on your own hardware.',
+          es: 'GPUs, data centers y correr modelos en hardware propio.',
+        },
+      },
+      {
+        id: 'nvidia-exam',
+        title:
+          'NVIDIA-Certified Associate: AI Infrastructure and Operations exam',
+        titleEs:
+          'Examen NVIDIA-Certified Associate: AI Infrastructure and Operations',
+        provider: 'NVIDIA',
+        url: 'https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/',
+        hours: 1,
+        due: '2027-10-10',
+        badge: true,
+        why: {
+          en: 'The on-premises side, certified.',
+          es: 'El lado on premises, certificado.',
         },
       },
       {
         id: 'note-aws',
-        title: 'Notebook note: Claude on Bedrock versus the direct API',
+        title:
+          'Notebook note: the same agent on Bedrock, on Google Cloud and on premises',
         titleEs:
-          'Nota en el cuaderno: Claude en Bedrock frente a la API directa',
+          'Nota en el cuaderno: el mismo agente en Bedrock, en Google Cloud y on premises',
         provider: 'Notebook',
         url: '/notebook',
         hours: 4,
-        due: '2027-10-03',
+        due: '2027-10-17',
         badge: false,
         why: {
-          en: 'Proof of learning: the same feature on two platforms.',
-          es: 'Prueba de aprendizaje: la misma funcionalidad en dos plataformas.',
+          en: 'Proof of learning: cost, latency and control, compared.',
+          es: 'Prueba de aprendizaje: costo, latencia y control, comparados.',
         },
       },
     ],
@@ -382,8 +403,8 @@ export const learningPath: PathPhase[] = [
       es: 'Claude Certified Architect: Professional, y enseñarlo',
     },
     goal: {
-      en: 'Close the year with the advanced Anthropic certification and turn it into things other people can use.',
-      es: 'Cerrar el año con la certificación avanzada de Anthropic y convertirla en cosas que otros puedan usar.',
+      en: 'Close the year with the advanced Anthropic certification, the step from solutions architect to AI architect, and turn it into code other people can use.',
+      es: 'Cerrar el año con la certificación avanzada de Anthropic, el paso de arquitecto de soluciones a arquitecto de IA, y convertirlo en código que otros puedan usar.',
     },
     steps: [
       {
@@ -427,20 +448,6 @@ export const learningPath: PathPhase[] = [
         why: {
           en: 'The advanced level, after a year of designing with Claude.',
           es: 'El nivel avanzado, después de un año diseñando con Claude.',
-        },
-      },
-      {
-        id: 'talk',
-        title: 'One public talk about the year',
-        titleEs: 'Una charla pública sobre el año',
-        provider: 'Community',
-        url: '/contact',
-        hours: 10,
-        due: '2027-12-12',
-        badge: false,
-        why: {
-          en: 'Explaining it out loud is the real test.',
-          es: 'Explicarlo en voz alta es la prueba real.',
         },
       },
       {
