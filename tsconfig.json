@@ -1,10 +1,10 @@
 {
   "extends": "astro/tsconfigs/strict",
-
   "include": [
     "src/env.d.ts",
     ".astro/types.d.ts",
-    "**/*"
+    "**/*",
+    "./.cloudflare/types/index.d.ts"
   ],
   "exclude": [
     "dist"

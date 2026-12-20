@@ -138,7 +138,7 @@ Environment variables are defined in `astro.config.mjs` using Astro's `envField`
 - `RESEND_FROM_EMAIL` - Default sender (default: `noreply@notebook.giorgiosaud.io`, domain verified in Resend)
 - `RESEND_FROM_NAME` - Default sender name (default: `Giorgio Notebook`)
 
-Server vars with `access: 'public'` (the `RESEND_*` ones) are **inlined at build time**: a value in `.env` overrides `vars` in `wrangler.jsonc`, and CI builds (no `.env`) fall back to the schema defaults. Keep `.env`, `wrangler.jsonc` and the `astro.config.mjs` defaults in sync.
+Server vars with `access: 'public'` (the `RESEND_*` ones) are **inlined at build time**: a value in `.env` overrides the `bindings.text()` values in `cloudflare.config.ts`, and CI builds (no `.env`) fall back to the schema defaults. Keep `.env`, `cloudflare.config.ts` and the `astro.config.mjs` defaults in sync.
 
 In code, access these via `import.meta.env.TAG_MANAGER_ID`, etc. Astro handles the public/secret distinction automatically.
 
@@ -173,16 +173,16 @@ No `vitest.config.ts` is present; Vitest uses defaults.
 
 ## Deployment (Cloudflare Workers)
 
-Configured with the `@astrojs/cloudflare` adapter in `astro.config.mjs`; Worker config in `wrangler.jsonc`.
+Configured with the `@astrojs/cloudflare` adapter (v15, Cloudflare Vite plugin) in `astro.config.mjs`; Worker config in `cloudflare.config.ts` (there is no `wrangler.jsonc`). The build writes Build Output to `.cloudflare/output/`, and the `cf` CLI deploys it.
 
 - **Deploy (CI)**: publishing a GitHub release runs `.github/workflows/deploy.yml` (merges to `main` only update the Release Drafter draft). Manual runs via `workflow_dispatch`.
-- **Deploy (local)**: `bun run deploy` (build + `wrangler deploy`) on the personal Cloudflare account. Auth comes from `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` in `.env`.
-- **Domains**: `giorgiosaud.io` and `www.giorgiosaud.io` are Worker custom domains (`routes` in `wrangler.jsonc`).
-- **Secrets**: set with `bunx wrangler secret put NAME` (or `wrangler secret bulk`). Non-secret vars live in `vars` in `wrangler.jsonc`.
+- **Deploy (local)**: `bun run deploy` (build + `cf deploy --prebuilt`) on the personal Cloudflare account. Auth comes from `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` in `.env`.
+- **Domains**: `giorgiosaud.io` and `www.giorgiosaud.io` are Worker custom domains (`worker.domains` in `cloudflare.config.ts`).
+- **Secrets**: declared as `bindings.secret()` in `cloudflare.config.ts`; set values with `bunx wrangler secret put NAME --name giorgiosaud-io` (`cf` has no single-secret command yet). Builds read secret values for prerendering from `.dev.vars` (CI writes placeholders). Non-secret vars are `bindings.text()` in `cloudflare.config.ts`.
 - **Bindings**: `SESSION` KV namespace (Astro sessions).
 - **Database**: Neon Postgres (`POSTGRES_URL`). Migrations: `bun run db:migrate` (drizzle-kit prefers `DATABASE_URL`, keep both pointing to Neon).
 - **Headers**: static files get security headers from `public/_headers`; SSR responses get them from `src/middleware.ts`.
-- **Logs**: `bunx wrangler tail`.
+- **Logs**: `bunx wrangler tail giorgiosaud-io` (Wrangler needs the Worker name, it does not read `cloudflare.config.ts`).
 
 ## Code Quality
 

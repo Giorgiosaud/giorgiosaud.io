@@ -31,7 +31,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Prerender secrets placeholder
         # Astro 7 validates required server secrets while prerendering inside workerd, which
-        # only reads .dev.vars/.env (not the job env). Real values live in Worker secrets at
+        # reads declared secrets from .dev.vars (not the job env). Real values live in Worker secrets at
         # runtime; these placeholders only satisfy the build-time check and are not deployed.
         run: printf 'BETTER_AUTH_SECRET=prerender-placeholder\nTURNSTILE_SECRET_KEY=prerender-placeholder\n' > .dev.vars
       - name: Build
@@ -44,9 +44,13 @@ jobs:
           VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
           # Used by scripts/notifyNewPosts.ts to call the push broadcast endpoint
           NOTIFY_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
-      - name: Deploy
-        uses: cloudflare/wrangler-action@v3
+      # The cf CLI needs Node.js 22.18+ (it does not run on Bun)
+      - uses: actions/setup-node@v5
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
+          node-version: 24
+      - name: Deploy
+        # Uploads the Build Output in .cloudflare/output (config from cloudflare.config.ts)
+        run: npx cf deploy --prebuilt
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
