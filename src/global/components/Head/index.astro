@@ -4,27 +4,25 @@ import Favicons from './Favicons.astro'
 import PWA from './PWA.astro'
 
 // Self-hosted fonts via fontsource (faster, no external requests)
-import '@fontsource/poppins/400.css'
-import '@fontsource/poppins/500.css'
-import '@fontsource/poppins/600.css'
-import '@fontsource/poppins/700.css'
-import '@fontsource/roboto-mono/400.css'
-import '@fontsource/roboto-mono/500.css'
+import '@fontsource/gloock/400.css'
+import '@fontsource/schibsted-grotesk/400.css'
+import '@fontsource/schibsted-grotesk/500.css'
+import '@fontsource/schibsted-grotesk/600.css'
+import '@fontsource/schibsted-grotesk/700.css'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/500.css'
 
 // Import font files for preloading (breaks critical request chain)
-import poppins400 from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url'
-import poppins600 from '@fontsource/poppins/files/poppins-latin-600-normal.woff2?url'
-import poppins700 from '@fontsource/poppins/files/poppins-latin-700-normal.woff2?url'
+import gloock400 from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url'
+import schibsted400 from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2?url'
+import schibsted600 from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2?url'
 
 // Font metrics fallback to prevent CLS during font swap
 const fontMetricsFallback = `
 @font-face {
-  font-family: 'Poppins Fallback';
+  font-family: 'Schibsted Grotesk Fallback';
   src: local('Arial');
-  size-adjust: 112%;
-  ascent-override: 105%;
-  descent-override: 35%;
-  line-gap-override: 10%;
+  size-adjust: 100%;
 }
 `
 
@@ -59,9 +57,9 @@ const canonicalUrl = new URL(
   <style is:inline>@layer bp-tokens, site-tokens, bp-reset, site-base, bp-grid, bp-components, bp-utilities;</style>
   <link rel="canonical" href={canonicalUrl} />
   <!-- Preload critical fonts to break request chain -->
-  <link rel="preload" href={poppins400} as="font" type="font/woff2" crossorigin="anonymous" />
-  <link rel="preload" href={poppins600} as="font" type="font/woff2" crossorigin="anonymous" />
-  <link rel="preload" href={poppins700} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href={gloock400} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href={schibsted400} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href={schibsted600} as="font" type="font/woff2" crossorigin="anonymous" />
 
   <!-- Font metrics fallback to prevent CLS -->
   <style set:html={fontMetricsFallback}></style>
@@ -151,7 +149,7 @@ const canonicalUrl = new URL(
     </script>
   }
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fa" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1526" />
   <link rel="apple-touch-icon" href="/icons/apple-icon.png" />
   <link rel="alternate" href="https://giorgiosaud.io/" hreflang="en" />
