@@ -15,12 +15,7 @@
 
 ## Content Structure
 
-Notes should follow this pattern:
-1. **Hook** - Why this matters / what problem it solves
-2. **Explanation** - Clear, simplified concept breakdown
-3. **Code Examples** - Practical, working code
-4. **Use Cases** - Real scenarios where you'd use this
-5. **Gotchas** - Common mistakes or things to watch out for (optional)
+Open with why it matters, then let the story set the sections. Include working code where it helps and the gotchas you actually hit. Prefer a few sections over many small headers.
 
 ## Creating a New Note — Step by Step
 
@@ -77,14 +72,21 @@ tags:
   - tag2
 cover: ../../../assets/images/{slug}.webp
 coverAlt: Image description
+linkedinCopy: |
+  Dear notebook haha, nah, let's get to the point: …
+  https://giorgiosaud.io/notebook/{selfHealing}
+twitterCopy: |
+  Dear notebook haha, nah, let's get to the point: … https://giorgiosaud.io/notebook/{selfHealing}
 ---
 
-Content here...
+Dear notebook haha, nah, let's get to the point: today I want to write about …
 ```
+
+Every note opens with that line. The social copy fields feed the share panel (`/admin/share`).
 
 ### 5. Write the Spanish version
 
-Same frontmatter with `lang: es`, title and description translated. Keep technical terms in English when natural (e.g., "passkeys", "OAuth"). The `selfHealing` code must be identical.
+Same frontmatter with `lang: es`; translate title, description, `linkedinCopy` and `twitterCopy` (links go to `https://giorgiosaud.io/es/cuaderno/{selfHealing}`). The body opens with "Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de …". Write Spanish with tú (tuteo), not vos. Keep technical terms in English when natural (e.g., "passkeys", "OAuth"). The `selfHealing` code must be identical.
 
 ### 6. Publishing checklist
 

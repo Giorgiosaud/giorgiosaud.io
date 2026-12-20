@@ -192,11 +192,11 @@ Collections are referenced in note frontmatter:
 
 ```yaml
 collections:
-  - collections/design-patterns
-  - collections/architecture
+  - patterns
+  - architecture
 ```
 
-The slug must match the filename (without `.md` extension).
+Use the collection id: the filename without `.md` (no `collections/` prefix). It must exist in `src/content/collections/en/`.
 
 ## Organization Tips
 

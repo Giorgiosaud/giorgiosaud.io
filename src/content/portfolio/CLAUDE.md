@@ -35,7 +35,7 @@ country: "Chile"
 client: "Client Name"
 category: "E-commerce Platform"  # Type of project
 project: "Modern Checkout Experience"
-resume: "Redesigned checkout flow reducing cart abandonment by 35% through improved UX and performance optimization."
+resume: "One-line summary of what was built and the outcome."
 image: { src: "project-screenshot", alt: "Project preview showing checkout interface" }
 publishDate: "2024-08-15"
 classes: "bg-clip-text text-transparent bg-gradient-to-b from-purple-300 to-purple-600"
@@ -43,58 +43,16 @@ classesClient: "bg-clip-text bg-gradient-to-b text-transparent from-purple-600 t
 technologies: ["react", "typescript", "stripe", "tailwind css", "next.js"]
 ---
 
-# Project Overview: Modern Checkout Experience
+# Project Overview: {Project}
 
-**Objective:**
-Transform the existing checkout process to reduce friction, improve conversion rates, and create a mobile-first experience that works seamlessly across all devices.
-
-**Role:**
-As **Lead Front-End Developer**, I architected and implemented the new checkout flow, collaborated with UX designers on user research, and worked directly with the backend team to optimize API performance.
-
-**Challenges & Solutions:**
-
-1. **High Cart Abandonment (47%)**
-   - *Challenge*: Users were dropping off at multiple points in the checkout flow
-   - *Solution*: Implemented progressive disclosure, reduced form fields from 23 to 12, added inline validation with clear error messages
-   - *Result*: Cart abandonment dropped to 31%
-
-2. **Mobile Performance Issues**
-   - *Challenge*: Checkout took 8+ seconds to load on 3G connections
-   - *Solution*: Implemented code splitting, lazy-loaded payment forms, optimized images with next/image, reduced bundle size by 40%
-   - *Result*: Load time reduced to 2.3 seconds on 3G
-
-3. **Complex State Management**
-   - *Challenge*: Checkout flow had 15+ states to manage (shipping, payment, validation, etc.)
-   - *Solution*: Built a finite state machine using XState, making the flow predictable and easier to test
-   - *Result*: Bug reports decreased by 60%, tests became more maintainable
-
-**Key Features:**
-
-- **One-Click Checkout**: Saved customer information for returning users
-- **Real-time Validation**: Instant feedback on form fields
-- **Multiple Payment Methods**: Credit card, PayPal, Apple Pay integration
-- **Shipping Calculator**: Real-time shipping cost estimation
-- **Mobile-First Design**: Optimized for touch interactions
-
-**Technical Highlights:**
-
-- Built with **React 18** and **TypeScript** for type safety
-- Used **Next.js 13** App Router for optimal performance
-- Integrated **Stripe Elements** for secure payment processing
-- Implemented **Tailwind CSS** for rapid UI development
-- Created custom hooks for form validation and state management
-
-**Outcome:**
-
-The redesigned checkout experience launched in August 2024 and has processed over $2M in transactions in the first quarter. Customer satisfaction scores for the checkout process increased from 3.2/5 to 4.6/5. The project was delivered 2 weeks ahead of schedule with zero critical bugs in production.
-
-**Key Learnings:**
-
-- Progressive enhancement is crucial for conversion
-- Performance optimization is a feature, not an afterthought
-- Close collaboration with UX research prevents costly redesigns
-- State machines make complex flows manageable and testable
+**Objective:** …
+**Role:** …
+**Challenges & Solutions:** each one as challenge → solution → result
+**Key Features:** …
+**Outcome:** …
 ```
+
+Use only figures and client names the user provides and the client has approved for public use. Don't estimate or invent metrics; if there are no numbers, describe the outcome qualitatively.
 
 ### 2. Spanish Version (`src/content/portfolio/es/{slug}.md`)
 
@@ -133,8 +91,8 @@ Use lowercase, be specific:
 ## Writing Tips
 
 ### Good Project Descriptions
-✅ Focus on outcomes: "Reduced load time by 60%"
-✅ Quantify impact: "Processed $2M in transactions"
+✅ Focus on outcomes, with real figures when the user provides them
+✅ Say what changed and for whom
 ✅ Show problem-solving: "Solved X by implementing Y"
 ✅ Highlight collaboration: "Worked with UX team to..."
 

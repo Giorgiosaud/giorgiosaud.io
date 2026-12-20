@@ -7,8 +7,8 @@ This directory contains all internationalization logic for the bilingual (Englis
 - `ui.ts` - Language configuration and resources registry
 - `routes.ts` - Route name translations for each language
 - `utils.ts` - Translation utilities and helper functions
-- `locales/en/` - English translation strings (organized by feature)
-- `locales/es/` - Spanish translation strings (organized by feature)
+- `locales/en/*.json` - English strings, one JSON file per feature, re-exported from `locales/en/index.ts`
+- `locales/es/*.json` - Spanish strings, same files and keys
 
 ## Language Configuration
 
@@ -27,19 +27,19 @@ export const languages = [
 
 ### Adding UI Translations
 
-1. Add translation keys to `locales/en/{feature}.ts`:
-```typescript
-export const header = {
-  title: 'My Website',
-  subtitle: 'Welcome',
+1. Add keys to `locales/en/{feature}.json` (new file? also add `export { default as {feature} } from './{feature}.json'` to `locales/en/index.ts`):
+```json
+{
+  "title": "My Website",
+  "subtitle": "Welcome"
 }
 ```
 
-2. Add corresponding Spanish translations to `locales/es/{feature}.ts`:
-```typescript
-export const header = {
-  title: 'Mi Sitio Web',
-  subtitle: 'Bienvenido',
+2. Add the same keys to `locales/es/{feature}.json` (and its `index.ts` export):
+```json
+{
+  "title": "Mi Sitio Web",
+  "subtitle": "Bienvenido"
 }
 ```
 
@@ -138,7 +138,7 @@ export const languages = [
 ]
 ```
 
-2. Create `locales/fr/` directory with all translation files
+2. Create `locales/fr/` with the same JSON files and an `index.ts` re-exporting them
 
 3. Import and add to resources in `ui.ts`:
 ```typescript

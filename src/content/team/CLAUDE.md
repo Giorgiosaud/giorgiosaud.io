@@ -24,120 +24,42 @@ Team member profiles should include:
 
 ## Creating a New Team Member
 
-### 1. English Version (`src/content/team/en/{id}-{name}.md`)
+### 1. English Version (`src/content/team/en/{id}-{name}.md`, e.g. `000002-jane-smith.md`)
 
 ```markdown
 ---
 draft: false
 name: "Jane Smith"
 alias: "Jane"
-selfHealing: "000002"  # 6 chars, use 0000xx pattern for team members
 title: "Senior Full-Stack Developer"
 avatar: { src: "jane-smith-photo", alt: "Jane Smith profile photo" }
-classes: "bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-cyan-600"
 resume: "Full-stack developer passionate about building accessible, performant web applications"
 pathToTranslate: "/team/jane-smith"
 publishDate: "2025-01-15 10:00"
 ---
 
-# Jane Smith
+# {Name}
 
-**Senior Full-Stack Developer | Accessibility Advocate**
-📍 Portland, Oregon, USA
-📧 jane@example.com | 📞 +1 503 555 0100
-[LinkedIn](https://linkedin.com/in/janesmith) | [Website](https://janesmith.dev) | [GitHub](https://github.com/janesmith)
+**{Title}**
+Location · contact links
 
----
-
-## 🧠 Professional Summary
-
-Senior Full-Stack Developer with 8+ years of experience building accessible, high-performance web applications. Specialized in React ecosystems and Node.js, with a proven track record of leading teams to deliver quality software on time. Passionate about web accessibility (WCAG 2.1 AA+) and mentoring junior developers.
-
----
-
-## 🛠️ Key Competencies
-
-**Frontend**
-React, Next.js, TypeScript, Vue.js, Web Components, Tailwind CSS, CSS-in-JS
-
-**Backend**
-Node.js, Express, NestJS, GraphQL, REST APIs, PostgreSQL, MongoDB
-
-**DevOps & Tools**
-Docker, AWS (S3, Lambda, CloudFront), CI/CD (GitHub Actions), Vercel, Testing (Jest, Playwright)
-
-**Specializations**
-Web Accessibility (WCAG 2.1), Performance Optimization, Micro-frontends, Design Systems
-
----
-
-## 💼 Professional Experience
-
-### Senior Full-Stack Developer | TechCorp Inc.
-**Jan 2021 – Present | Portland, OR**
-
-- Lead development of accessible component library used by 15+ product teams
-- Reduced page load times by 60% through lazy loading and code splitting strategies
-- Mentor team of 4 junior developers, conducting code reviews and pair programming sessions
-- Implemented automated accessibility testing reducing WCAG violations by 85%
-
-### Full-Stack Developer | StartupXYZ
-**Mar 2018 – Dec 2020 | Remote**
-
-- Built real-time collaboration features serving 50K+ daily active users
-- Migrated legacy jQuery application to React, improving developer velocity by 40%
-- Designed and implemented GraphQL API serving 500+ requests/second
-
-### Frontend Developer | WebAgency Co.
-**Jun 2016 – Feb 2018 | Seattle, WA**
-
-- Developed responsive websites for 30+ clients using modern frontend frameworks
-- Established component-driven development workflow reducing development time by 25%
-- Introduced automated testing practices improving code quality and reducing bugs
-
----
-
-## 🎓 Education & Certifications
-
-**B.S. Computer Science** | University of Washington | 2016
-**IAAP Web Accessibility Specialist (WAS)** | 2022
-**AWS Certified Developer – Associate** | 2021
-
----
-
-## 🌟 What Drives Me
-
-I believe the web should be accessible to everyone, regardless of ability or device. That's why accessibility isn't just a checkbox for me—it's fundamental to how I build software. When I'm not coding, you'll find me contributing to open-source accessibility tools, speaking at local meetups about inclusive design, or hiking the Pacific Northwest trails.
-
-I love working with teams that value quality, collaboration, and continuous learning. There's nothing better than solving complex problems together and seeing the impact of our work on real users.
-
----
-
-## 📝 Recent Speaking & Writing
-
-- **"Beyond Alt Text: Advanced Web Accessibility Patterns"** | React Summit 2024
-- **"Building Performant Micro-frontends"** | CSS-Tricks | 2023
-- **"Testing Accessibility: Automated and Manual Approaches"** | Portland Dev Meetup | 2023
-
----
-
-## 🔗 Links
-
-- Personal blog: [janesmith.dev/blog](https://janesmith.dev/blog)
-- Open source: [github.com/janesmith](https://github.com/janesmith)
-- Speaking: [sessionize.com/janesmith](https://sessionize.com/janesmith)
+## Professional Summary
+## Key Competencies
+## Professional Experience
+## What Drives Me (optional)
 ```
+
+Use only facts the person provides (roles, dates, certifications, numbers).
 
 ### 2. Spanish Version (`src/content/team/es/{id}-{name}.md`)
 
 Translate while maintaining professional tone and personal authenticity.
 
-## Self-Healing Pattern for Team
+## File ID Pattern for Team
 
-Team members use the `0000xx` pattern:
-- Start with `000000` or `000001`
-- Increment for each new member: `000002`, `000003`, etc.
-- Keeps team members distinct from other content types
+The filename is `{6-digit id}-{name}.md`, incrementing the id (`000001-jorge-saud`, `000002-…`).
+Notes point to it with `author: 000001-jorge-saud`, so the same filename must exist in `en/` and `es/`.
+The team schema has no `selfHealing` or `classes` field; Astro drops them silently.
 
 ## Resume Field Guidelines
 
@@ -181,30 +103,6 @@ Examples:
 ❌ Vague claims: "expert in everything", "best developer"
 ❌ All work, no personality—make it human
 
-## Gradient Classes
-
-Choose gradient classes for visual variety:
-
-**Emerald to Cyan** (default):
-```yaml
-classes: "bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-cyan-600"
-```
-
-**Purple to Pink**:
-```yaml
-classes: "bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600"
-```
-
-**Blue to Indigo**:
-```yaml
-classes: "bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-600"
-```
-
-**Orange to Red**:
-```yaml
-classes: "bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-red-600"
-```
-
 ## Content Sections to Include
 
 **Must Have:**
@@ -232,7 +130,7 @@ Before setting `draft: false`:
 - [ ] Contact information is current
 - [ ] Spanish translation is complete
 - [ ] Links are working and correct
-- [ ] Self-healing code follows 0000xx pattern
+- [ ] Filename follows the `{6-digit id}-{name}.md` pattern
 - [ ] Resume field is concise and compelling
 - [ ] Content feels authentic, not like a generic resume
 - [ ] Quantifiable achievements where possible
