@@ -31,12 +31,12 @@ linkedinCopy: |
 
   Todo es cambio de tokens sobre nuestro design system, más layouts nuevos. 104 archivos, un PR.
 
-  Lee qué cambió y qué se rompió en el camino:
+  Ahora quiero saber qué piensas. Crea tu cuenta en el cuaderno (toma un minuto, con GitHub o correo) y déjame un comentario: ¿de qué quieres que escriba ahora y qué cambiarías del diseño?
   https://www.giorgiosaud.io/es/cuaderno/midnight-and-brass-notebook-redesign-mdnght
 
   #DiseñoWeb #DesignSystems #CSS #Astro #Frontend
 twitterCopy: |
-  Querido notebook jajaja, naaaa vamos al grano: despedí al astronauta. Nuevo diseño del cuaderno: azul noche, latón, líneas de 1px, sin degradados ni sombras. https://www.giorgiosaud.io/es/cuaderno/midnight-and-brass-notebook-redesign-mdnght #DiseñoWeb #CSS
+  Querido notebook jajaja, naaaa vamos al grano: despedí al astronauta. Nuevo diseño del cuaderno: azul noche, latón, líneas de 1px, sin degradados ni sombras. Regístrate y cuéntame en los comentarios de qué escribo ahora: https://www.giorgiosaud.io/es/cuaderno/midnight-and-brass-notebook-redesign-mdnght #DiseñoWeb #CSS
 ---
 
 Querido notebook jajaja, naaaa vamos al grano: hoy quiero escribir sobre el rediseño que estás viendo ahora mismo, por qué lo hice y qué aprendí haciéndolo.
@@ -125,8 +125,8 @@ Un detalle técnico que sí disfruté: el cuaderno renderiza la primera página 
 
 Siendo honesto, un rediseño también es una auditoría. Revisando cada página encontré dos cosas que ya estaban rotas antes de que yo tocara nada:
 
-- **Los comentarios.** Un refactor anterior dejó el componente de comentarios como placeholder. Muestra "Comments for" y el ID de la nota, nada más. Es mi próximo PR.
-- **La página de estado de la cuenta** en el dashboard perdió su lógica de carga en el mismo refactor y mostraba un skeleton para siempre. Esa quedó arreglada en este release.
+- **Los comentarios.** Un refactor anterior dejó el componente de comentarios como placeholder: mostraba "Comments for" y el ID de la nota, nada más. Durante meses nadie pudo comentar aquí y no me di cuenta. Vuelven en este release, con el diseño nuevo.
+- **La página de estado de la cuenta** en el dashboard perdió su lógica de carga en el mismo refactor y mostraba un skeleton para siempre. También quedó arreglada.
 
 El rediseño también lo hice con Claude Code, repartiendo las páginas entre tres agentes en paralelo. A mitad de camino los tres llegaron al límite de uso al mismo tiempo. Retomaron donde quedaron cuando se reinició, pero es un buen recordatorio de revisar lo que deja un agente antes de hacer commit. Así encontré un botón roto en la página 404.
 
@@ -136,4 +136,6 @@ El rediseño también lo hice con Claude Code, repartiendo las páginas entre tr
 - 173 tests unitarios pasando.
 - 4 componentes viejos eliminados solo del home.
 
-Si algo se ve raro en tu pantalla, o te gustaba más el astronauta, cuéntame. Todavía estoy ajustando.
+## Cuéntame qué quieres
+
+Ahora que los comentarios funcionan de nuevo, quiero usarlos. Crea tu cuenta (con GitHub o correo) y deja un comentario abajo: ¿de qué tema quieres que escriba ahora y qué cambiarías de este diseño? Si algo se ve raro en tu pantalla, o te gustaba más el astronauta, cuéntamelo también. Todavía estoy ajustando.

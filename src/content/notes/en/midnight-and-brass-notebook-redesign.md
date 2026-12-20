@@ -31,12 +31,12 @@ linkedinCopy: |
 
   The whole thing is token changes on top of our design system, plus new layouts. 104 files, one PR.
 
-  Read what changed and what broke along the way:
+  Now I want to know what you think. Create an account on the notebook (it takes a minute, with GitHub or email) and leave me a comment: what should I write about next, and what would you change in the design?
   https://www.giorgiosaud.io/notebook/midnight-and-brass-notebook-redesign-mdnght
 
   #WebDesign #DesignSystems #CSS #Astro #Frontend
 twitterCopy: |
-  Dear notebook haha, nah, let's get to the point: I fired the astronaut. New notebook design: midnight, brass, 1px lines, no gradients, no soft shadows. https://www.giorgiosaud.io/notebook/midnight-and-brass-notebook-redesign-mdnght #WebDesign #CSS
+  Dear notebook haha, nah, let's get to the point: I fired the astronaut. New notebook design: midnight, brass, 1px lines, no gradients, no soft shadows. Sign up and tell me in the comments what I should write next: https://www.giorgiosaud.io/notebook/midnight-and-brass-notebook-redesign-mdnght #WebDesign #CSS
 ---
 
 Dear notebook haha, nah, let's get to the point: today I want to write about the redesign you're looking at right now, why I did it and what I learned doing it.
@@ -125,8 +125,8 @@ One technical detail I did enjoy: the notebook renders the first page on the ser
 
 Being honest, a redesign is also an audit. Going through every page I found two things that were broken before I touched anything:
 
-- **Comments.** A previous refactor left the comments component as a placeholder. It shows "Comments for" and the note ID, and nothing else. That's my next PR.
-- **The account status page** in the dashboard lost its loading logic in the same refactor and showed a skeleton forever. That one is fixed in this release.
+- **Comments.** A previous refactor left the comments component as a placeholder: it showed "Comments for" and the note ID, and nothing else. For months nobody could comment here, and I didn't notice. They're back in this release, with the new design.
+- **The account status page** in the dashboard lost its loading logic in the same refactor and showed a skeleton forever. Also fixed.
 
 I also built the redesign with Claude Code, splitting the pages between three agents working in parallel. Halfway through, all three hit the usage limit at the same time. They resumed where they stopped once it reset, but it's a good reminder to check what an agent leaves behind before you commit it. I found a broken button on the 404 page that way.
 
@@ -136,4 +136,6 @@ I also built the redesign with Claude Code, splitting the pages between three ag
 - 173 unit tests passing.
 - 4 old components deleted from the home alone.
 
-If something looks off on your screen, or you liked the astronaut more, tell me. I'm still adjusting.
+## Tell me what you want
+
+Now that comments work again, I want to use them. Create an account (with GitHub or email) and leave a comment below: what topic should I write about next, and what would you change in this design? If something looks off on your screen, or you liked the astronaut more, tell me that too. I'm still adjusting.
