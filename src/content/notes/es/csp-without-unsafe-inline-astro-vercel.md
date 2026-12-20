@@ -35,7 +35,7 @@ Astro genera varios tipos de tags `<script>` inline en el HTML final:
 - **Speculation Rules** — `<script type="speculationrules">` para hints de prerender
 - **Tus propios scripts inline** — cualquier cosa escrita directamente en un archivo `.astro`
 
-No podés hardcodear hashes manualmente porque el contenido de `define:vars` cambia por página. La solución es generarlos desde el output del build automáticamente.
+No puedes hardcodear hashes manualmente porque el contenido de `define:vars` cambia por página. La solución es generarlos desde el output del build automáticamente.
 
 ## La arquitectura
 
@@ -43,7 +43,7 @@ Dos piezas: un archivo de configuración que es la fuente de verdad para todas l
 
 ### 1. Archivo de config: `src/config/csp.ts`
 
-Acá van todas las directivas editables por humanos. Agregar un dominio en este archivo se refleja automáticamente en el próximo push — sin ediciones manuales de `vercel.json`.
+Aquí van todas las directivas editables por humanos. Agregar un dominio en este archivo se refleja automáticamente en el próximo push — sin ediciones manuales de `vercel.json`.
 
 ```typescript
 export const cspPolicy = {
@@ -110,7 +110,7 @@ Si `vercel.json` cambió después del build, el hook hace commit automático de 
 }
 ```
 
-Navegá por todos los tipos de página, revisá la consola buscando violations. Una vez limpio, cambiá la key a `Content-Security-Policy` para hacer cumplir.
+Navega por todos los tipos de página, revisa la consola buscando violations. Una vez limpio, cambia la key a `Content-Security-Policy` para hacer cumplir.
 
 ---
 
@@ -151,7 +151,7 @@ GTM usa `innerHTML` y otros DOM sinks internamente y no soporta Trusted Types. S
 
 ### Error 5: Cloudflare Bot Fight Mode inyecta scripts no hasheables
 
-Con Bot Fight Mode habilitado, Cloudflare inyecta un script de challenge con un token dinámico por request. El hash cambia en cada request — nunca podés pre-computarlo.
+Con Bot Fight Mode habilitado, Cloudflare inyecta un script de challenge con un token dinámico por request. El hash cambia en cada request — nunca puedes pre-computarlo.
 
 **Fix**: Deshabilitar Bot Fight Mode en Cloudflare (Security → Bots → Bot Fight Mode → Off).
 
@@ -169,7 +169,7 @@ Content-Security-Policy-Report-Only: script-src 'unsafe-inline' 'unsafe-eval';
 
 Esto es separado de Page Shield y de Bot Fight Mode. Dos headers `Content-Security-Policy-Report-Only` en la misma respuesta hacen que el navegador evalúe cada política de forma independiente y reporte violations contra *cada una*. La política inyectada por Cloudflare tiene `connect-src 'none'` — entonces cada llamada a analytics, cada request a una API, cada carga de fuente parece una violation. La consola se llena de cientos de falsos positivos que no tienen nada que ver con tu CSP real.
 
-**Fix**: Deshabilitar Continuous script monitoring en Cloudflare → Security → Detection. No está en la sección Bots — buscalo bajo el tab Detection. Después de deshabilitarlo, las violations de esta política dejan de aparecer de inmediato.
+**Fix**: Deshabilitar Continuous script monitoring en Cloudflare → Security → Detection. No está en la sección Bots — búscalo bajo el tab Detection. Después de deshabilitarlo, las violations de esta política dejan de aparecer de inmediato.
 
 Vale la pena saber esto porque "Bot Fight Mode deshabilitado → igual aparecen violations CSP" es un estado confuso. Las dos features son completamente independientes y hay que deshabilitarlas por separado.
 
@@ -210,7 +210,7 @@ const scriptSrc = [
 ].join(' ')
 ```
 
-**¿Cuándo cambian estos hashes?** Cuando agregás o eliminás páginas, o cambiás significativamente la composición del bundle JS, Vite re-divide los chunks y produce nuevos hashes. Verás nuevos hashes de violation aparecer en la consola del navegador después del deploy. El flujo de trabajo es:
+**¿Cuándo cambian estos hashes?** Cuando agregas o eliminas páginas, o cambias significativamente la composición del bundle JS, Vite re-divide los chunks y produce nuevos hashes. Verás nuevos hashes de violation aparecer en la consola del navegador después del deploy. El flujo de trabajo es:
 
 1. Ver nuevos hashes de violation en la consola de producción
 2. Agregar esos hashes a `buildEnvHashes` en `csp.ts`
@@ -255,7 +255,7 @@ Sin `'unsafe-inline'`, sin infraestructura de nonces, sin middleware. Los hashes
 
 ## Comparación de estrategias con nonces
 
-Cuando alguien dice "usá un nonce en vez de hashes" hay en realidad tres cosas distintas que puede significar — cada una con un perfil de seguridad diferente.
+Cuando alguien dice "usa un nonce en vez de hashes" hay en realidad tres cosas distintas que puede significar — cada una con un perfil de seguridad diferente.
 
 ### Nonce por request (el estándar de oro)
 
@@ -300,14 +300,14 @@ El nonce por deploy es lo peor de ambos mundos: tiene la complejidad operativa d
 
 No todos los sitios deberían implementar un CSP estricto. Una evaluación honesta de cuándo parar y por qué.
 
-**Desistir si dependés fuertemente de scripts de terceros que inyectan código inline.** GTM, Intercom, Hotjar, Drift, Zendesk — estas herramientas rutinariamente escriben tags `<script>` e `innerHTML` en runtime. No podés hashear scripts inyectados en runtime. Tendrías que whitelist dominios enteros con `'unsafe-inline'`, lo que anula el propósito.
+**Desistir si dependes fuertemente de scripts de terceros que inyectan código inline.** GTM, Intercom, Hotjar, Drift, Zendesk — estas herramientas rutinariamente escriben tags `<script>` e `innerHTML` en runtime. No puedes hashear scripts inyectados en runtime. Tendrías que whitelist dominios enteros con `'unsafe-inline'`, lo que anula el propósito.
 
-**Desistir si tu CDN o proxy inyecta scripts que no podés deshabilitar.** Cloudflare Bot Fight Mode, Rocket Loader, ciertas reglas WAF — todas inyectan scripts inline en tu HTML a nivel del edge. Si tu contrato o requerimientos de seguridad impiden deshabilitarlos, los hashes pre-computados no funcionarán.
+**Desistir si tu CDN o proxy inyecta scripts que no puedes deshabilitar.** Cloudflare Bot Fight Mode, Rocket Loader, ciertas reglas WAF — todas inyectan scripts inline en tu HTML a nivel del edge. Si tu contrato o requerimientos de seguridad impiden deshabilitarlos, los hashes pre-computados no funcionarán.
 
 **Desistir si tu sitio usa SSR pesado con scripts inline verdaderamente dinámicos.** Si cada página renderiza contenido de script inline diferente por request (no solo `define:vars` con valores estables, sino datos dinámicos por usuario), necesitarías nonces — lo que requiere un middleware de Astro que genere un nonce en cada request y lo estampe en cada tag `<script>`. Es un cambio de arquitectura significativo.
 
-**Desistir si tu equipo no controla el pipeline de deployment completo.** CSP enforcement en un sitio que no controlás totalmente (hosting compartido, CMS con ecosistema de plugins, equipo de marketing que agrega tags de GTM sin revisión) va a romper cosas en momentos impredecibles.
+**Desistir si tu equipo no controla el pipeline de deployment completo.** CSP enforcement en un sitio que no controlas totalmente (hosting compartido, CMS con ecosistema de plugins, equipo de marketing que agrega tags de GTM sin revisión) va a romper cosas en momentos impredecibles.
 
-**No desistir solo porque es complejo.** Si controlás tu stack, no usás terceros que inyecten inline, y tenés un pipeline de build limpio, el enfoque de hashes funciona y el overhead de mantenimiento es esencialmente cero — está completamente automatizado después de la configuración inicial.
+**No desistir solo porque es complejo.** Si controlas tu stack, no usas terceros que inyecten inline, y tienes un pipeline de build limpio, el enfoque de hashes funciona y el overhead de mantenimiento es esencialmente cero — está completamente automatizado después de la configuración inicial.
 
-La prueba: si podés hacer que `Content-Security-Policy-Report-Only` muestre cero violations en todos tus tipos de página con un perfil de navegador limpio (sin extensiones), podés aplicar cumplimiento. Si las violations siguen apareciendo desde fuentes fuera de tu control, mantenelo en report-only o eliminalo y enfocate en otras capas de seguridad.
+La prueba: si puedes hacer que `Content-Security-Policy-Report-Only` muestre cero violations en todos tus tipos de página con un perfil de navegador limpio (sin extensiones), puedes aplicar cumplimiento. Si las violations siguen apareciendo desde fuentes fuera de tu control, mantenlo en report-only o elimínalo y enfócate en otras capas de seguridad.

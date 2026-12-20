@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Por qué vi.stubEnv no funciona con import.meta.env.DEV"
-description: "vi.stubEnv('DEV', 'false') asigna un string. El DEV de Vite es un boolean. El string 'false' es truthy. Tus tests te mienten en silencio. Acá está el fix."
+description: "vi.stubEnv('DEV', 'false') asigna un string. El DEV de Vite es un boolean. El string 'false' es truthy. Tus tests te mienten en silencio. Aquí está el fix."
 publishDate: 2026-04-28
 cover: ../../../assets/images/import-meta-env-dev-vitest.png
 coverAlt: Test de Vitest fallando por el problema con DEV env var
@@ -25,7 +25,7 @@ Este me costó una sesión de debugging. Post corto, pero vale la pena escribirl
 
 ## El Problema
 
-Tenés código que ramifica según `import.meta.env.DEV`:
+Tienes código que ramifica según `import.meta.env.DEV`:
 
 ```typescript
 export function isDraftInDevMode(data: { draft?: boolean }): boolean {
@@ -33,7 +33,7 @@ export function isDraftInDevMode(data: { draft?: boolean }): boolean {
 }
 ```
 
-Querés testear ambas ramas, así que usás `vi.stubEnv`:
+Quieres testear ambas ramas, así que usas `vi.stubEnv`:
 
 ```typescript
 it('retorna false en producción', () => {
@@ -50,7 +50,7 @@ El test pasa en CI. Pasa en local. Pero la aserción es una mentira — la funci
 
 El flag `DEV` de Vite es especial. En build time, Vite reemplaza `import.meta.env.DEV` con el literal booleano `true` o `false`. Pero en **test time** en Vitest, ese reemplazo no ocurre — `import.meta.env` es un objeto mutable y `DEV` se mantiene como sea que fue inicializado.
 
-Entonces cuando llamás `vi.stubEnv('DEV', 'false')`, estás seteando `import.meta.env.DEV` al string `'false'`. Y el string `'false'` es truthy en JavaScript. Tu rama de modo producción nunca se ejecuta de verdad.
+Entonces cuando llamas `vi.stubEnv('DEV', 'false')`, estás seteando `import.meta.env.DEV` al string `'false'`. Y el string `'false'` es truthy en JavaScript. Tu rama de modo producción nunca se ejecuta de verdad.
 
 ```typescript
 vi.stubEnv('DEV', 'false')
@@ -60,14 +60,14 @@ console.log(!!import.meta.env.DEV)       // true — 'false' es truthy!
 
 ## El Fix
 
-Saltate `vi.stubEnv` para los flags de entorno booleanos y asigná directamente:
+Sáltate `vi.stubEnv` para los flags de entorno booleanos y asigna directamente:
 
 ```typescript
 import.meta.env.DEV = false  // modo producción
 import.meta.env.DEV = true   // modo dev
 ```
 
-En el entorno de tests de Vitest, `import.meta.env` es un objeto mutable plano. La asignación directa funciona exactamente como esperás:
+En el entorno de tests de Vitest, `import.meta.env` es un objeto mutable plano. La asignación directa funciona exactamente como esperas:
 
 ```typescript
 it('retorna false en producción', () => {
@@ -83,7 +83,7 @@ it('retorna true en dev con draft=true', () => {
 
 ## Cleanup
 
-Si estás seteando `import.meta.env.DEV` en múltiples tests, resetealo en `afterEach` para que los tests no se contaminen entre sí:
+Si estás seteando `import.meta.env.DEV` en múltiples tests, resetéalo en `afterEach` para que los tests no se contaminen entre sí:
 
 ```typescript
 const originalDEV = import.meta.env.DEV
@@ -93,7 +93,7 @@ afterEach(() => {
 })
 ```
 
-O si todo tu bloque describe testea comportamiento en producción, setealo una vez en `beforeAll`:
+O si todo tu bloque describe testea comportamiento en producción, setéalo una vez en `beforeAll`:
 
 ```typescript
 describe('modo producción', () => {

@@ -68,7 +68,7 @@ const translations = {
 
 ## La función t()
 
-Con el tipo armado, construís la función de traducción:
+Con el tipo armado, construyes la función de traducción:
 
 ```typescript
 // Define claves válidas basadas en traducciones en inglés
@@ -101,7 +101,7 @@ export function useTranslations(lang: SupportedLanguages) {
 }
 ```
 
-La cadena de fallback es importante: intenta el idioma actual, después el idioma por defecto, y si no encuentra nada te devuelve la clave. Así nunca mostrás una pantalla rota.
+La cadena de fallback es importante: intenta el idioma actual, después el idioma por defecto, y si no encuentra nada te devuelve la clave. Así nunca muestras una pantalla rota.
 
 ## Usándolo en componentes
 
@@ -122,7 +122,7 @@ const t = useTranslations(lang)
 
 ## Traducción de rutas
 
-Para las URLs también conviene tener tipado. Usá un mapa de rutas separado:
+Para las URLs también conviene tener tipado. Usa un mapa de rutas separado:
 
 ```typescript
 // routes.ts

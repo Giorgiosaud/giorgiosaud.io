@@ -23,7 +23,7 @@ tags:
 
 Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo corro React, Vue y Svelte en un mismo proyecto Astro gracias a las islands.
 
-Este sitio usa React, Vue y Svelte al mismo tiempo. No es un experimento — es la forma en que Astro funciona, y tiene mucho sentido cuando lo entendés.
+Este sitio usa React, Vue y Svelte al mismo tiempo. No es un experimento — es la forma en que Astro funciona, y tiene mucho sentido cuando lo entiendes.
 
 La idea de Islands Architecture es que tu página es HTML estático por defecto. Solo las partes que necesitan interactividad se hidratan, y cada una puede usar el framework que quieras.
 
@@ -117,7 +117,7 @@ import SvelteCounter from '@components/svelte/buttonSvelte.svelte'
 <SvelteCounter client:idle />
 ```
 
-Las directivas `client:*` controlan cuándo se hidrata cada isla. `client:load` hidrata inmediatamente al cargar — para elementos críticos que el usuario ve primero. `client:visible` espera hasta que el elemento entra al viewport — ideal para contenido debajo del fold. `client:idle` espera a que el navegador esté desocupado — para cosas que necesitás pronto pero que no son urgentes. Sin directiva, el componente se renderiza a HTML estático y no envía nada de JavaScript al cliente.
+Las directivas `client:*` controlan cuándo se hidrata cada isla. `client:load` hidrata inmediatamente al cargar — para elementos críticos que el usuario ve primero. `client:visible` espera hasta que el elemento entra al viewport — ideal para contenido debajo del fold. `client:idle` espera a que el navegador esté desocupado — para cosas que necesitas pronto pero que no son urgentes. Sin directiva, el componente se renderiza a HTML estático y no envía nada de JavaScript al cliente.
 
 ## La configuración
 
@@ -138,4 +138,4 @@ export default defineConfig({
 
 Eso es todo. Astro maneja el bundling de cada framework por separado — solo se envía el JavaScript del framework que efectivamente necesita cada isla.
 
-El resultado es que podés usar la mejor herramienta para cada componente sin pagar el costo de enviar todo al cliente. Eso es todo por ahora.
+El resultado es que puedes usar la mejor herramienta para cada componente sin pagar el costo de enviar todo al cliente. Eso es todo por ahora.

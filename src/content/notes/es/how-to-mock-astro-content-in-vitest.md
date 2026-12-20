@@ -21,13 +21,13 @@ tags:
 
 Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo mockear `astro:content` en Vitest para que mis helpers de collections tengan unit tests de verdad.
 
-Si construiste helpers que llaman a `getCollection` de `astro:content`, probablemente notaste que hacer unit testing de ellos no es trivial. El módulo es virtual — no existe en disco — así que Vitest no puede resolverlo como un import normal. Y si tu helper lee `import.meta.env.DEV` para decidir si incluye drafts, tenés un segundo problema encima del primero.
+Si construiste helpers que llaman a `getCollection` de `astro:content`, probablemente notaste que hacer unit testing de ellos no es trivial. El módulo es virtual — no existe en disco — así que Vitest no puede resolverlo como un import normal. Y si tu helper lee `import.meta.env.DEV` para decidir si incluye drafts, tienes un segundo problema encima del primero.
 
-Acá está exactamente cómo lo hice funcionar.
+Aquí está exactamente cómo lo hice funcionar.
 
 ## El Setup
 
-Supongamos que tenés un helper así:
+Supongamos que tienes un helper así:
 
 ```typescript
 // src/helpers/collections.ts
@@ -65,13 +65,13 @@ import { getPublishedNotes } from '@helpers/collections'
 const mockGetCollection = vi.mocked(getCollection)
 ```
 
-Listo. `mockGetCollection` es ahora un mock tipado de Vitest que podés controlar por test.
+Listo. `mockGetCollection` es ahora un mock tipado de Vitest que puedes controlar por test.
 
 ## Controlando el Filter
 
-La parte complicada: `getCollection` recibe una función de filtro como segundo argumento. Tu helper define la lógica de filtrado *dentro* de ese callback — así que si solo hacés `mockResolvedValue([entry])`, el filtro nunca se aplica y cualquier test que verifique el filtrado en producción va a pasar cuando no debería.
+La parte complicada: `getCollection` recibe una función de filtro como segundo argumento. Tu helper define la lógica de filtrado *dentro* de ese callback — así que si solo haces `mockResolvedValue([entry])`, el filtro nunca se aplica y cualquier test que verifique el filtrado en producción va a pasar cuando no debería.
 
-Tenés que llamar al filtro explícitamente:
+Tienes que llamar al filtro explícitamente:
 
 ```typescript
 it('excluye drafts en producción', async () => {
@@ -171,6 +171,6 @@ describe('getPublishedNotes', () => {
 
 ## Por Qué `vi.mock` Tiene Que Ir Primero
 
-Si intentás mover el llamado a `vi.mock` debajo de los imports, el módulo ya está cargado y el mock no tiene efecto. Vitest usa Babel o esbuild para elevar físicamente los llamados a `vi.mock` antes de procesar los imports — no es solo orden de ejecución, es una transformación. Es el mismo comportamiento que el `jest.mock` de Jest.
+Si intentas mover el llamado a `vi.mock` debajo de los imports, el módulo ya está cargado y el mock no tiene efecto. Vitest usa Babel o esbuild para elevar físicamente los llamados a `vi.mock` antes de procesar los imports — no es solo orden de ejecución, es una transformación. Es el mismo comportamiento que el `jest.mock` de Jest.
 
-El patrón funciona siempre que `vitest.config.ts` use `getViteConfig` de `astro/config`, que propaga automáticamente la resolución del path alias `@helpers/*`. No necesitás config de alias extra.
+El patrón funciona siempre que `vitest.config.ts` use `getViteConfig` de `astro/config`, que propaga automáticamente la resolución del path alias `@helpers/*`. No necesitas config de alias extra.
