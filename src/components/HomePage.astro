@@ -1,82 +1,35 @@
 ---
-import Badges from '@components/Badges/index.astro'
-import CollectionStack from '@components/CollectionStack.astro'
-import Hero from '@components/Hero.astro'
-import Logos from '@components/Logos.astro'
-import NotesLatest from '@components/NotesLatest.astro'
-import { useTranslatedPath, useTranslations } from '@i18n/utils'
+import HomeBadges from '@components/home/HomeBadges.astro'
+import HomeCollections from '@components/home/HomeCollections.astro'
+import HomeCta from '@components/home/HomeCta.astro'
+import HomeHero from '@components/home/HomeHero.astro'
+import LatestNotes from '@components/home/LatestNotes.astro'
+import { getPublishedNotes } from '@helpers/collections'
 import Base from '@templates/Base.astro'
-import '@be-partner-labs/ds/components/button'
 
 interface Props {
   lang: 'en' | 'es'
 }
 
 const { lang } = Astro.props
-const t = useTranslations(lang)
-const { translatePath } = useTranslatedPath(lang)
-const collection = lang === 'en' ? 'notes' : 'notas'
-const notebookHref = translatePath('notebook', lang)
+const notes = await getPublishedNotes(lang)
+// Starred notes lead the hero list; the latest four fill the main section
+const latest = notes.slice(0, 4)
+const starred = notes.filter(note => note.data.starred)
+const recent = (
+  starred.length >= 3
+    ? starred
+    : [
+        ...starred,
+        ...notes.filter(n => !n.data.starred),
+      ]
+).slice(0, 3)
 ---
 
 <Base pathToTranslate="home">
-  <Hero description={t("hero.description")} title={t("hero.title")} />
-  <NotesLatest collection={collection} />
-  <CollectionStack />
-  <Badges title={t("badges.title")} readMore={t("badges.readMore")} />
-  <section class="cta full-width">
-    <blockquote>
-      <p>{t("cta.description")}</p>
-      <a href={notebookHref} class="bp-btn bp-btn--lg site-btn--pill">{t("cta.action")}</a>
-    </blockquote>
-  </section>
-  <Logos />
-  <style>
-    .cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 28rem;
-      background: var(--bp-primary-subtle);
-      border-block: 1px solid var(--bp-color-border);
-    }
-
-    blockquote {
-      max-width: 640px;
-      padding: 0 2rem;
-      margin: 0;
-      position: relative;
-      animation: cta-parallax linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-
-    @keyframes cta-parallax {
-      from { transform: translateY(120px) scale(0.95); }
-      to   { transform: translateY(-120px) scale(1.05); }
-    }
-
-    blockquote::before {
-      content: '\201C';
-      position: absolute;
-      top: -2rem;
-      left: 1rem;
-      font-size: 8rem;
-      line-height: 1;
-      color: color-mix(in srgb, var(--site-color-accent) 25%, transparent);
-      font-family: Georgia, serif;
-      pointer-events: none;
-    }
-
-    blockquote p {
-      font-size: clamp(1.5rem, 4vw, 2.5rem);
-      font-style: italic;
-      font-weight: var(--bp-font-weight-semibold);
-      color: var(--bp-color-text);
-      line-height: 1.3;
-      margin: 0 0 2rem;
-      text-wrap: balance;
-    }
-
-  </style>
+  <HomeHero recent={recent} />
+  <LatestNotes notes={latest} />
+  <HomeCollections notes={notes} />
+  <HomeBadges />
+  <HomeCta />
 </Base>

@@ -55,6 +55,19 @@
     --bp-shadow-lg: none;
     --bp-shadow-xl: none;
 
+    /*
+     * Dark bands (header, home hero, footer, code). In dark mode the band
+     * rises to the elevated surface so it doesn't melt into the page.
+     */
+    --site-color-ground-dark: light-dark(#0b1526, #13213a);
+    --site-color-on-dark: #f7f5f0;
+    --site-color-on-dark-muted: #a3acba;
+    --site-color-line-on-dark: light-dark(#24344d, #3b4f6e);
+    --site-color-line-on-dark-strong: #3b4f6e;
+    --site-color-accent-on-dark: var(--site-color-main);
+    /* Fields and raised surfaces inside a dark band */
+    --site-color-raised-on-dark: light-dark(#13213a, #0b1526);
+
     /* Stronger border for controls and the rule under page titles */
     --site-color-border-strong: light-dark(#cfc7b5, #3b4f6e);
 

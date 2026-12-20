@@ -2,46 +2,51 @@
 title: "Conociéndome: Mi Historia Personal"
 description: Descubre la trayectoria de Jorge Luis Saud Rosal, ingeniero industrial convertido en arquitecto de soluciones, compartiendo su cuaderno digital de aprendizaje.
 pathToTranslate: about-me
+heading: "Sobre mí"
+lede: "¡Hola! Soy Jorge Luis Saud Rosal — un ingeniero industrial de profesión, arquitecto de soluciones por experiencia, y papá con orgullo. No me formé como desarrollador, pero el camino me llevó allí."
 ---
-import Linkedin from '@components/Linkedin.astro';
+import ProfileSection from '@components/profile/ProfileSection.astro'
 
-# 👨‍💻 Sobre mí
+<ProfileSection title="De ingeniero a arquitecto">
 
-¡Hola! Soy **Jorge Luis Saud Rosal** — un ingeniero industrial de profesión, arquitecto de soluciones por experiencia, y papá con orgullo. 👨‍👦 No me formé como desarrollador, pero el camino me llevó allí. Cada desafío que requería una solución digital, lo terminé resolviendo con código.
-
-Este sitio es mi **cuaderno digital** — un espacio donde desarmo ideas técnicas y las explico en palabras simples. Lo creé para desarrolladores como yo: los que aprenden haciendo, los que se equivocan y vuelven a intentarlo, y los que buscan una fuente clara para entender conceptos complejos.
-
-## 🛠 De ingeniero a arquitecto
+Cada desafío que requería una solución digital, lo terminé resolviendo con código.
 
 Mi carrera empezó lejos del teclado: trabajé en logística, ventas y hasta fui tasador inmobiliario. Pero en cada rol, siempre terminaba construyendo herramientas digitales para resolver problemas reales.
 
 Con el tiempo, pasé de crear sitios autoadministrables con WordPress en mi empresa de Venezuela a liderar arquitecturas para bancos y fintechs en Chile. Hoy trabajo como **Arquitecto de Soluciones en [Modyo](https://www.modyo.com)**, donde ayudamos a instituciones financieras a construir aplicaciones web desacopladas, robustas y escalables.
 
-## 🧠 ¿Por qué este cuaderno?
+</ProfileSection>
+
+<ProfileSection title="¿Por qué este cuaderno?">
+
+Este sitio es mi **cuaderno digital** — un espacio donde desarmo ideas técnicas y las explico en palabras simples. Lo creé para desarrolladores como yo: los que aprenden haciendo, los que se equivocan y vuelven a intentarlo, y los que buscan una fuente clara para entender conceptos complejos.
 
 Creé este cuaderno para explicarle temas técnicos a todo el equipo, no solo a los devs. Si una idea se puede explicar bien, se puede construir bien. Aquí comparto:
 
 - Notas reales de proyectos con **Vue**, **TypeScript**, **Stencil.js** y microfrontends
 - Soluciones a problemas comunes como **SSO**, **integración de APIs** y **SEO en SPAs**
 - Reflexiones sobre arquitectura, experiencia de usuario y trabajo en equipo
-- Lecciones aprendidas mientras equilibro la tecnología... y la paternidad 😅
+- Lecciones aprendidas mientras equilibro la tecnología... y la paternidad
 
-## 💡 Mi filosofía
+</ProfileSection>
 
-<section class="full-width text-center focus">
-<h2>  Un día sin aprender es un día perdido.</h2>
-</section>
+<ProfileSection title="Mi filosofía">
 
-> Ya sea corrigiendo un bug, acompañando a un colega o explicándole a mi hijo cómo funciona algo, siempre estoy aprendiendo. Y creo que compartir lo que aprendemos nos hace mejores a todos.
+<p class="motto">Un día sin aprender es un día perdido.</p>
 
-## 🌎 Conectemos
+Ya sea corrigiendo un bug, acompañando a un colega o explicándole a mi hijo cómo funciona algo, siempre estoy aprendiendo. Y creo que compartir lo que aprendemos nos hace mejores a todos.
 
-- 📫 Email: [giorgiosaud@gmail.com](mailto:giorgiosaud@gmail.com)  
-- 💼 LinkedIn: [linkedin.com/in/giorgiosaud](https://www.linkedin.com/in/giorgiosaud/)  
-- 🧠 Blog: [giorgiosaud.io/notebook](https://giorgiosaud.io/notebook/)
+</ProfileSection>
 
----
+<ProfileSection title="Conectemos">
+
+<div class="actions">
+  <a class="bp-btn bp-btn--lg" href="https://www.linkedin.com/in/giorgiosaud/" rel="me noopener" target="_blank">LinkedIn</a>
+  <a class="bp-btn bp-btn--lg bp-btn--secondary" href="https://github.com/giorgiosaud" rel="me noopener" target="_blank">GitHub</a>
+  <a class="bp-btn bp-btn--lg bp-btn--secondary" href="/es/contactame">Escríbeme</a>
+  <a class="bp-btn bp-btn--lg bp-btn--secondary" href="/es/cuaderno">El cuaderno</a>
+</div>
 
 Gracias por pasar por aquí. Si algo de lo que lees te sirve, entonces este cuaderno está cumpliendo su propósito.
 
-<Linkedin />
+</ProfileSection>

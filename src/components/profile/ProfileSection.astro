@@ -1,0 +1,88 @@
+---
+/**
+ * Two-column profile row (About me, team pages): h2 on the left, content on
+ * the right, 1px hairline on top. Children usually come from MDX, so the
+ * direct-child prose rules below use :global.
+ */
+interface Props {
+  title: string
+  id?: string
+}
+
+const { title, id } = Astro.props
+---
+
+<section class="profile-section" aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <div class="body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .profile-section {
+    --site-prose-padding-block: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bp-space-4) var(--bp-space-12);
+    padding-block: var(--bp-space-12);
+    border-top: 1px solid var(--bp-color-border);
+  }
+
+  h2 {
+    flex: 1 1 16rem;
+    font-size: 2rem;
+    line-height: 1.15;
+    padding: 0;
+  }
+
+  .body {
+    flex: 2 1 35rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  .body > :global(p) {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--bp-color-text);
+    padding: 0;
+  }
+
+  .body > :global(p.motto) {
+    font-family: var(--site-font-display);
+    font-weight: var(--bp-font-weight-regular);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.1;
+  }
+
+  .body > :global(ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .body > :global(ul.cols) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    column-gap: var(--bp-space-8);
+  }
+
+  .body > :global(ul > li) {
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--bp-color-border);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--bp-color-text);
+  }
+
+  .body > :global(.actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bp-space-3);
+  }
+</style>

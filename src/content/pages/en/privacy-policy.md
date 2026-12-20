@@ -2,9 +2,8 @@
 title: "Privacy Policy"
 description: "How giorgiosaud.io collects, uses, and protects your personal data in compliance with GDPR."
 pathToTranslate: privacy
+heading: "Privacy policy"
 ---
-
-# 🔒 Privacy Policy
 
 **Last updated: April 2026**
 

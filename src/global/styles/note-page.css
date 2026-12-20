@@ -1,27 +1,162 @@
-/* Note page layout. Unlayered: scoped to note pages only. */
-.comments-wrapper {
-  grid-column: content;
-}
-figure {
-  text-align: center;
-  color: var(--bp-color-text-muted);
-  font-size: var(--bp-text-sm);
-  padding-top: 1lh;
-  & img {
-    margin: auto;
-    border-radius: var(--bp-radius-lg);
+/*
+ * Note page layout (only note routes import this file). Layered so the
+ * components' scoped styles always win.
+ */
+@layer site-base {
+  /* Cover: overlaps the bottom of the midnight band; images keep square corners */
+  .note-cover {
+    margin: -4rem 0 0;
+    padding: 0;
+
+    & img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      object-fit: cover;
+      border-radius: 0;
+    }
   }
-}
-.byline {
-  font-size: 0.875rem;
-  color: var(--bp-color-text-muted);
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-}
-#content {
-  width: 100%;
-  max-width: 80ch;
-  margin: auto;
-  padding: 1rem;
-  line-height: 1.6;
+
+  /* Article column (720px measure) plus "On this page" sidebar */
+  .note-body {
+    display: grid;
+    gap: var(--bp-space-12);
+    padding-block: 3.5rem var(--bp-space-20);
+    border-bottom: 1px solid var(--bp-color-border);
+  }
+
+  /* Small screens: the sidebar (contents, short link) comes first */
+  .note-aside {
+    order: -1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-8);
+  }
+
+  @media (width >= 64rem) {
+    .note-body {
+      grid-template-columns: minmax(0, 45rem) minmax(14rem, 1fr);
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .note-aside {
+      order: 0;
+      position: sticky;
+      top: 6rem;
+    }
+  }
+
+  .comments-wrapper {
+    grid-column: content;
+  }
+
+  .comments-wrapper:not(:empty) {
+    padding-block: var(--bp-space-12);
+    border-bottom: 1px solid var(--bp-color-border);
+  }
+
+  /* SectionHeader inside the note page: md.css pads every h2, reset it here */
+  .related-notes h2 {
+    padding-block: 0;
+  }
+
+  /* ── Prose: reading rhythm of the note body ── */
+  .note-prose {
+    min-width: 0;
+    color: var(--bp-color-text);
+
+    & :is(p, li) {
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
+
+    & > :first-child {
+      padding-block-start: 0;
+    }
+
+    & h2 {
+      font-size: 2rem;
+      line-height: 1.15;
+      padding-block: 1lh 0.25lh;
+    }
+
+    & h3 {
+      font-size: 1.5rem;
+      line-height: 1.2;
+      padding-block: 1lh 0.25lh;
+    }
+
+    & :is(ul, ol) {
+      padding-inline-start: var(--bp-space-6);
+      padding-block: 0.25lh;
+    }
+
+    & ul {
+      list-style: disc;
+    }
+
+    & ol {
+      list-style: decimal;
+    }
+
+    & li::marker {
+      color: var(--bp-color-text-muted);
+    }
+
+    & img {
+      max-width: 100%;
+      border-radius: 0;
+    }
+
+    & figure {
+      padding-block: 1lh;
+      color: var(--bp-color-text-muted);
+      font-family: var(--bp-font-mono);
+      font-size: 0.8125rem;
+
+      & img {
+        display: block;
+        margin-inline: auto;
+        border-radius: 0;
+      }
+
+      & figcaption {
+        padding-block-start: var(--bp-space-2);
+      }
+    }
+
+    & hr {
+      border: 0;
+      border-top: 1px solid var(--bp-color-border);
+      margin-block: 1lh;
+    }
+
+    & table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+      margin-block: 1lh;
+      display: block;
+      overflow-x: auto;
+    }
+
+    & :is(th, td) {
+      text-align: start;
+      padding: var(--bp-space-2) var(--bp-space-3);
+      border-bottom: 1px solid var(--bp-color-border);
+    }
+
+    & th {
+      font-weight: var(--bp-font-weight-semibold);
+      border-bottom-color: var(--site-color-border-strong);
+    }
+
+    /* Pull quote (.focus) keeps its display size over the paragraph size above */
+    & .focus {
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+  }
 }

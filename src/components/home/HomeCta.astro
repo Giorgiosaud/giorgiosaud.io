@@ -1,0 +1,50 @@
+---
+import { getLang, useTranslatedPath, useTranslations } from '@i18n/utils'
+import '@be-partner-labs/ds/components/button'
+
+const lang = getLang(Astro.currentLocale)
+const t = useTranslations(lang)
+const { translatePath } = useTranslatedPath(lang)
+---
+
+<section class="home-cta full-width">
+  <div class="inner">
+    <p>{t('cta.description')}</p>
+    <a class="bp-btn bp-btn--lg on-brass" href={translatePath('notebook', lang)}>{t('cta.action')}</a>
+  </div>
+</section>
+
+<style>
+  /* Closing brass band: the one place the brand color is a large field */
+  .home-cta {
+    background: var(--bp-primary);
+    color: var(--bp-primary-fg);
+    padding-block: var(--bp-space-16);
+  }
+
+  /* .full-width keeps its children on the content column (DS grid) */
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--bp-space-8);
+  }
+
+  p {
+    font-family: var(--site-font-display);
+    font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+    line-height: 1.05;
+    max-width: 16ch;
+  }
+
+  /* Midnight button on brass: Level 2 tokens only (DS rule E1) */
+  .on-brass {
+    --btn-background: #0b1526;
+    --btn-color: #f7f5f0;
+  }
+
+  .on-brass:hover {
+    --btn-background: #13213a;
+  }
+</style>

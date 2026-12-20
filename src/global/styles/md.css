@@ -1,73 +1,86 @@
+/*
+ * Prose from Markdown/MDX (notes and content pages). Scoped to <main> so the
+ * header and footer keep their own link and heading styles.
+ */
 @layer site-base {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  p {
+  :where(main) :is(h1, h2, h3, h4, h5, h6, p) {
     padding-block: var(--site-prose-padding-block, 0.5lh);
   }
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+
+  :where(main) :is(h1, h2, h3, h4, h5, h6) {
     text-wrap: balance;
   }
-  h1 code,
-  h2 code,
-  h3 code,
-  h4 code,
-  h5 code,
-  h6 code {
-    background: var(--bp-primary-subtle);
-    padding: var(--bp-space-1) var(--bp-space-2);
-    display: inline-block;
-    color: var(--bp-color-text);
+
+  :where(main) :is(h1, h2, h3, h4, h5, h6) code {
+    background: var(--bp-color-bg-subtle);
+    padding: 0.0625rem 0.3125rem;
+    color: inherit;
     font-family: var(--bp-font-mono);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-sm);
-    transition:
-      color 0.3s ease,
-      background-color 0.3s ease;
+    font-size: 0.88em;
   }
-  p {
+
+  :where(main) p {
     text-wrap: pretty;
   }
-  a {
+
+  /* Prose links only: classed links (buttons, cards) style themselves */
+  :where(main) a:not([class]) {
     color: var(--site-color-accent);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
 
-  :not(pre) > code {
-    font-family: var(--bp-font-mono);
-    font-size: 0.9em;
-    background: var(--bp-color-bg-subtle);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-sm);
-    padding: 0.1em 0.35em;
+  :where(main) a:not([class]):focus-visible {
+    outline: none;
+    box-shadow: var(--bp-focus-ring);
   }
+
+  :where(main) :not(pre) > code {
+    font-family: var(--bp-font-mono);
+    font-size: 0.88em;
+    background: var(--bp-color-bg-subtle);
+    padding: 0.0625rem 0.3125rem;
+  }
+
+  /* Code blocks sit on the midnight ground (Shiki's dark theme reads on it) */
+  :where(main) pre.astro-code {
+    /* biome-ignore lint/complexity/noImportantStyles: Shiki sets the background inline */
+    background-color: var(--site-color-ground-dark) !important;
+    color: var(--site-color-on-dark);
+    padding: var(--bp-space-6);
+    margin-block: 1lh;
+    border-radius: 0;
+    font-family: var(--bp-font-mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+
+  :where(main) pre.astro-code code {
+    font-size: inherit;
+  }
+
   .text-center {
     text-align: center;
   }
+
+  /* Pull quote: display serif between two hairlines */
   .focus {
-    --site-prose-padding-block: 1lh;
-    /* --bp-primary-fg on the subtle fill is ~2.7:1 in dark mode */
+    --site-prose-padding-block: 1.25rem;
+    margin-block: 0.5lh;
     color: var(--bp-color-text);
-    background-color: var(--bp-primary-subtle);
-    border-inline-start: 4px solid var(--bp-primary);
-    padding-inline: var(--bp-space-4);
-    border-radius: var(--bp-radius-md);
-    font-size: clamp(2rem, 3vw, 2rem);
+    border-block: 1px solid var(--bp-color-border);
+    font-family: var(--site-font-display);
+    font-size: 1.75rem;
+    line-height: 1.25;
   }
-  blockquote {
-    font-style: italic;
+
+  :where(main) blockquote {
     position: relative;
     color: var(--bp-color-text-muted);
-    border-inline-start: 3px solid var(--bp-color-border);
+    border-inline-start: 2px solid var(--site-color-accent);
     padding-inline-start: var(--bp-space-6);
+    margin-block: 0.5lh;
   }
 }

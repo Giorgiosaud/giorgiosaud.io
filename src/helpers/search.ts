@@ -24,6 +24,7 @@ export interface NoteSearchEntry {
       src: string
     }
     coverAlt?: string
+    selfHealing?: string
   }
 }
 
@@ -37,6 +38,8 @@ export interface NoteCard {
   publishDate: string
   lastUpdate: string | undefined
   collections: string[]
+  /** Short shareable code (/notebook/<code>) */
+  selfHealing: string | undefined
 }
 
 export interface SearchResponse {
@@ -125,6 +128,7 @@ export function runSearch(
     publishDate: note.data.publishDate.toISOString(),
     lastUpdate: note.data.lastUpdate?.toISOString(),
     collections: (note.data.collections ?? []).map(collectionId),
+    selfHealing: note.data.selfHealing,
   }))
 
   return {

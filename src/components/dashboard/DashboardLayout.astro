@@ -49,68 +49,139 @@ const navItems = [
       ]
     : []),
 ]
+
+const es = lang === 'es'
+// Username comes from better-auth's username plugin (not in the base User type)
+const sessionUser = Astro.locals.user as
+  | {
+      username?: string | null
+      displayUsername?: string | null
+    }
+  | null
+  | undefined
+const publicHandle = sessionUser?.displayUsername || sessionUser?.username
+const profileHref = publicHandle ? `${es ? '/es' : ''}/@${publicHandle}` : null
 ---
 
 <Base title={`${t("dashboard.title")} - ${title}`} pathToTranslate="dashboard">
-  <div class="dashboard-container">
+  <div class="dashboard">
     <header class="dashboard-header">
       <h1>{t("dashboard.title")}</h1>
+      {profileHref && (
+        <a href={profileHref} class="profile-link">
+          {es ? 'Ver perfil público' : 'View public profile'} <span aria-hidden="true">→</span>
+        </a>
+      )}
     </header>
 
-    <nav class="dashboard-nav" aria-label={t("dashboard.title")}>
-      {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            class="nav-link"
-            aria-current={currentPage === item.id ? "page" : undefined}
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
+    <div class="dashboard-body">
+      <aside class="dashboard-aside">
+        <nav class="dashboard-nav" aria-labelledby="dashboard-nav-label">
+          <span class="nav-label" id="dashboard-nav-label">{es ? 'Cuenta' : 'Account'}</span>
+          {
+            navItems.map((item) => (
+              <a
+                href={item.href}
+                class="nav-link"
+                aria-current={currentPage === item.id ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </aside>
 
-    <div class="dashboard-content">
-      <slot />
+      <div class="dashboard-content">
+        <slot />
+      </div>
     </div>
   </div>
 </Base>
 
 <style>
-  .dashboard-container {
-    max-width: 900px;
-    margin: var(--bp-space-8) auto;
-    padding: 0 var(--bp-space-4);
+  .dashboard {
+    /* DS badges inside the dashboard: 2px corners, no pills (Level 2 token) */
+    --badge-border-radius: var(--bp-radius-md);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-8);
+    padding-block: var(--bp-space-12) var(--bp-space-24);
   }
 
   .dashboard-header {
-    margin-bottom: var(--bp-space-4);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--bp-space-3);
+    padding-bottom: var(--bp-space-5);
+    border-bottom: 1px solid var(--bp-color-text);
   }
 
   .dashboard-header h1 {
-    font-size: var(--bp-text-2xl);
-    margin: 0;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 20ch;
+  }
+
+  .profile-link {
+    color: var(--site-color-accent);
+    font-weight: var(--bp-font-weight-medium);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .profile-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .profile-link:focus-visible {
+    outline: none;
+    box-shadow: var(--bp-focus-ring);
+  }
+
+  .dashboard-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--bp-space-12);
+  }
+
+  .dashboard-aside {
+    flex: 1 1 13.75rem;
+    min-width: 0;
   }
 
   /* Site nav (links + aria-current): bp-tabs expects role=tab + aria-selected */
   .dashboard-nav {
     display: flex;
-    gap: var(--bp-space-1);
-    margin-bottom: var(--bp-space-8);
-    border-bottom: 1px solid var(--bp-color-border);
-    flex-wrap: wrap;
+    flex-direction: column;
+    border-left: 1px solid var(--bp-color-border);
+  }
+
+  .nav-label {
+    font-size: 0.875rem;
+    font-weight: var(--bp-font-weight-semibold);
+    padding: 0 0 var(--bp-space-2) var(--bp-space-4);
   }
 
   .nav-link {
-    padding: var(--bp-space-3) var(--bp-space-4);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding-left: var(--bp-space-4);
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: 0.9375rem;
     text-decoration: none;
     color: var(--bp-color-text-muted);
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
-    transition:
-      color var(--bp-duration-fast) var(--bp-ease),
-      border-color var(--bp-duration-fast) var(--bp-ease);
+    transition: color var(--bp-duration-fast) var(--bp-ease);
   }
 
   .nav-link:hover {
@@ -120,16 +191,17 @@ const navItems = [
   .nav-link:focus-visible {
     outline: none;
     box-shadow: var(--bp-focus-ring);
-    border-radius: var(--bp-radius-sm);
   }
 
   .nav-link[aria-current="page"] {
     color: var(--site-color-accent);
-    border-bottom-color: var(--site-color-accent);
+    border-left-color: var(--site-color-accent);
     font-weight: var(--bp-font-weight-semibold);
   }
 
   .dashboard-content {
+    flex: 999 1 35rem;
+    min-width: 0;
     min-height: 400px;
   }
 </style>

@@ -5,6 +5,10 @@ const pageSchema = z.object({
   title: z.string(),
   description: z.string(),
   pathToTranslate: z.string(),
+  /** Page title shown in the hero (the SEO title stays in `title`) */
+  heading: z.string().optional(),
+  /** Short intro shown under the hero title */
+  lede: z.string().optional(),
 })
 
 export const pages = defineCollection({

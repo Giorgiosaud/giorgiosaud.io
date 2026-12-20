@@ -1,0 +1,120 @@
+---
+/**
+ * Midnight band at the top of inner pages: optional breadcrumb, h1 and lede.
+ * Must be a direct child of <main class="bp-content-grid"> (.full-width keeps
+ * its children on the content column). Extra content goes in the default slot.
+ */
+import { getLang } from '@i18n/utils'
+
+interface Crumb {
+  label: string
+  href?: string
+}
+
+interface Props {
+  title: string
+  lede?: string
+  id?: string
+  breadcrumb?: Crumb[]
+}
+
+const { title, lede, id = 'page-title', breadcrumb } = Astro.props
+const es = getLang(Astro.currentLocale) === 'es'
+---
+
+<section class="page-hero full-width" aria-labelledby={id}>
+  <div class="inner">
+    {breadcrumb && (
+      <nav class="crumbs" aria-label={es ? 'Ruta de navegación' : 'Breadcrumb'}>
+        <ol>
+          {breadcrumb.map((crumb, i) => (
+            <li>
+              {crumb.href ? (
+                <a href={crumb.href}>{crumb.label}</a>
+              ) : (
+                <span aria-current={i === breadcrumb.length - 1 ? 'page' : undefined}>{crumb.label}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <h1 id={id}>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    background: var(--site-color-ground-dark);
+    color: var(--site-color-on-dark);
+    padding-block: var(--bp-space-16) 4.5rem;
+  }
+
+  /* .full-width keeps its children on the content column (DS grid) */
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-6);
+  }
+
+  h1 {
+    color: var(--site-color-on-dark);
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 16ch;
+    padding: 0;
+  }
+
+  .lede {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--site-color-on-dark-muted);
+    max-width: 40rem;
+    padding: 0;
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--site-color-on-dark-muted);
+  }
+
+  .crumbs li {
+    display: inline-flex;
+    align-items: center;
+    font-size: inherit;
+  }
+
+  .crumbs li + li::before {
+    content: "/" / "";
+    padding-inline: 0.5ch;
+  }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: inherit;
+    color: inherit;
+
+    &:hover {
+      color: var(--site-color-on-dark);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--bp-focus-ring);
+    }
+  }
+</style>

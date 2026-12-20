@@ -1,12 +1,12 @@
 {
   "starred": {
-    "title": "🌟 Notas Destacadas",
+    "title": "Notas destacadas",
     "carousel": {
       "title": "Carousel de Notas Destacadas"
     }
   },
   "latest": {
-    "title": "🗓️ Últimas Notas",
+    "title": "Últimas notas",
     "carousel": {
       "title": "Carousel de Últimas Notas"
     }
@@ -14,5 +14,5 @@
   "collections": {
     "title": "Colecciones"
   },
-  "read-more": "Continuar Lectura"
+  "read-more": "Seguir leyendo"
 }

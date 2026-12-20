@@ -3,63 +3,126 @@ import { getLang, useTranslatedPath } from '@i18n/utils'
 
 const lang = getLang(Astro.currentLocale)
 const { translatePath } = useTranslatedPath(lang)
+const es = lang === 'es'
 
-const legal = [
+const links = [
   {
-    label: lang === 'es' ? 'Política de Privacidad' : 'Privacy Policy',
+    label: es ? 'Sobre este cuaderno' : 'About this notebook',
+    path: translatePath('about-this', lang),
+  },
+  {
+    label: es ? 'Insignias' : 'Badges',
+    path: translatePath('badges', lang),
+  },
+  {
+    label: es ? 'Agradecimientos' : 'Acknowledgements',
+    path: translatePath('acknowledgements', lang),
+  },
+  {
+    label: es ? 'Política de privacidad' : 'Privacy policy',
     path: translatePath('privacy', lang),
   },
   {
-    label: lang === 'es' ? 'Términos de Servicio' : 'Terms of Service',
+    label: es ? 'Términos de servicio' : 'Terms of service',
     path: translatePath('terms', lang),
   },
   {
-    label: lang === 'es' ? 'Política de Cookies' : 'Cookie Policy',
+    label: es ? 'Política de cookies' : 'Cookie policy',
     path: translatePath('cookies', lang),
+  },
+  {
+    label: 'RSS',
+    path: '/rss.xml',
+  },
+  {
+    label: 'llms.txt',
+    path: '/llms.txt',
+  },
+  {
+    label: 'GitHub',
+    path: 'https://github.com/giorgiosaud',
+  },
+  {
+    label: 'LinkedIn',
+    path: 'https://www.linkedin.com/in/giorgiosaud/',
   },
 ]
 ---
 
-<footer class="full-width">
-  <p>
-    Copyleft © {new Date().getFullYear()} Giorgiosaud.io... None rights reserved.
-  </p>
-  <nav class="legal-links" aria-label="Legal">
-    {legal.map(({ label, path }) => (
-      <a href={path}>{label}</a>
-    ))}
-  </nav>
+<footer class="site-footer full-width">
+  <div class="inner">
+    <div class="brand">
+      <a class="logo" href={translatePath('home', lang)}>
+        Giorgiosaud<span class="logo-accent">.io</span>
+      </a>
+      <p>Copyleft © {new Date().getFullYear()} Giorgiosaud.io. {es ? 'Ningún derecho reservado.' : 'No rights reserved.'}</p>
+    </div>
+    <nav class="links" aria-label={es ? 'Pie de página' : 'Footer'}>
+      {links.map(({ label, path }) => <a href={path}>{label}</a>)}
+    </nav>
+  </div>
 </footer>
 
 <style>
-  footer {
-    margin-top: 1lh;
-    text-align: center;
-    background: var(--bp-color-bg-subtle);
-    padding-block: 1lh;
-    color: var(--bp-color-text-muted);
-    border-top: 1px solid var(--bp-color-border);
+  .site-footer {
+    background: var(--site-color-ground-dark);
+    color: var(--site-color-on-dark-muted);
+    border-top: 1px solid var(--site-color-line-on-dark);
+    padding-block: var(--bp-space-12);
+  }
+
+  .inner {
+    /* Same edge as the DS content zone (72rem) */
+    max-width: calc(72rem + 2 * var(--bp-space-8));
+    margin-inline: auto;
+    padding-inline: var(--bp-space-8);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--bp-space-6) var(--bp-space-12);
+    font-size: var(--bp-text-sm);
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
 
     p {
       font-size: var(--bp-text-sm);
     }
   }
 
-  .legal-links {
+  .logo {
+    font-family: var(--bp-font-mono);
+    font-weight: var(--bp-font-weight-medium);
+    color: var(--site-color-on-dark);
+    text-decoration: none;
+
+    .logo-accent {
+      color: var(--site-color-accent-on-dark);
+    }
+  }
+
+  .links {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    margin-top: 0.5rem;
+    gap: var(--bp-space-3) var(--bp-space-6);
+    max-width: 40rem;
 
     a {
-      font-size: var(--bp-text-xs);
-      color: var(--bp-color-text-muted);
-      text-decoration: none;
+      font-size: var(--bp-text-sm);
+      color: var(--site-color-on-dark-muted);
+      min-height: 24px;
 
       &:hover {
+        color: var(--site-color-on-dark);
         text-decoration: underline;
-        color: var(--site-color-accent);
+      }
+
+      &:focus-visible {
+        outline: none;
+        box-shadow: var(--bp-focus-ring);
       }
     }
   }

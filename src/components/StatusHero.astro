@@ -1,0 +1,71 @@
+---
+/**
+ * Midnight band for status pages (404, offline): large title, lede and a
+ * row of actions passed through the default slot.
+ */
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+---
+
+<section class="status-hero full-width" aria-labelledby="status-title">
+  <div class="inner">
+    <h1 id="status-title">{title}</h1>
+    <p class="lede">{description}</p>
+    <div class="actions">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .status-hero {
+    background: var(--site-color-ground-dark);
+    color: var(--site-color-on-dark);
+    padding-block: var(--bp-space-24) 7rem;
+  }
+
+  /* .full-width keeps its children on the content column (DS grid) */
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  h1 {
+    color: var(--site-color-on-dark);
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 14ch;
+    padding-block: 0;
+  }
+
+  .lede {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--site-color-on-dark-muted);
+    max-width: 40rem;
+    padding-block: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bp-space-3);
+  }
+
+  /* Outline action on the midnight band: Level 2 tokens only (DS rule E1) */
+  .actions :global(.on-dark) {
+    --btn-background: transparent;
+    --btn-color: var(--site-color-on-dark);
+    --btn-border: 1px solid var(--site-color-line-on-dark-strong);
+  }
+
+  .actions :global(.on-dark:hover) {
+    --btn-background: var(--site-color-line-on-dark);
+  }
+</style>

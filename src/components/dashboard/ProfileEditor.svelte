@@ -1,5 +1,4 @@
 <script lang="ts">
-import '@be-partner-labs/ds/components/card'
 import '@be-partner-labs/ds/components/input'
 import '@be-partner-labs/ds/components/button'
 import '@be-partner-labs/ds/components/alert'
@@ -12,8 +11,8 @@ interface Props {
 
 const translations = {
   en: {
-    title: 'Edit Profile',
-    displayName: 'Display Name',
+    title: 'Edit profile',
+    displayName: 'Display name',
     displayNamePlaceholder: 'Enter your display name',
     username: 'Username',
     usernamePlaceholder: 'Choose a unique username',
@@ -22,26 +21,26 @@ const translations = {
     bioPlaceholder: 'Tell us about yourself',
     website: 'Website',
     websitePlaceholder: 'https://yourwebsite.com',
-    save: 'Save Changes',
-    saving: 'Saving...',
+    save: 'Save changes',
+    saving: 'Saving…',
     saved: 'Profile saved!',
     error: 'Failed to save profile',
   },
   es: {
-    title: 'Editar Perfil',
-    displayName: 'Nombre para Mostrar',
-    displayNamePlaceholder: 'Ingresa tu nombre para mostrar',
-    username: 'Nombre de Usuario',
-    usernamePlaceholder: 'Elige un nombre de usuario unico',
-    usernameHelp: 'Tu perfil publico estara disponible en /@{username}',
-    bio: 'Biografia',
-    bioPlaceholder: 'Cuentanos sobre ti',
-    website: 'Sitio Web',
+    title: 'Editar perfil',
+    displayName: 'Nombre visible',
+    displayNamePlaceholder: 'Escribe tu nombre visible',
+    username: 'Nombre de usuario',
+    usernamePlaceholder: 'Elige un nombre de usuario único',
+    usernameHelp: 'Tu perfil público estará disponible en /@{username}',
+    bio: 'Biografía',
+    bioPlaceholder: 'Cuéntanos sobre ti',
+    website: 'Sitio web',
     websitePlaceholder: 'https://tusitio.com',
-    save: 'Guardar Cambios',
-    saving: 'Guardando...',
-    saved: 'Perfil guardado!',
-    error: 'Error al guardar perfil',
+    save: 'Guardar cambios',
+    saving: 'Guardando…',
+    saved: '¡Perfil guardado!',
+    error: 'No se pudo guardar el perfil',
   },
 }
 
@@ -118,7 +117,7 @@ async function handleSubmit(e: Event) {
 </script>
 
 {#if isLoading}
-  <div class="bp-card profile-editor loading" aria-busy="true">
+  <div class="profile-editor loading" aria-busy="true">
     <div class="bp-skeleton bp-skeleton--heading skeleton-title"></div>
     <div class="bp-skeleton skeleton-input"></div>
     <div class="bp-skeleton skeleton-input"></div>
@@ -126,7 +125,7 @@ async function handleSubmit(e: Event) {
     <div class="bp-skeleton skeleton-input"></div>
   </div>
 {:else}
-  <form class="bp-card profile-editor" onsubmit={handleSubmit}>
+  <form class="profile-editor" onsubmit={handleSubmit}>
     <h2>{t.title}</h2>
 
     <div class="bp-field">
@@ -166,7 +165,7 @@ async function handleSubmit(e: Event) {
         id="bio"
         bind:value={bio}
         placeholder={t.bioPlaceholder}
-        rows="4"
+        rows="6"
         maxlength="500"
       ></textarea>
     </div>
@@ -205,26 +204,43 @@ async function handleSubmit(e: Event) {
 {/if}
 
 <style>
-  .profile-editor h2 {
-    font-size: var(--bp-text-xl);
-    margin: 0 0 var(--bp-space-2);
+  /* Plain form on the page surface (no card); 1px strong borders on inputs */
+  .profile-editor {
+    --input-border: 1px solid var(--site-color-border-strong);
+
+    max-width: 42.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-6);
   }
 
+  .profile-editor h2 {
+    font-size: 2rem;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  /* 48px primary action, left-aligned (Level 2 tokens) */
   .save-button {
-    width: 100%;
+    align-self: flex-start;
+    --btn-padding: calc((48px - 1em) / 2) var(--bp-space-6);
   }
 
   .loading {
     min-height: 400px;
   }
 
+  .skeleton-title {
+    width: 40%;
+  }
+
   .skeleton-input {
     width: 100%;
-    height: 2.75rem;
+    height: 3rem;
   }
 
   .skeleton-textarea {
     width: 100%;
-    height: 6rem;
+    height: 9rem;
   }
 </style>

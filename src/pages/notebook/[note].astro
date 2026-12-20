@@ -2,12 +2,18 @@
 import { Picture } from 'astro:assets'
 import { render } from 'astro:content'
 import { TURNSTILE_SITE_KEY } from 'astro:env/client'
-import AISummarizer from '@components/AISummarizer.astro'
 import { CommentsSection } from '@components/comments'
+import NoteHero from '@components/NoteHero.astro'
+import NoteToc from '@components/NoteToc.astro'
 import RelatedNotes from '@components/RelatedNotes.astro'
 import ScrollTracker from '@components/ScrollTracker.svelte'
 import ShareSection from '@components/ShareSection.astro'
-import { getPublishedNotes, getRoutableNotes } from '@helpers/collections'
+import {
+  getPublishedNotes,
+  getRoutableNotes,
+  isDraftInDevMode,
+} from '@helpers/collections'
+import { noteCollectionSlugs } from '@helpers/notes'
 import { getRelatedNotes } from '@helpers/relatedNotes'
 import NoteTemplate from '@templates/Note.astro'
 import '@global-styles/md.css'
@@ -36,10 +42,11 @@ export async function getStaticPaths() {
 }
 
 const { page, pathToTranslateNote } = Astro.props
-const { Content } = await render(page)
+const { Content, headings } = await render(page)
 const { draft, title, publishDate, cover, coverAlt, description, selfHealing } =
   page.data
-const imageName = `${page.id}-latest`
+const transitionId = page.id.replace(/[^a-zA-Z0-9_-]/g, '-')
+const hasCover = Boolean(cover && coverAlt)
 
 // Related posts
 const allNotes = await getPublishedNotes('en')
@@ -56,21 +63,38 @@ const relatedNotes = getRelatedNotes(page, allNotes)
   llmPath={`/notebook/${page.id}.md`}
 >
   <ScrollTracker client:idle noteId={selfHealing} lang="en" threshold={0.5} />
-  <figure style={`view-transition-name:note-img-${page.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`}>
-    {cover && coverAlt && <Picture src={cover} alt={coverAlt} width={500} />}
-  </figure>
-  <AISummarizer lang="en" noteId={selfHealing} />
-  <article id="content">
-    <h1 style={`view-transition-name:note-title-${page.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`}>{title}</h1>
-    <p class="byline">
-      By <span itemprop="author">Jorge Saud</span> ·
-      <time datetime={publishDate.toISOString()}>
-        {publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-      </time>
-    </p>
-    <Content />
-  </article>
-  <ShareSection lang="en" selfHealing={selfHealing} publishDate={publishDate} />
+  <NoteHero
+    lang="en"
+    noteId={page.id}
+    title={title}
+    description={description}
+    publishDate={publishDate}
+    selfHealing={selfHealing}
+    collections={noteCollectionSlugs(page)}
+    pathToTranslateNote={pathToTranslateNote}
+    showDraftBadge={isDraftInDevMode(page.data)}
+    hasCover={hasCover}
+  />
+  {cover && coverAlt && (
+    <figure class="note-cover" style={`view-transition-name:note-img-${transitionId}`}>
+      <Picture
+        src={cover}
+        alt={coverAlt}
+        widths={[640, 1152, 1728]}
+        sizes="(min-width: 72rem) 72rem, 100vw"
+        loading="eager"
+      />
+    </figure>
+  )}
+  <div class="note-body">
+    <article id="content" class="note-prose">
+      <Content />
+    </article>
+    <aside class="note-aside" aria-label="About this note">
+      <NoteToc headings={headings} lang="en" />
+      <ShareSection variant="link" lang="en" selfHealing={selfHealing} />
+    </aside>
+  </div>
   <div class="comments-wrapper">
     <CommentsSection
       client:visible

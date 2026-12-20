@@ -2,9 +2,8 @@
 title: "Política de Privacidad"
 description: "Cómo giorgiosaud.io recopila, usa y protege tus datos personales conforme al RGPD."
 pathToTranslate: privacy
+heading: "Política de privacidad"
 ---
-
-# 🔒 Política de Privacidad
 
 **Última actualización: abril de 2026**
 

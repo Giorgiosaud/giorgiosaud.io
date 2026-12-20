@@ -1,0 +1,54 @@
+---
+/**
+ * Section heading: h2 on the left, optional secondary link on the right,
+ * hairline underneath. Replaces numbered eyebrows.
+ */
+interface Props {
+  title: string
+  id?: string
+  linkLabel?: string
+  linkHref?: string
+}
+
+const { title, id, linkLabel, linkHref } = Astro.props
+---
+
+<div class="section-header">
+  <h2 id={id}>{title}</h2>
+  {linkLabel && linkHref && <a href={linkHref}>{linkLabel}</a>}
+</div>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--bp-space-3);
+    padding-bottom: var(--bp-space-4);
+    border-bottom: 1px solid var(--bp-color-border);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  a {
+    color: var(--site-color-accent);
+    font-weight: var(--bp-font-weight-medium);
+    font-size: 0.9375rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--bp-focus-ring);
+    }
+  }
+</style>

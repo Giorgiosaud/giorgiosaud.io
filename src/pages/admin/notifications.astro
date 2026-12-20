@@ -18,8 +18,8 @@ const subscriberCount = activeSubscriptions.length
 
 <AdminLayout title="Notifications" currentPage="notifications">
   <section class="broadcast-section">
-    <h2>Send Broadcast Notification</h2>
-    <p class="subtitle">Send to all {subscriberCount} subscriber{subscriberCount !== 1 ? 's' : ''}</p>
+    <h2>Send a broadcast</h2>
+    <p class="subtitle">Goes to all {subscriberCount} subscriber{subscriberCount !== 1 ? 's' : ''}</p>
 
     <form id="broadcast-form">
       <div class="bp-field">
@@ -110,27 +110,35 @@ const subscriberCount = activeSubscriptions.length
 
 <style>
   .broadcast-section {
-    max-width: 500px;
+    max-width: 42.5rem;
   }
 
   h2 {
-    font-size: var(--bp-text-xl);
-    margin-bottom: var(--bp-space-1);
+    font-size: 2rem;
+    line-height: 1.1;
+    margin-bottom: var(--bp-space-2);
   }
 
   .subtitle {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
+    padding-bottom: var(--bp-space-4);
     margin-bottom: var(--bp-space-6);
+    border-bottom: 1px solid var(--bp-color-border);
   }
 
   #broadcast-form {
     display: flex;
     flex-direction: column;
-    gap: var(--bp-space-4);
+    gap: var(--bp-space-6);
+    --input-border: 1px solid var(--site-color-border-strong);
   }
 
+  /* Primary form action: 48px tall, left-aligned */
   .submit {
-    width: 100%;
+    align-self: flex-start;
+    --btn-padding: calc((48px - 1em) / 2) var(--bp-space-6);
   }
 
   .result {

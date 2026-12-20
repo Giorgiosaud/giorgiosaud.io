@@ -11,6 +11,8 @@ const badgeSchema = z.object({
   category: z.string(),
   date: z.date(),
   poweredBy: z.string(),
+  /** Public page where the badge can be verified */
+  link: z.url().optional(),
 })
 
 export const badges = defineCollection({

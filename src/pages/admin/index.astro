@@ -1,5 +1,6 @@
 ---
 import AdminLayout from '@components/admin/AdminLayout.astro'
+import SectionHeader from '@components/SectionHeader.astro'
 import { db } from '@db'
 import { comments, pushSubscriptions, users } from '@db/schema'
 import { desc, eq, isNull } from 'drizzle-orm'
@@ -33,92 +34,105 @@ const stats = {
   comments: totalComments.length,
   users: totalUsers.length,
 }
+
+const dateFormat = new Intl.DateTimeFormat('en', {
+  dateStyle: 'medium',
+})
 ---
 
 <AdminLayout title="Overview" currentPage="dashboard">
-  <section class="stats-grid">
-    <a href="/admin/notifications" class="stat-card">
-      <span class="stat-value">{stats.subscribers}</span>
-      <span class="stat-label">Push Subscribers</span>
-    </a>
-    <a href="/admin/comments" class="stat-card">
-      <span class="stat-value">{stats.comments}</span>
-      <span class="stat-label">Comments</span>
-    </a>
-    <a href="/admin/users" class="stat-card">
-      <span class="stat-value">{stats.users}</span>
-      <span class="stat-label">Users</span>
-    </a>
-  </section>
+  <div class="overview">
+    <section class="stats" aria-label="Totals">
+      <a href="/admin/notifications" class="stat">
+        <span class="stat-value">{stats.subscribers}</span>
+        <span class="stat-label">Push subscribers</span>
+      </a>
+      <a href="/admin/comments" class="stat">
+        <span class="stat-value">{stats.comments}</span>
+        <span class="stat-label">Comments</span>
+      </a>
+      <a href="/admin/users" class="stat">
+        <span class="stat-value">{stats.users}</span>
+        <span class="stat-label">Users</span>
+      </a>
+    </section>
 
-  <section class="recent-activity">
-    <h2>Recent Comments</h2>
-    {recentActivity.length === 0 ? (
-      <p class="empty">No comments yet.</p>
-    ) : (
-      <ul class="activity-list">
-        {recentActivity.map(comment => (
-          <li class="activity-item">
-            <div class="activity-header">
-              <strong>{comment.author?.name || 'Unknown'}</strong>
-              <span class="activity-date">{new Date(comment.createdAt).toLocaleDateString()}</span>
-            </div>
-            <p class="activity-content">{comment.content.slice(0, 100)}{comment.content.length > 100 ? '...' : ''}</p>
-            <span class="activity-meta">on {comment.noteSelfHealing}</span>
-          </li>
-        ))}
-      </ul>
-    )}
-    <a href="/admin/comments" class="view-all">View all comments →</a>
-  </section>
+    <section aria-labelledby="recent-comments">
+      <SectionHeader
+        title="Recent comments"
+        id="recent-comments"
+        linkLabel="All comments →"
+        linkHref="/admin/comments"
+      />
+      {recentActivity.length === 0 ? (
+        <p class="empty">No comments yet.</p>
+      ) : (
+        <ul class="activity-list">
+          {recentActivity.map(comment => (
+            <li class="activity-item">
+              <div class="activity-header">
+                <strong>{comment.author?.name || 'Unknown'}</strong>
+                <time datetime={new Date(comment.createdAt).toISOString()}>
+                  {dateFormat.format(new Date(comment.createdAt))}
+                </time>
+              </div>
+              <p class="activity-content">{comment.content.slice(0, 100)}{comment.content.length > 100 ? '…' : ''}</p>
+              <span class="activity-meta">on {comment.noteSelfHealing}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </div>
 </AdminLayout>
 
 <style>
-  .stats-grid {
+  .overview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-12);
+  }
+
+  /* Hairline-ruled stat row: the 1px gap shows the border color between cells */
+  .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: var(--bp-space-4);
-    margin-bottom: var(--bp-space-8);
+    grid-template-columns: repeat(auto-fit, minmax(11.25rem, 1fr));
+    gap: 1px;
+    background: var(--bp-color-border);
+    border-block: 1px solid var(--bp-color-border);
   }
 
-  .stat-card {
-    background: var(--bp-color-bg-elevated);
-    border: 1px solid var(--bp-color-border);
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
     padding: var(--bp-space-6);
-    border-radius: var(--bp-radius-lg);
-    text-align: center;
-    text-decoration: none;
+    background: var(--bp-color-bg);
     color: inherit;
-    transition:
-      transform var(--bp-duration-fast) var(--bp-ease),
-      box-shadow var(--bp-duration-fast) var(--bp-ease);
+    text-decoration: none;
   }
 
-  .stat-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--bp-shadow-md);
+  .stat:hover .stat-label {
+    color: var(--site-color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  .stat-card:focus-visible {
+  .stat:focus-visible {
     outline: none;
     box-shadow: var(--bp-focus-ring);
   }
 
   .stat-value {
-    display: block;
-    font-size: var(--bp-text-4xl);
-    font-weight: var(--bp-font-weight-bold);
-    color: var(--site-color-accent);
+    font-family: var(--site-font-display);
+    font-weight: var(--bp-font-weight-regular);
+    font-size: 3.25rem;
+    line-height: 1;
   }
 
   .stat-label {
+    font-size: 0.9375rem;
     color: var(--bp-color-text-muted);
-    font-size: var(--bp-text-sm);
-  }
-
-  .recent-activity h2 {
-    font-size: var(--bp-text-xl);
-    margin-bottom: var(--bp-space-4);
   }
 
   .activity-list {
@@ -128,47 +142,35 @@ const stats = {
   }
 
   .activity-item {
-    padding: var(--bp-space-4);
-    background: var(--bp-color-bg-elevated);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
-    margin-bottom: var(--bp-space-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+    padding-block: var(--bp-space-4);
+    border-bottom: 1px solid var(--bp-color-border);
   }
 
   .activity-header {
     display: flex;
     justify-content: space-between;
-    margin-bottom: var(--bp-space-1);
+    gap: var(--bp-space-4);
   }
 
-  .activity-date {
+  .activity-header time,
+  .activity-meta {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
-    font-size: var(--bp-text-sm);
   }
 
   .activity-content {
-    margin: var(--bp-space-2) 0;
+    margin: 0;
+    line-height: 1.55;
     color: var(--bp-color-text);
-  }
-
-  .activity-meta {
-    font-size: var(--bp-text-xs);
-    color: var(--bp-color-text-muted);
+    overflow-wrap: anywhere;
   }
 
   .empty {
+    padding-block: var(--bp-space-4);
     color: var(--bp-color-text-muted);
-    font-style: italic;
-  }
-
-  .view-all {
-    display: inline-block;
-    margin-top: var(--bp-space-4);
-    color: var(--site-color-accent);
-    text-decoration: none;
-  }
-
-  .view-all:hover {
-    text-decoration: underline;
   }
 </style>

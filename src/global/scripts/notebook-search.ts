@@ -5,6 +5,7 @@
  */
 
 import { trackEvent } from '../../helpers/datalayer'
+import { renderNoteRow } from '../../helpers/note-row'
 
 export interface SearchParams {
   q: string
@@ -23,6 +24,7 @@ export interface NoteCard {
   publishDate: string
   lastUpdate: string | undefined
   collections: string[]
+  selfHealing: string | undefined
 }
 
 export interface SearchResponse {
@@ -71,72 +73,18 @@ function syncURL(params: SearchParams): void {
   )
 }
 
-function vtn(prefix: string, id: string): string {
-  return `${prefix}-${id.replace(/[^a-zA-Z0-9_-]/g, '-')}`
-}
-
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString(undefined, {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  })
-}
-
-function renderCard(note: NoteCard): string {
-  const title = note.title
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-  const description = (note.description ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-  const coverAlt = (note.coverAlt ?? title).replace(/"/g, '&quot;')
-  const collection = note.collections[0] ?? ''
-  const imgVtn = vtn('note-img', note.id)
-  const titleVtn = vtn('note-title', note.id)
-  const dateIso = note.lastUpdate ?? note.publishDate
-  const dateLabel = note.lastUpdate
-    ? `Updated ${formatDate(dateIso)}`
-    : `${formatDate(dateIso)}`
-
-  const imgHtml = note.coverSrc
-    ? `<div class="card-thumb" style="view-transition-name:${imgVtn}">
-        <img src="${note.coverSrc.replace(/"/g, '&quot;')}" alt="${coverAlt}" loading="lazy" />
-      </div>`
-    : ''
-
-  const collectionHtml = collection
-    ? `<span class="card-collection">${collection.replace(/-/g, ' ')}</span>`
-    : ''
-
-  return `<li class="note-card-item">
-    <article aria-label="${title}" data-link="${note.href}" data-collection="${collection}">
-      <div class="wrapper">
-        ${imgHtml}
-        <div class="title" style="view-transition-name:${titleVtn}" title="${title}">
-          <h2>${title}</h2>
-        </div>
-        <div class="description" title="${description}">
-          <p>${description}</p>
-        </div>
-        <footer class="card-meta">
-          ${collectionHtml}
-          <time datetime="${dateIso}" class="card-date">${dateLabel}</time>
-        </footer>
-      </div>
-      <a href="${note.href}" class="card-link" aria-label="${coverAlt}"></a>
-    </article>
-  </li>`
-}
-
 function renderResults(
   data: SearchResponse,
   container: HTMLElement,
   noResultsText: string,
   chipEls: NodeListOf<HTMLButtonElement>,
+  lang: 'en' | 'es',
 ): void {
+  const countEl = document.getElementById('results-count')
+  if (countEl) {
+    const unit = lang === 'es' ? 'notas' : 'notes'
+    countEl.textContent = `${data.total} ${unit}`
+  }
   if (data.results.length === 0) {
     container.innerHTML = `<li class="no-results"><p>${noResultsText}</p></li>`
     chipEls.forEach(chip => {
@@ -144,7 +92,9 @@ function renderResults(
     })
     return
   }
-  container.innerHTML = data.results.map(renderCard).join('')
+  container.innerHTML = data.results
+    .map(note => renderNoteRow(note, lang))
+    .join('')
 
   const presentCollections = new Set(data.results.flatMap(n => n.collections))
   chipEls.forEach(chip => {
@@ -285,7 +235,7 @@ export function initNotebookSearch(options: {
         lang,
       })
       if (!skipResults) {
-        renderResults(data, resultsEl, options.noResultsText, chipEls)
+        renderResults(data, resultsEl, options.noResultsText, chipEls, lang)
       }
       if (paginationEl) {
         renderPagination(
@@ -368,9 +318,8 @@ export function initNotebookSearch(options: {
     if (!link) return
     const article = link.closest('article')
     if (!article) return
-    const items = Array.from(resultsEl.querySelectorAll('.note-card-item'))
-    const position =
-      items.indexOf(article.closest('.note-card-item') as Element) + 1
+    const items = Array.from(resultsEl.querySelectorAll('.note-row'))
+    const position = items.indexOf(article.closest('.note-row') as Element) + 1
     const noteId = article.dataset.link ?? ''
     const noteTitle = article.querySelector('h2')?.textContent ?? ''
     const lang = options.lang === 'es' ? 'es' : 'en'

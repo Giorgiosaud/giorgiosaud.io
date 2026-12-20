@@ -1,5 +1,4 @@
 <script lang="ts">
-import '@be-partner-labs/ds/components/card'
 import '@be-partner-labs/ds/components/badge'
 import '@be-partner-labs/ds/components/skeleton'
 import { isLoadingStore, userStore } from '@lib/stores/auth'
@@ -13,21 +12,20 @@ interface Props {
 
 const translations = {
   en: {
-    title: 'Account Status',
+    title: 'Account status',
     role: 'Role',
-    memberSince: 'Member Since',
-    viewProfile: 'View Public Profile',
+    memberSince: 'Member since',
+    viewProfile: 'View public profile',
     noProfile: 'Set up your username to enable your public profile.',
     admin: 'Admin',
     user: 'User',
   },
   es: {
-    title: 'Estado de la Cuenta',
+    title: 'Estado de la cuenta',
     role: 'Rol',
-    memberSince: 'Miembro Desde',
-    viewProfile: 'Ver Perfil Publico',
-    noProfile:
-      'Configura tu nombre de usuario para habilitar tu perfil publico.',
+    memberSince: 'Miembro desde',
+    viewProfile: 'Ver perfil público',
+    noProfile: 'Configura tu nombre de usuario para activar tu perfil público.',
     admin: 'Admin',
     user: 'Usuario',
   },
@@ -52,6 +50,32 @@ const isAdmin = $derived(
   )?.role === 'admin',
 )
 
+onMount(() => {
+  const unsubUser = userStore.subscribe(v => (user = v))
+  const unsubLoading = isLoadingStore.subscribe(v => (isLoading = v))
+
+  // Username and signup date come from the profile endpoint
+  fetch('/api/dashboard/profile.json')
+    .then(res => res.json())
+    .then(
+      (data: {
+        user?: {
+          username?: string | null
+          displayUsername?: string | null
+          createdAt?: string
+        }
+      }) => {
+        if (data.user) profileData = data.user
+      },
+    )
+    .catch(err => console.error('Failed to load profile:', err))
+
+  return () => {
+    unsubUser()
+    unsubLoading()
+  }
+})
+
 // Format date for display
 function formatDate(dateStr?: string): string {
   if (!dateStr) return '-'
@@ -65,13 +89,13 @@ function formatDate(dateStr?: string): string {
 </script>
 
 {#if isLoading}
-  <div class="bp-card status-card loading" aria-busy="true">
+  <div class="status-card loading" aria-busy="true">
     <div class="bp-skeleton bp-skeleton--heading"></div>
     <div class="bp-skeleton bp-skeleton--text skeleton-text"></div>
     <div class="bp-skeleton bp-skeleton--text skeleton-text"></div>
   </div>
 {:else if user}
-  <div class="bp-card status-card" class:compact>
+  <section class="status-card" class:compact>
     {#if !compact}
       <h2>{t.title}</h2>
     {/if}
@@ -89,16 +113,15 @@ function formatDate(dateStr?: string): string {
       <div class="status-item">
         <span class="label">{t.memberSince}</span>
         <span class="value"
-          >{formatDate(
-            profileData?.createdAt || user.createdAt.toISOString(),
-          )}</span
+          >{formatDate(profileData?.createdAt || String(user.createdAt))}</span
         >
       </div>
     </div>
 
-    {#if profileData?.username}
+    <!-- Compact view sits under the dashboard header, which already links the profile -->
+    {#if profileData?.username && !compact}
       <a
-        href={`/@${profileData.displayUsername || profileData.username}`}
+        href={`${lang === 'es' ? '/es' : ''}/@${profileData.displayUsername || profileData.username}`}
         class="profile-link"
       >
         {t.viewProfile}
@@ -106,39 +129,47 @@ function formatDate(dateStr?: string): string {
     {:else if !compact}
       <p class="no-profile">{t.noProfile}</p>
     {/if}
-  </div>
+  </section>
 {/if}
 
 <style>
-  .status-card.compact {
-    --card-padding: var(--bp-space-4);
+  .status-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-4);
+    max-width: 42.5rem;
   }
 
   .status-card h2 {
-    font-size: var(--bp-text-xl);
+    font-size: 2rem;
+    line-height: 1.1;
     margin: 0;
   }
 
+  /* Label / value rows separated by hairlines */
   .status-grid {
     display: grid;
-    gap: var(--bp-space-4);
+    margin: 0;
+    border-top: 1px solid var(--bp-color-border);
   }
 
   .status-item {
     display: flex;
-    flex-direction: column;
-    gap: var(--bp-space-1);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bp-space-2) var(--bp-space-4);
+    padding-block: var(--bp-space-3);
+    border-bottom: 1px solid var(--bp-color-border);
   }
 
   .label {
-    font-size: var(--bp-text-xs);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
   }
 
   .value {
-    font-size: var(--bp-text-base);
     font-weight: var(--bp-font-weight-medium);
   }
 
@@ -147,7 +178,10 @@ function formatDate(dateStr?: string): string {
   }
 
   .profile-link {
-    display: inline-block;
+    align-self: flex-start;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
     color: var(--site-color-accent);
     text-decoration: none;
     font-weight: var(--bp-font-weight-medium);
@@ -155,11 +189,17 @@ function formatDate(dateStr?: string): string {
 
   .profile-link:hover {
     text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .profile-link:focus-visible {
+    outline: none;
+    box-shadow: var(--bp-focus-ring);
   }
 
   .no-profile {
     margin: 0;
-    font-size: var(--bp-text-sm);
+    font-size: 0.875rem;
     color: var(--bp-color-text-muted);
   }
 

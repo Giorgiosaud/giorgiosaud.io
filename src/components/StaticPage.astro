@@ -1,0 +1,239 @@
+---
+/**
+ * Static page from the pages/paginas collections.
+ * - about-me: profile layout (hero + two-column ProfileSection rows from MDX).
+ * - everything else: hero with breadcrumb, prose column and a "Pages" side nav.
+ */
+import type { CollectionEntry } from 'astro:content'
+import { render } from 'astro:content'
+import PageHero from '@components/PageHero.astro'
+import {
+  getLang,
+  isRouteName,
+  type RouteNames,
+  useTranslatedPath,
+} from '@i18n/utils'
+import '@be-partner-labs/ds/components/button'
+
+type Page = CollectionEntry<'pages' | 'paginas'>
+
+interface Props {
+  page: Page
+  /** Every page of the same language, for the side nav */
+  pages: Page[]
+}
+
+const { page, pages } = Astro.props
+const lang = getLang(Astro.currentLocale)
+const es = lang === 'es'
+const { translatePath } = useTranslatedPath(lang)
+const { Content } = await render(page)
+
+const isProfile = page.data.pathToTranslate === 'about-me'
+const heading = page.data.heading ?? page.data.title
+
+const ORDER = [
+  'about-this',
+  'about-me',
+  'acknowledgements',
+  'privacy',
+  'cookies',
+  'terms',
+]
+const rank = (p: Page) => {
+  const i = ORDER.indexOf(p.data.pathToTranslate)
+  return i === -1 ? ORDER.length : i
+}
+const navItems = [
+  ...pages,
+]
+  .filter(p => isRouteName(p.data.pathToTranslate))
+  .sort((a, b) => rank(a) - rank(b))
+  .map(p => ({
+    label: p.data.heading ?? p.data.title,
+    href: translatePath(p.data.pathToTranslate as RouteNames, lang),
+    current: p.id === page.id,
+  }))
+---
+
+{isProfile ? (
+  <>
+    <PageHero title={heading} lede={page.data.lede} />
+    <div class="profile">
+      <Content />
+    </div>
+  </>
+) : (
+  <>
+    <PageHero
+      title={heading}
+      lede={page.data.lede}
+      breadcrumb={[
+        { label: es ? 'inicio' : 'home', href: translatePath('home', lang) },
+        { label: page.id },
+      ]}
+    />
+    <div class="page-layout">
+      <article class="prose">
+        <Content />
+      </article>
+      <aside class="side">
+        <nav aria-labelledby="pages-nav-title">
+          <span class="side-title" id="pages-nav-title">{es ? 'Páginas' : 'Pages'}</span>
+          {navItems.map(item => (
+            <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+      </aside>
+    </div>
+  </>
+)}
+
+<style>
+  .profile {
+    padding-block: var(--bp-space-6) 5.5rem;
+  }
+
+  .page-layout {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: flex-start;
+    gap: 3.5rem;
+    padding-block: 3.5rem 6rem;
+  }
+
+  /* Prose rendered from Markdown: one column, hairlines instead of boxes */
+  .prose {
+    --site-prose-padding-block: 0;
+    flex: 999 1 35rem;
+    min-width: 0;
+    max-width: 45rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-6);
+  }
+
+  .prose :global(p),
+  .prose :global(li) {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--bp-color-text);
+  }
+
+  .prose :global(h2) {
+    font-size: 2rem;
+    line-height: 1.15;
+    padding-top: var(--bp-space-4);
+  }
+
+  .prose :global(h3) {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .prose > :global(ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .prose > :global(ul > li) {
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--bp-color-border);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .prose > :global(ol) {
+    padding-inline-start: 1.25em;
+  }
+
+  /* Pull quote: display face between two hairlines */
+  .prose :global(blockquote) {
+    margin: 0;
+    padding: var(--bp-space-5) 0;
+    border: 0;
+    border-top: 1px solid var(--bp-color-border);
+    border-bottom: 1px solid var(--bp-color-border);
+    font-style: normal;
+    color: var(--bp-color-text);
+  }
+
+  .prose :global(blockquote p) {
+    font-family: var(--site-font-display);
+    font-weight: var(--bp-font-weight-regular);
+    font-size: 1.625rem;
+    line-height: 1.3;
+  }
+
+  .prose :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--bp-color-border);
+    margin: 0;
+  }
+
+  .prose :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: var(--bp-space-3) var(--bp-space-4) var(--bp-space-3) 0;
+    border-bottom: 1px solid var(--bp-color-border);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    font-weight: var(--bp-font-weight-semibold);
+    border-bottom-color: var(--site-color-border-strong);
+  }
+
+  .side {
+    flex: 1 1 15rem;
+    min-width: 0;
+  }
+
+  .side nav {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--bp-color-border);
+  }
+
+  .side-title {
+    font-size: 0.875rem;
+    font-weight: var(--bp-font-weight-semibold);
+    padding: 0 0 0.625rem var(--bp-space-4);
+  }
+
+  .side a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-left: var(--bp-space-4);
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: 0.9375rem;
+    color: var(--bp-color-text-muted);
+
+    &:hover {
+      color: var(--bp-color-text);
+    }
+
+    &[aria-current='page'] {
+      border-left-color: var(--site-color-accent);
+      color: var(--site-color-accent);
+      font-weight: var(--bp-font-weight-semibold);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--bp-focus-ring);
+    }
+  }
+</style>

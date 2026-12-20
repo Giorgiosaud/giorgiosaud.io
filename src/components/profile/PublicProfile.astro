@@ -1,4 +1,5 @@
 ---
+import SectionHeader from '@components/SectionHeader.astro'
 import RecentComments from './RecentComments.svelte'
 
 interface Props {
@@ -39,18 +40,14 @@ const translations = {
   en: {
     memberSince: 'Member since',
     badges: 'Badges',
-    noBadges: 'No badges yet',
-    recentComments: 'Recent Comments',
-    noComments: 'No comments yet',
-    visitWebsite: 'Visit Website',
+    recentComments: 'Recent comments',
+    noComments: 'No comments yet.',
   },
   es: {
     memberSince: 'Miembro desde',
     badges: 'Insignias',
-    noBadges: 'Sin insignias aun',
-    recentComments: 'Comentarios Recientes',
-    noComments: 'Sin comentarios aun',
-    visitWebsite: 'Visitar Sitio Web',
+    recentComments: 'Comentarios recientes',
+    noComments: 'Aún no hay comentarios.',
   },
 }
 
@@ -64,6 +61,16 @@ function formatDate(dateStr: string): string {
   }).format(date)
 }
 
+// Show the bare host ("example.com") instead of a generic "Visit website" label
+function websiteLabel(url: string): string {
+  try {
+    const { host, pathname } = new URL(url)
+    return (host + (pathname === '/' ? '' : pathname)).replace(/^www\./, '')
+  } catch {
+    return url
+  }
+}
+
 const displayName = profile.displayName || user.name
 const initials = displayName
   .split(' ')
@@ -73,54 +80,55 @@ const initials = displayName
   .slice(0, 2)
 ---
 
-<div class="profile-container">
-  <header class="profile-header">
-    <div class="avatar">
-      {user.image ? (
-        <img src={user.image} alt={displayName} class="avatar-image" />
-      ) : (
-        <span class="initials">{initials}</span>
-      )}
-    </div>
-
-    <div class="profile-info">
-      <h1 class="display-name">{displayName}</h1>
-      <p class="username">@{user.username}</p>
-
-      {profile.bio && (
-        <p class="bio">{profile.bio}</p>
-      )}
-
-      <div class="meta">
-        <span class="member-since">{t.memberSince} {formatDate(user.createdAt)}</span>
-        {profile.website && (
-          <a href={profile.website} target="_blank" rel="noopener noreferrer" class="website-link">
-            {t.visitWebsite}
-          </a>
+<section class="profile-hero full-width" aria-labelledby="profile-name">
+  <div class="inner">
+    <div class="identity">
+      <div class="avatar">
+        {user.image ? (
+          <img src={user.image} alt="" width="120" height="120" />
+        ) : (
+          <span class="initials" aria-hidden="true">{initials}</span>
         )}
       </div>
+      <div class="names">
+        <h1 id="profile-name">{displayName}</h1>
+        <p class="username">@{user.username}</p>
+      </div>
     </div>
-  </header>
 
+    {profile.bio && <p class="bio">{profile.bio}</p>}
+
+    <div class="meta">
+      <span>{t.memberSince} {formatDate(user.createdAt)}</span>
+      {profile.website && (
+        <a href={profile.website} target="_blank" rel="noopener noreferrer nofollow">
+          {websiteLabel(profile.website)}
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+
+<div class="profile-body">
   {badges.length > 0 && (
-    <section class="badges-section">
-      <h2>{t.badges}</h2>
-      <div class="badge-grid">
+    <section class="badges" aria-labelledby="profile-badges">
+      <SectionHeader title={t.badges} id="profile-badges" />
+      <ul>
         {badges.map(badge => (
-          <div class="badge-item" style={`--badge-color: ${badge.color}`}>
-            <span class="badge-icon" aria-hidden="true">{badge.icon}</span>
-            <div class="badge-info">
+          <li>
+            <span class="badge-mark" aria-hidden="true" />
+            <div class="badge-text">
               <span class="badge-name">{badge.name}</span>
               <span class="badge-desc">{badge.description}</span>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )}
 
-  <section class="comments-section">
-    <h2>{t.recentComments}</h2>
+  <section class="comments" aria-labelledby="profile-comments">
+    <SectionHeader title={t.recentComments} id="profile-comments" />
     {recentComments.length > 0 ? (
       <RecentComments comments={recentComments} lang={lang} client:visible />
     ) : (
@@ -130,156 +138,162 @@ const initials = displayName
 </div>
 
 <style>
-  .profile-container {
-    max-width: 800px;
-    margin: var(--bp-space-8) auto;
-    padding: 0 var(--bp-space-4);
+  /* Midnight band: .full-width keeps its children on the content column (DS grid) */
+  .profile-hero {
+    background: var(--site-color-ground-dark);
+    color: var(--site-color-on-dark);
+    padding-block: var(--bp-space-16) 4.5rem;
   }
 
-  .profile-header {
+  .inner {
     display: flex;
+    flex-direction: column;
     gap: var(--bp-space-6);
-    align-items: flex-start;
-    margin-bottom: var(--bp-space-8);
-    padding-bottom: var(--bp-space-8);
-    border-bottom: 1px solid var(--bp-color-border);
   }
 
-  .avatar {
-    width: 100px;
-    height: 100px;
-    border-radius: var(--bp-radius-full);
-    overflow: hidden;
-    flex-shrink: 0;
-    background: var(--bp-color-bg-subtle);
+  .identity {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    border: 3px solid var(--site-color-accent);
+    gap: var(--bp-space-8);
   }
 
-  .avatar-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  /* Square portrait: images have 0 corners */
+  .avatar {
+    width: 120px;
+    height: 120px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--site-color-line-on-dark);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   .initials {
-    font-size: var(--bp-text-2xl);
-    font-weight: var(--bp-font-weight-semibold);
-    color: var(--site-color-accent);
+    font-family: var(--site-font-display);
+    font-size: 2.5rem;
+    color: var(--site-color-on-dark);
   }
 
-  .profile-info {
-    flex: 1;
+  .names {
+    flex: 1 1 25rem;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
   }
 
-  .display-name {
-    font-size: var(--bp-text-2xl);
-    margin: 0;
-    line-height: var(--bp-leading-tight);
+  h1 {
+    color: var(--site-color-on-dark);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 20ch;
+    overflow-wrap: anywhere;
   }
 
   .username {
-    font-size: var(--bp-text-base);
-    color: var(--bp-color-text-muted);
-    margin: var(--bp-space-1) 0 0;
+    font-family: var(--bp-font-mono);
+    font-size: 0.9375rem;
+    color: var(--site-color-accent-on-dark);
   }
 
   .bio {
-    margin: var(--bp-space-4) 0;
-    line-height: var(--bp-leading-loose);
-    color: var(--bp-color-text);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--site-color-on-dark-muted);
+    max-width: 40rem;
   }
 
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--bp-space-4);
-    align-items: center;
-    font-size: var(--bp-text-sm);
+    gap: var(--bp-space-2) var(--bp-space-6);
+    padding-top: var(--bp-space-4);
+    border-top: 1px solid var(--site-color-line-on-dark);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--site-color-on-dark-muted);
+
+    a {
+      color: var(--site-color-accent-on-dark);
+      overflow-wrap: anywhere;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--site-color-accent-on-dark);
+        outline-offset: 2px;
+      }
+    }
   }
 
-  .member-since {
-    color: var(--bp-color-text-muted);
-  }
-
-  .website-link {
-    color: var(--site-color-accent);
-    text-decoration: none;
-  }
-
-  .website-link:hover {
-    text-decoration: underline;
-  }
-
-  .badges-section,
-  .comments-section {
-    margin-bottom: var(--bp-space-8);
-  }
-
-  .badges-section h2,
-  .comments-section h2 {
-    font-size: var(--bp-text-lg);
-    margin: 0 0 var(--bp-space-4);
-  }
-
-  .badge-grid {
+  .profile-body {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--bp-space-3);
+    gap: 3.5rem;
+    padding-block: var(--bp-space-10) var(--bp-space-24);
   }
 
-  /* --badge-color comes from the badge record (data-driven), set inline */
-  .badge-item {
-    display: flex;
-    align-items: center;
-    gap: var(--bp-space-2);
-    padding: var(--bp-space-2) var(--bp-space-3);
-    background: var(--bp-color-bg-elevated);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-md);
-    border-left: 3px solid var(--badge-color, var(--site-color-accent));
+  .badges {
+    flex: 1 1 21rem;
+    min-width: 0;
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: var(--bp-space-4);
+      padding-block: var(--bp-space-4);
+      border-bottom: 1px solid var(--bp-color-border);
+    }
   }
 
-  .badge-icon {
-    font-size: var(--bp-text-lg);
+  .badge-mark {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border: 1px solid var(--site-color-border-strong);
   }
 
-  .badge-info {
+  .badge-text {
     display: flex;
     flex-direction: column;
+    gap: 2px;
+    min-width: 0;
   }
 
   .badge-name {
     font-weight: var(--bp-font-weight-semibold);
-    font-size: var(--bp-text-sm);
   }
 
   .badge-desc {
-    font-size: var(--bp-text-xs);
+    font-size: 0.875rem;
     color: var(--bp-color-text-muted);
+  }
+
+  .comments {
+    flex: 2 1 32.5rem;
+    min-width: 0;
   }
 
   .no-comments {
+    padding-block: var(--bp-space-5);
+    border-bottom: 1px solid var(--bp-color-border);
     color: var(--bp-color-text-muted);
-    text-align: center;
-    padding: var(--bp-space-8);
-    background: var(--bp-color-bg-subtle);
-    border: 1px dashed var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
-  }
-
-  @media (max-width: 600px) {
-    .profile-header {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .meta {
-      justify-content: center;
-    }
   }
 </style>

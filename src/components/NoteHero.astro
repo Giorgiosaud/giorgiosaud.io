@@ -1,0 +1,204 @@
+---
+/**
+ * Note page header: midnight band with breadcrumb, title, lede, byline and
+ * the reader actions (AI summary, other language, share).
+ */
+import '@be-partner-labs/ds/components/badge'
+import '@be-partner-labs/ds/components/button'
+import AISummarizer from '@components/AISummarizer.astro'
+import ShareSection from '@components/ShareSection.astro'
+import { formatNoteDate } from '@helpers/notes'
+import type { SupportedLanguages } from '@i18n/utils'
+
+interface Props {
+  lang: SupportedLanguages
+  noteId: string
+  title: string
+  description: string
+  publishDate: Date
+  selfHealing: string
+  collections: string[]
+  /** id of the same note in the other language ('' when there is none) */
+  pathToTranslateNote?: string
+  showDraftBadge?: boolean
+  hasCover?: boolean
+}
+
+const {
+  lang,
+  noteId,
+  title,
+  description,
+  publishDate,
+  selfHealing,
+  collections,
+  pathToTranslateNote = '',
+  showDraftBadge = false,
+  hasCover = false,
+} = Astro.props
+
+const es = lang === 'es'
+const notebookHref = es ? '/es/cuaderno' : '/notebook'
+const translateHref = pathToTranslateNote
+  ? es
+    ? `/notebook/${pathToTranslateNote}`
+    : `/es/cuaderno/${pathToTranslateNote}`
+  : ''
+const transitionId = noteId.replace(/[^a-zA-Z0-9_-]/g, '-')
+---
+
+<section class:list={['note-hero', 'full-width', { 'note-hero--cover': hasCover }]} aria-labelledby="note-title">
+  <div class="inner">
+    <div class="crumbs-row">
+      <nav class="crumbs" aria-label={es ? 'Ruta de navegación' : 'Breadcrumb'}>
+        <a href={notebookHref}>{es ? 'cuaderno' : 'notebook'}</a>
+        <span aria-hidden="true">/</span>
+        <span class="code">{selfHealing}</span>
+        {collections.length > 0 && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{collections.join(', ')}</span>
+          </>
+        )}
+      </nav>
+      {showDraftBadge && <span class="bp-badge bp-badge--warning">DRAFT</span>}
+    </div>
+    <h1 id="note-title" style={`view-transition-name:note-title-${transitionId}`}>{title}</h1>
+    {description && <p class="lede">{description}</p>}
+    <div class="meta">
+      <p class="byline">
+        <span itemprop="author">Jorge Saud</span> ·
+        <time datetime={publishDate.toISOString()}>{formatNoteDate(publishDate, lang)}</time>
+      </p>
+      <div class="actions">
+        <AISummarizer lang={lang} noteId={selfHealing} />
+        {translateHref && (
+          <a
+            class="bp-btn on-dark"
+            href={translateHref}
+            lang={es ? 'en' : 'es'}
+            hreflang={es ? 'en' : 'es'}
+          >
+            {es ? 'Read in English' : 'Leer en español'}
+          </a>
+        )}
+        <ShareSection variant="native" lang={lang} selfHealing={selfHealing} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .note-hero {
+    background: var(--site-color-ground-dark);
+    color: var(--site-color-on-dark);
+    padding-block: var(--bp-space-12) var(--bp-space-16);
+  }
+
+  /* Room for the cover image, which overlaps the bottom of the band */
+  .note-hero--cover {
+    padding-block-end: 7rem;
+  }
+
+  /* .full-width keeps its children on the content column (DS grid) */
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.375rem;
+  }
+
+  .crumbs-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bp-space-3);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--bp-space-2);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--site-color-on-dark-muted);
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      &:focus-visible {
+        outline: none;
+        box-shadow: var(--bp-focus-ring);
+      }
+    }
+
+    span {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
+  .code {
+    color: var(--site-color-accent-on-dark);
+  }
+
+  h1 {
+    color: var(--site-color-on-dark);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+    padding-block: 0;
+  }
+
+  .lede {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--site-color-on-dark-muted);
+    max-width: 40rem;
+    padding-block: 0;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bp-space-4);
+    padding-top: var(--bp-space-4);
+    border-top: 1px solid var(--site-color-line-on-dark);
+  }
+
+  .byline {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--site-color-on-dark-muted);
+    padding-block: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bp-space-2);
+  }
+
+  /* Outline button on the midnight band: Level 2 tokens only (DS rule E1) */
+  .on-dark {
+    --btn-background: transparent;
+    --btn-color: var(--site-color-on-dark);
+    --btn-border: 1px solid var(--site-color-line-on-dark-strong);
+  }
+
+  .on-dark:hover {
+    --btn-background: var(--site-color-line-on-dark);
+  }
+</style>

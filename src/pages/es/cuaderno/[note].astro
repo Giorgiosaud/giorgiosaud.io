@@ -2,17 +2,22 @@
 import { Picture } from 'astro:assets'
 import { render } from 'astro:content'
 import { TURNSTILE_SITE_KEY } from 'astro:env/client'
-import AISummarizer from '@components/AISummarizer.astro'
 import { CommentsSection } from '@components/comments'
+import NoteHero from '@components/NoteHero.astro'
+import NoteToc from '@components/NoteToc.astro'
 import RelatedNotes from '@components/RelatedNotes.astro'
 import ScrollTracker from '@components/ScrollTracker.svelte'
 import ShareSection from '@components/ShareSection.astro'
-import { getPublishedNotes, getRoutableNotes } from '@helpers/collections'
+import {
+  getPublishedNotes,
+  getRoutableNotes,
+  isDraftInDevMode,
+} from '@helpers/collections'
+import { noteCollectionSlugs } from '@helpers/notes'
 import { getRelatedNotes } from '@helpers/relatedNotes'
 import NoteTemplate from '@templates/Note.astro'
 import '@global-styles/md.css'
 import '@global-styles/note-page.css'
-
 export const prerender = true
 export async function getStaticPaths() {
   const pages = await getRoutableNotes('es')
@@ -35,47 +40,72 @@ export async function getStaticPaths() {
     }
   })
 }
-const { page, pathToTranslateNote } = Astro.props
 
-const { Content } = await render(page)
-const { draft, title, publishDate, cover, coverAlt, selfHealing, description } =
+const { page, pathToTranslateNote } = Astro.props
+const { Content, headings } = await render(page)
+const { draft, title, publishDate, cover, coverAlt, description, selfHealing } =
   page.data
+const transitionId = page.id.replace(/[^a-zA-Z0-9_-]/g, '-')
+const hasCover = Boolean(cover && coverAlt)
 
 // Related posts
 const allNotes = await getPublishedNotes('es')
 const relatedNotes = getRelatedNotes(page, allNotes)
 ---
+
 <NoteTemplate
-description={description}
-draft={draft}
-title={title}
-image={cover}
-publishedAt={publishDate}
-pathToTranslateNote={pathToTranslateNote}
-llmPath={`/es/cuaderno/${page.id}.md`}
+  description={description}
+  draft={draft}
+  title={title}
+  image={cover}
+  publishedAt={publishDate}
+  pathToTranslateNote={pathToTranslateNote}
+  llmPath={`/es/cuaderno/${page.id}.md`}
 >
-<ScrollTracker client:idle noteId={selfHealing} lang="es" threshold={0.5} />
-<figure style={`view-transition-name:note-img-${page.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`}>
-  {cover && coverAlt && <Picture src={cover} alt={coverAlt} width={500}/>}
-</figure>
-<AISummarizer lang="es" noteId={selfHealing} />
-<article id="content">
-  <h1 style={`view-transition-name:note-title-${page.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`}>{title}</h1>
-  <p class="byline">
-    Por <span itemprop="author">Jorge Saud</span> ·
-    <time datetime={publishDate.toISOString()}>
-      {publishDate.toLocaleDateString('es-VE', { year: 'numeric', month: 'long', day: 'numeric' })}
-    </time>
-  </p>
-  <Content/>
-</article>
-<ShareSection lang="es" selfHealing={selfHealing} publishDate={publishDate} />
-<div class="comments-wrapper">
-  <CommentsSection client:load noteId={selfHealing} lang="es" turnstileSiteKey={TURNSTILE_SITE_KEY} />
-</div>
-<RelatedNotes notes={relatedNotes} lang="es" sourceNoteId={selfHealing} />
+  <ScrollTracker client:idle noteId={selfHealing} lang="es" threshold={0.5} />
+  <NoteHero
+    lang="es"
+    noteId={page.id}
+    title={title}
+    description={description}
+    publishDate={publishDate}
+    selfHealing={selfHealing}
+    collections={noteCollectionSlugs(page)}
+    pathToTranslateNote={pathToTranslateNote}
+    showDraftBadge={isDraftInDevMode(page.data)}
+    hasCover={hasCover}
+  />
+  {cover && coverAlt && (
+    <figure class="note-cover" style={`view-transition-name:note-img-${transitionId}`}>
+      <Picture
+        src={cover}
+        alt={coverAlt}
+        widths={[640, 1152, 1728]}
+        sizes="(min-width: 72rem) 72rem, 100vw"
+        loading="eager"
+      />
+    </figure>
+  )}
+  <div class="note-body">
+    <article id="content" class="note-prose">
+      <Content />
+    </article>
+    <aside class="note-aside" aria-label="Sobre esta nota">
+      <NoteToc headings={headings} lang="es" />
+      <ShareSection variant="link" lang="es" selfHealing={selfHealing} />
+    </aside>
+  </div>
+  <div class="comments-wrapper">
+    <CommentsSection
+      client:load
+      noteId={selfHealing}
+      lang="es"
+      turnstileSiteKey={TURNSTILE_SITE_KEY}
+    />
+  </div>
+  <RelatedNotes notes={relatedNotes} lang="es" sourceNoteId={selfHealing} />
 </NoteTemplate>
-<script define:vars={{selfHealing, title}}>
+<script define:vars={{ selfHealing, title }}>
   window.__noteId = selfHealing
   window.__noteTitle = title
 </script>

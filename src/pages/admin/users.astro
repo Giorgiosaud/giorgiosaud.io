@@ -26,13 +26,15 @@ const [allUsers, activeSubscriptions] = await Promise.all([
 const subscribedUserIds = new Set(
   activeSubscriptions.filter(sub => sub.userId).map(sub => sub.userId),
 )
+
+const dateFormat = new Intl.DateTimeFormat('en', {
+  dateStyle: 'medium',
+})
 ---
 
 <AdminLayout title="Users" currentPage="users">
   <section class="users-section">
-    <header class="section-header">
-      <h2>Users ({allUsers.length})</h2>
-    </header>
+    <p class="count">{allUsers.length} {allUsers.length === 1 ? 'user' : 'users'}</p>
 
     <ul class="user-list">
       {allUsers.map(user => (
@@ -58,10 +60,10 @@ const subscribedUserIds = new Set(
               {user.banned ? 'Banned' : (user.role || 'user')}
             </span>
             {subscribedUserIds.has(user.id) && (
-              <span class="bp-badge bp-badge--success bp-badge--subtle" role="img" aria-label="Push notifications enabled" title="Push notifications enabled">🔔</span>
+              <span class="bp-badge bp-badge--success bp-badge--subtle" title="Push notifications enabled">Push</span>
             )}
             {user.banned && user.banExpires && (
-              <span class="ban-expires">Until {new Date(user.banExpires).toLocaleDateString()}</span>
+              <span class="ban-expires">Until {dateFormat.format(new Date(user.banExpires))}</span>
             )}
           </div>
           <div class="user-actions">
@@ -301,37 +303,35 @@ const subscribedUserIds = new Set(
 </script>
 
 <style>
-  .section-header {
-    margin-bottom: var(--bp-space-4);
+  .count {
+    margin: 0 0 var(--bp-space-4);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
   }
 
-  h2 {
-    font-size: var(--bp-text-xl);
-    margin: 0;
-  }
-
+  /* User rows separated by hairlines, no cards */
   .user-list {
     list-style: none;
     padding: 0;
     margin: 0;
+    border-top: 1px solid var(--bp-color-border);
   }
 
   .user-item {
     display: grid;
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
     gap: var(--bp-space-4);
-    padding: var(--bp-space-4);
-    background: var(--bp-color-bg-elevated);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
-    margin-bottom: var(--bp-space-2);
+    padding-block: var(--bp-space-4);
+    border-bottom: 1px solid var(--bp-color-border);
   }
 
   .user-info {
     display: flex;
     align-items: center;
     gap: var(--bp-space-3);
+    min-width: 0;
   }
 
   .user-avatar {
@@ -344,11 +344,15 @@ const subscribedUserIds = new Set(
   .user-details {
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
 
-  .user-email {
-    font-size: var(--bp-text-xs);
+  .user-email,
+  .ban-expires {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
+    overflow-wrap: anywhere;
   }
 
   .user-badges {
@@ -358,9 +362,14 @@ const subscribedUserIds = new Set(
     gap: var(--bp-space-1);
   }
 
-  .ban-expires {
-    font-size: var(--bp-text-xs);
-    color: var(--bp-color-text-muted);
+  /* 44px touch targets for the small DS buttons (Level 2 token, inherited) */
+  .user-actions,
+  .modal-form {
+    --btn-padding: calc((44px - 1em) / 2) var(--bp-space-4);
+  }
+
+  .modal-form {
+    --input-border: 1px solid var(--site-color-border-strong);
   }
 
   .user-actions {
@@ -380,5 +389,16 @@ const subscribedUserIds = new Set(
 
   .custom-days[hidden] {
     display: none;
+  }
+
+  @media (max-width: 640px) {
+    .user-item {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .user-badges {
+      flex-direction: row;
+      align-items: center;
+    }
   }
 </style>

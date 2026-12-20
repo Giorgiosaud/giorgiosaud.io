@@ -198,7 +198,7 @@ const blocks = (v: ShareVariant) => [
                           <span>{block.label}</span>
                           {block.postUrl && (
                             <a href={block.postUrl} target="_blank" rel="noopener">
-                              ✓ {strings.viewPost}
+                              {strings.viewPost} <span aria-hidden="true">→</span>
                             </a>
                           )}
                           {block.text && (
@@ -277,8 +277,9 @@ const blocks = (v: ShareVariant) => [
 <style>
   .share-help {
     color: var(--bp-color-text-muted);
-    font-size: var(--bp-text-sm);
+    font-size: 0.875rem;
     margin: 0 0 var(--bp-space-4);
+    max-width: 42.5rem;
   }
 
   .share-filters {
@@ -288,14 +289,18 @@ const blocks = (v: ShareVariant) => [
     margin-bottom: var(--bp-space-6);
   }
 
-  /* Filter pills: links with aria-current, no DS equivalent */
+  /* Filter chips: links with aria-current, 2px corners, no DS equivalent */
   .share-filter {
-    padding: var(--bp-space-1) var(--bp-space-3);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-full);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bp-space-2);
+    padding: 0 var(--bp-space-4);
+    border: 1px solid var(--site-color-border-strong);
+    border-radius: var(--bp-radius-md);
     text-decoration: none;
     color: var(--bp-color-text);
-    font-size: var(--bp-text-sm);
+    font-size: 0.875rem;
     transition: background-color var(--bp-duration-fast) var(--bp-ease);
   }
 
@@ -316,33 +321,33 @@ const blocks = (v: ShareVariant) => [
   }
 
   .share-count {
-    opacity: 0.7;
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
   }
 
+  /* Notes as hairline-separated rows */
   .share-list {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: grid;
-    gap: var(--bp-space-4);
+    border-top: 1px solid var(--bp-color-border);
   }
 
   .share-card {
-    background: var(--bp-color-bg-elevated);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
-    padding: var(--bp-space-3) var(--bp-space-4);
+    padding-block: var(--bp-space-4);
+    border-bottom: 1px solid var(--bp-color-border);
   }
 
-  .share-card[data-shared='true'] {
-    border-color: var(--bp-color-success);
-    opacity: 0.85;
+  .share-card[data-shared='true'] .share-title {
+    color: var(--bp-color-text-muted);
   }
 
   .share-card summary {
     cursor: pointer;
+    min-height: 44px;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: var(--bp-space-1) var(--bp-space-4);
   }
@@ -350,7 +355,6 @@ const blocks = (v: ShareVariant) => [
   .share-card summary:focus-visible {
     outline: none;
     box-shadow: var(--bp-focus-ring);
-    border-radius: var(--bp-radius-sm);
   }
 
   .share-title {
@@ -362,14 +366,15 @@ const blocks = (v: ShareVariant) => [
     flex-wrap: wrap;
     align-items: center;
     gap: var(--bp-space-2);
-    font-size: var(--bp-text-sm);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
   }
 
   .share-langs {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: var(--bp-space-4);
+    gap: var(--bp-space-6);
     margin-top: var(--bp-space-4);
   }
 
@@ -378,7 +383,7 @@ const blocks = (v: ShareVariant) => [
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--bp-space-2);
-    font-size: var(--bp-text-base);
+    font-size: 1.25rem;
     margin: 0 0 var(--bp-space-2);
   }
 
@@ -387,8 +392,8 @@ const blocks = (v: ShareVariant) => [
   }
 
   .share-lang h3 a {
-    font-size: var(--bp-text-xs);
-    font-weight: var(--bp-font-weight-regular);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     overflow-wrap: anywhere;
   }
 
@@ -400,27 +405,28 @@ const blocks = (v: ShareVariant) => [
     display: flex;
     align-items: center;
     gap: var(--bp-space-3);
-    font-size: var(--bp-text-sm);
+    font-size: 0.875rem;
     margin-bottom: var(--bp-space-1);
   }
 
   .share-block-head a {
-    font-size: var(--bp-text-xs);
+    font-size: 0.8125rem;
   }
 
+  /* 44px touch target for the small copy button (Level 2 token) */
   .share-copy {
     margin-left: auto;
+    --btn-padding: calc((44px - 1em) / 2) var(--bp-space-4);
   }
 
   .share-text {
     --input-padding: var(--bp-space-2);
     resize: vertical;
-    font-size: var(--bp-text-sm);
+    font-size: 0.875rem;
   }
 
   .share-missing {
-    font-size: var(--bp-text-sm);
-    font-style: italic;
+    font-size: 0.875rem;
     color: var(--bp-color-text-muted);
     margin: 0;
   }
@@ -434,10 +440,15 @@ const blocks = (v: ShareVariant) => [
     justify-content: space-between;
     align-items: center;
     margin-top: var(--bp-space-6);
-    font-size: var(--bp-text-sm);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
   }
 
   .share-pages a {
     color: var(--site-color-accent);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 </style>

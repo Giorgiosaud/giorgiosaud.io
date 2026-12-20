@@ -56,19 +56,42 @@ if (error === 'User not found' || error === 'Usuario no encontrado') {
 </Base>
 
 <style>
+  /* Left-aligned like every other page title; hairline under the heading */
   .error-container {
-    max-width: 600px;
-    margin: var(--bp-space-16) auto;
-    padding: var(--bp-space-8);
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bp-space-4);
+    padding-block: var(--bp-space-12) var(--bp-space-24);
   }
 
   .error-container h1 {
-    color: var(--bp-color-error);
-    margin-bottom: var(--bp-space-4);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1.02;
+    align-self: stretch;
+    padding-bottom: var(--bp-space-5);
+    border-bottom: 1px solid var(--bp-color-text);
+  }
+
+  .error-container p {
+    color: var(--bp-color-text-muted);
   }
 
   .error-container a {
     color: var(--site-color-accent);
+    font-weight: var(--bp-font-weight-medium);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .error-container a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .error-container a:focus-visible {
+    outline: none;
+    box-shadow: var(--bp-focus-ring);
   }
 </style>

@@ -1,25 +1,68 @@
-.search-section {
-  padding-block: 2rem;
+/* Notebook listing: midnight band with title + search, then filter chips and rows */
+
+.notebook-hero {
+  background: var(--site-color-ground-dark);
+  color: var(--site-color-on-dark);
+  padding-block: var(--bp-space-16) var(--bp-space-16);
 }
 
-h1 {
-  margin-bottom: 1.5rem;
+.notebook-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bp-space-6);
+
+  h1 {
+    color: var(--site-color-on-dark);
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+
+  .lede {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--site-color-on-dark-muted);
+    max-width: 40rem;
+  }
 }
 
 .search-bar {
-  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bp-space-2);
+  max-width: 38.75rem;
+
+  label {
+    font-size: 0.9375rem;
+    color: var(--site-color-on-dark-muted);
+  }
 }
 
-/* Search uses .bp-input; only width is a layout decision here */
-#search-input {
-  max-width: 600px;
+/* Search field on the midnight band: Level 2 tokens only (DS rule E1) */
+.search-on-dark {
+  --input-background: var(--site-color-raised-on-dark);
+  --input-color: var(--site-color-on-dark);
+  --input-border: 1px solid var(--site-color-line-on-dark-strong);
+  --input-padding: 0 var(--bp-space-4);
+
+  min-height: 52px;
+}
+
+.search-on-dark::placeholder {
+  color: var(--site-color-on-dark-muted);
+}
+
+.search-section {
+  padding-block: var(--bp-space-10) var(--bp-space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bp-space-6);
 }
 
 .chip-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  gap: var(--bp-space-2);
 }
 
 /*
@@ -34,14 +77,16 @@ h1 {
   --_border: var(--site-chip-border, 1px solid var(--site-color-border-strong));
   --_border-radius: var(--site-chip-border-radius, var(--bp-radius-md));
 
-  padding: var(--bp-space-1) var(--bp-space-3);
+  min-height: 44px;
+  padding: 0 var(--bp-space-4);
   border: var(--_border);
   border-radius: var(--_border-radius);
   background: var(--_background);
   color: var(--_color);
   cursor: pointer;
-  font-size: var(--bp-text-sm);
+  font-size: 0.9375rem;
   font-family: inherit;
+  text-transform: capitalize;
   transition:
     background-color var(--bp-duration-fast) var(--bp-ease),
     border-color var(--bp-duration-fast) var(--bp-ease);
@@ -52,7 +97,6 @@ h1 {
 }
 
 .chip:hover {
-  --_background: var(--site-chip-background, var(--bp-color-bg-subtle));
   --_border: var(--site-chip-border, 1px solid var(--site-color-accent));
 }
 
@@ -67,258 +111,92 @@ h1 {
   box-shadow: var(--bp-focus-ring);
 }
 
-.notes-grid {
+.results-count {
+  font-family: var(--bp-font-mono);
+  font-size: 0.8125rem;
+  color: var(--bp-color-text-muted);
+  min-height: 1lh;
+}
+
+/* Rows: one hairline per note, a stronger rule on top of the list */
+.note-rows {
   list-style: none;
   padding: 0;
-  margin: 0 0 1.5rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: 1.25rem;
-  align-items: start;
-}
-
-.no-results,
-.loading,
-.error {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 2rem;
-  color: var(--bp-color-text-muted);
-}
-
-/* ── Collection hues ── */
-.note-card-item {
-  --note-hue: 210;
-}
-
-[data-collection="ai"] {
-  --note-hue: 174;
-}
-[data-collection="architecture"] {
-  --note-hue: 220;
-}
-[data-collection="astro"] {
-  --note-hue: 24;
-}
-[data-collection="common-issues"] {
-  --note-hue: 0;
-}
-[data-collection="frontend"] {
-  --note-hue: 142;
-}
-[data-collection="industrial-engineering"] {
-  --note-hue: 270;
-}
-[data-collection="integration"] {
-  --note-hue: 190;
-}
-[data-collection="migration"] {
-  --note-hue: 40;
-}
-[data-collection="patterns"] {
-  --note-hue: 320;
-}
-[data-collection="security"] {
-  --note-hue: 0;
-}
-[data-collection="strategy"] {
-  --note-hue: 250;
-}
-[data-collection="geopolitica"] {
-  --note-hue: 160;
-}
-
-/*
- * Sticky-note cards are an illustration, not UI chrome: each topic gets its own
- * hue (--note-hue, from content data), so these hsl() values are intentionally
- * outside the DS palette. Text keeps >= 4.5:1 against its own note color.
- */
-/* ── Sticky-note cards ── */
-.note-card-item {
-  container: note / inline-size;
-  --_tilt: 0deg;
-  --_fold: 28px;
-}
-.note-card-item:nth-child(3n + 1) {
-  --_tilt: -1.1deg;
-}
-.note-card-item:nth-child(3n + 2) {
-  --_tilt: 0.7deg;
-}
-.note-card-item:nth-child(3n) {
-  --_tilt: -0.4deg;
-}
-
-.note-card-item article {
-  position: relative;
-  transform: rotate(var(--_tilt));
-  transform-origin: center bottom;
-  transition:
-    transform 0.25s cubic-bezier(0.4, 1.6, 0.5, 1),
-    box-shadow 0.25s ease;
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--_fold)) 0,
-    100% var(--_fold),
-    100% 100%,
-    0 100%
-  );
-  box-shadow:
-    3px 3px 0 1px
-    light-dark(hsl(var(--note-hue) 60% 80%), hsl(var(--note-hue) 12% 22%)),
-    6px 6px 0 2px
-    light-dark(hsl(var(--note-hue) 55% 75%), hsl(var(--note-hue) 12% 19%)),
-    0 6px 18px rgba(0, 0, 0, 0.13);
-}
-
-.note-card-item article:hover {
-  transform: rotate(0deg) translateY(-6px);
-  box-shadow:
-    3px 3px 0 1px
-    light-dark(hsl(var(--note-hue) 60% 80%), hsl(var(--note-hue) 12% 22%)),
-    6px 6px 0 2px
-    light-dark(hsl(var(--note-hue) 55% 75%), hsl(var(--note-hue) 12% 19%)),
-    0 12px 24px rgba(0, 0, 0, 0.22);
-  z-index: 5;
-}
-
-/* pin at the top center */
-.note-card-item article::after {
-  content: "";
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  translate: -50% 0;
-  width: 13px;
-  height: 13px;
-  background: radial-gradient(
-    circle at 35% 35%,
-    hsl(var(--note-hue) 60% 80%),
-    hsl(var(--note-hue) 50% 45%)
-  );
-  border-radius: 50%;
-  box-shadow:
-    0 2px 5px rgba(0, 0, 0, 0.35),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.2);
-  z-index: 4;
-}
-
-/* folded corner */
-.note-card-item article::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 3;
-  width: var(--_fold);
-  height: var(--_fold);
-  background: linear-gradient(
-    225deg,
-    hsl(var(--note-hue) 40% 68%) 50%,
-    transparent 50%
-  );
-  filter: drop-shadow(-1px 1px 2px rgba(0, 0, 0, 0.18));
-  pointer-events: none;
-}
-
-.note-card-item .wrapper {
-  position: relative;
-  background:
-    repeating-linear-gradient(
-      transparent,
-      transparent calc(1.6rem - 1px),
-      light-dark(hsl(var(--note-hue) 50% 84%), hsl(var(--note-hue) 14% 24%))
-        calc(1.6rem - 1px),
-      light-dark(hsl(var(--note-hue) 50% 84%), hsl(var(--note-hue) 14% 24%))
-        1.6rem
-    ),
-    light-dark(hsl(var(--note-hue) 70% 93%), hsl(var(--note-hue) 12% 16%));
-  background-position: 0 3.2rem;
-  color: light-dark(hsl(var(--note-hue) 40% 18%), hsl(var(--note-hue) 15% 88%));
-  border-radius: 2px;
-  padding: 1.1rem 1.1rem 1.25rem;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.note-card-item .card-thumb {
-  border-radius: 0.4rem;
-  overflow: hidden;
-  margin-bottom: 0.2rem;
-}
-
-.note-card-item .card-thumb img {
-  width: 100%;
-  height: 72px;
-  object-fit: cover;
-  display: block;
-}
-
-.note-card-item .title h2 {
-  font-size: clamp(0.95rem, 4cqw, 1.25rem);
-  font-weight: 600;
   margin: 0;
-  line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  border-top: 1px solid var(--bp-color-text);
+
+  .loading,
+  .no-results,
+  .error {
+    padding-block: var(--bp-space-12);
+    color: var(--bp-color-text-muted);
+  }
 }
 
-.note-card-item .description p {
-  font-size: clamp(0.78rem, 3cqw, 0.88rem);
-  opacity: 0.78;
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  flex: 1;
-  line-height: 1.6rem;
+.note-row {
+  border-bottom: 1px solid var(--bp-color-border);
+
+  .card-link {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bp-space-2) var(--bp-space-8);
+    padding-block: var(--bp-space-6) var(--bp-space-8);
+    color: inherit;
+
+    &:hover h2 {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.15em;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--bp-focus-ring);
+    }
+  }
+
+  .row-meta {
+    flex: 0 0 9.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-1);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
+  }
+
+  .row-code {
+    color: var(--site-color-accent);
+  }
+
+  .row-body {
+    flex: 999 1 30rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+
+    h2 {
+      font-size: clamp(1.5rem, 2.5vw, 1.75rem);
+      line-height: 1.15;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--bp-color-text-muted);
+      max-width: 45rem;
+    }
+  }
+
+  .row-tags {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
+    text-transform: capitalize;
+  }
 }
 
-.note-card-item .card-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-  margin-top: auto;
-  padding-top: 0.4rem;
-}
-
-.note-card-item .card-collection {
-  font-size: 0.68rem;
-  font-weight: 600;
-  text-transform: capitalize;
-  padding: 0.15rem 0.5rem;
-  border-radius: 9999px;
-  background: light-dark(
-    hsl(var(--note-hue) 60% 75%),
-    hsl(var(--note-hue) 16% 30%)
-  );
-  /* AA-compliant: very dark on light bg, near-white on dark bg */
-  color: light-dark(hsl(var(--note-hue) 40% 12%), hsl(var(--note-hue) 10% 95%));
-}
-
-.note-card-item .card-date {
-  font-size: 0.68rem;
-  opacity: 0.65;
-  margin-left: auto;
-}
-
-.note-card-item .card-link {
-  position: absolute;
-  inset: 0;
-  display: block;
-  text-indent: -9999px;
-  z-index: 10;
-}
-
-/* ── Pagination (.bp-pagination rendered by notebook-search.ts) ── */
 .pagination {
-  display: flex;
-  justify-content: center;
-  padding-block: var(--bp-space-4);
+  padding-top: var(--bp-space-4);
 }

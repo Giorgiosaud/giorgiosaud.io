@@ -1,15 +1,27 @@
 ---
-import Hero from '@components/Hero.astro'
-import { getLang, useTranslations } from '@i18n/utils'
+import '@be-partner-labs/ds/components/button'
+import StatusHero from '@components/StatusHero.astro'
+import { getLang, useTranslatedPath, useTranslations } from '@i18n/utils'
 import Base from '@templates/Base.astro'
 
 const lang = getLang(Astro.currentLocale)
 const t = useTranslations(lang)
+const { translatePath } = useTranslatedPath(lang)
+const es = lang === 'es'
 ---
 
 <Base title="Sin conexión" pathToTranslate="home">
-  <Hero
-  description={t("offline.description")}
-  title={t("offline.title")}
-  />
+  <StatusHero title={t('offline.title')} description={t('offline.description')}>
+    <button class="bp-btn bp-btn--lg" type="button" data-reload>
+      {es ? 'Intentar de nuevo' : 'Try again'}
+    </button>
+    <a class="bp-btn bp-btn--lg on-dark" href={translatePath('home', lang)}>
+      {es ? 'Volver al inicio' : 'Back home'}
+    </a>
+  </StatusHero>
 </Base>
+
+<!-- Inline so "Try again" works even when the page's bundled JS can't load -->
+<script is:inline>
+  document.querySelector('[data-reload]')?.addEventListener('click', () => window.location.reload())
+</script>

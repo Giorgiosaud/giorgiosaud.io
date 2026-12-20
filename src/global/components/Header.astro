@@ -10,37 +10,25 @@ interface Props {
 const { pathToTranslate, pathToTranslateNote } = Astro.props
 ---
 
-<header>
+<header class="site-header">
   <Navbar pathToTranslate={pathToTranslate} pathToTranslateNote={pathToTranslateNote} />
 </header>
 <link
   rel="alternate"
   type="application/rss+xml"
-  title="Your Site's Title"
+  title="Giorgiosaud.io"
   href={new URL("rss.xml", Astro.site)}
 />
 
 <style>
-  header {
-    view-transition-name: none;
-    background: transparent;
-    height: fit-content;
-    padding-block: 1.75rem;
+  /* Midnight band across the top; sticky, no shadow, separated by a hairline */
+  .site-header {
+    view-transition-name: site-header;
     position: sticky;
-    top: 0px;
-    isolation: isolate;
+    top: 0;
     z-index: 100;
-    display: flex;
-    justify-content: center;
-    pointer-events: none;
-    animation: shrink-padding linear both;
-    animation-timeline: scroll();
-    animation-range: 0px 120px;
-  }
-
-  @keyframes shrink-padding {
-    to {
-      padding-block: 0.4rem;
-    }
+    background: var(--site-color-ground-dark);
+    color: var(--site-color-on-dark);
+    border-bottom: 1px solid var(--site-color-line-on-dark);
   }
 </style>

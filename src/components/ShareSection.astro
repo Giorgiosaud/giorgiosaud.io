@@ -1,115 +1,180 @@
 ---
-import '@be-partner-labs/ds/components/badge'
+/**
+ * Note sharing, in two places of the note page:
+ *   variant="native"  icon button in the note header (Web Share API, copies the URL as fallback)
+ *   variant="link"    "Short link" block in the sidebar: the selfHealing URL plus a copy button
+ */
 import '@be-partner-labs/ds/components/button'
 
 interface Props {
   lang: 'en' | 'es'
   selfHealing: string
-  publishDate: Date
+  variant?: 'native' | 'link'
 }
-const { lang, selfHealing, publishDate } = Astro.props
+const { lang, selfHealing, variant = 'link' } = Astro.props
 
-const i18n = {
-  en: {
-    badge: 'Reader',
-    copy: 'Copy link',
-    share: 'Share',
-    toast: 'Link copied!',
-  },
-  es: {
-    badge: 'Lector',
-    copy: 'Copiar enlace',
-    share: 'Compartir',
-    toast: '¡Link copiado!',
-  },
+const es = lang === 'es'
+const t = {
+  label: es ? 'Enlace corto' : 'Short link',
+  copy: es ? 'Copiar enlace' : 'Copy link',
+  share: es ? 'Comparte esta nota' : 'Share this note',
+  toast: es ? 'Enlace copiado' : 'Link copied',
 }
-const t = i18n[lang]
-const dateISO = publishDate.toISOString()
+const shortPath = es
+  ? `/es/cuaderno/${selfHealing}`
+  : `/notebook/${selfHealing}`
+const host = (Astro.site?.host ?? 'giorgiosaud.io').replace(/^www\./, '')
+const prefix = shortPath.slice(0, -selfHealing.length)
 ---
 
-<section class="share">
-  <p id="share-notification" role="status" aria-live="polite">{t.toast}</p>
-  <time class="bp-badge bp-badge--primary reader-badge" datetime={dateISO}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-    {t.badge}
-  </time>
-  <button id="share-copy" class="bp-btn bp-btn--secondary bp-btn--icon bp-btn--sm share-btn" type="button" title={t.copy}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-    <span class="sr-only">{t.copy}</span>
+{variant === 'native' ? (
+  <button
+    class="bp-btn bp-btn--icon share-native"
+    type="button"
+    aria-label={t.share}
+    title={t.share}
+    data-share="native"
+    data-note-id={selfHealing}
+    data-lang={lang}
+    data-toast={t.toast}
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
   </button>
-  <button id="share-native" class="bp-btn bp-btn--secondary bp-btn--icon bp-btn--sm share-btn" type="button" title={t.share}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-    <span class="sr-only">{t.share}</span>
-  </button>
-</section>
+) : (
+  <div class="share">
+    {selfHealing && (
+      <>
+        <p class="label">{t.label}</p>
+        <p class="url">{host}{prefix}<span class="code">{selfHealing}</span></p>
+        <button
+          class="bp-btn bp-btn--secondary share-copy"
+          type="button"
+          data-share="copy"
+          data-path={shortPath}
+          data-note-id={selfHealing}
+          data-lang={lang}
+        >
+          {t.copy}
+        </button>
+      </>
+    )}
+    <p class="share-status" role="status" aria-live="polite" data-share-status data-message={t.toast}></p>
+  </div>
+)}
 
-<script define:vars={{ selfHealing, lang }}>
-  const notification = document.getElementById('share-notification')
-  const copyBtn = document.getElementById('share-copy')
-  const nativeBtn = document.getElementById('share-native')
-  const urlToShare = window.location.href
+<script>
+  type Lang = 'en' | 'es'
+  type ShareWindow = Window & {
+    __trackShare?: (noteId: string, method: 'copy' | 'native', lang: Lang) => void
+  }
+  const w = window as ShareWindow
 
-  const showNotification = () => {
-    notification.style.display = 'block'
-    setTimeout(() => { notification.style.display = 'none' }, 2000)
+  let statusTimer: number | undefined
+  const announce = () => {
+    const status = document.querySelector<HTMLElement>('[data-share-status]')
+    if (!status) return
+    status.textContent = status.dataset.message ?? ''
+    window.clearTimeout(statusTimer)
+    statusTimer = window.setTimeout(() => {
+      status.textContent = ''
+    }, 2000)
   }
 
-  copyBtn.addEventListener('click', async () => {
-    if (navigator.clipboard) {
-      await navigator.clipboard.writeText(urlToShare)
-      showNotification()
-      window.__trackShare?.(selfHealing, 'copy', lang)
-    }
-  })
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach(button => {
+    const noteId = button.dataset.noteId ?? ''
+    const lang = (button.dataset.lang ?? 'en') as Lang
 
-  nativeBtn.addEventListener('click', async () => {
-    if (navigator.share) {
-      await navigator.share({
-        title: document.querySelector('h1')?.textContent ?? '',
-        text: document.querySelector('meta[name="description"]')?.content ?? '',
-        url: urlToShare,
-      })
-      window.__trackShare?.(selfHealing, 'native', lang)
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(urlToShare)
-      showNotification()
-      window.__trackShare?.(selfHealing, 'copy', lang)
-    }
+    button.addEventListener('click', async () => {
+      if (button.dataset.share === 'copy') {
+        if (!navigator.clipboard) return
+        const url = new URL(button.dataset.path ?? '', window.location.origin).href
+        await navigator.clipboard.writeText(url)
+        announce()
+        w.__trackShare?.(noteId, 'copy', lang)
+        return
+      }
+
+      const url = window.location.href
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.querySelector('h1')?.textContent ?? '',
+            text: document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content ?? '',
+            url,
+          })
+          w.__trackShare?.(noteId, 'native', lang)
+        } catch {
+          // The reader closed the share sheet
+        }
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(url)
+        announce()
+        w.__trackShare?.(noteId, 'copy', lang)
+      }
+    })
   })
 </script>
 
 <style>
+  /* Square icon button on the midnight band: Level 2 tokens only (DS rule E1) */
+  .share-native {
+    --btn-background: transparent;
+    --btn-color: var(--site-color-on-dark);
+    --btn-border: 1px solid var(--site-color-line-on-dark-strong);
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .share-native:hover {
+    --btn-background: var(--site-color-line-on-dark);
+  }
+
   .share {
     display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.5rem;
-    margin-top: 2rem;
-    padding-top: 1rem;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+    padding-top: var(--bp-space-5);
     border-top: 1px solid var(--bp-color-border);
   }
-  .reader-badge {
-    gap: var(--bp-space-1);
-    margin-right: auto;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    & svg { width: 11px; height: 11px; }
+
+  .label {
+    font-size: 0.875rem;
+    font-weight: var(--bp-font-weight-semibold);
+    padding-block: 0;
   }
-  .share-btn svg {
-    width: 14px;
-    height: 14px;
+
+  .url {
+    font-family: var(--bp-font-mono);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+    padding-block: 0;
   }
-  #share-notification {
-    display: none;
-    position: fixed;
-    bottom: 6rem;
-    right: 1.5rem;
-    background-color: var(--bp-primary);
-    color: var(--bp-primary-fg);
-    padding: var(--bp-space-2) var(--bp-space-4);
-    border-radius: var(--bp-radius-md);
-    font-size: var(--bp-text-sm);
-    z-index: 2200;
-    box-shadow: var(--bp-shadow-lg);
+
+  .code {
+    color: var(--site-color-accent);
+  }
+
+  /* Outline copy button: Level 2 tokens only (DS rule E1) */
+  .share-copy {
+    --btn-background: transparent;
+    --btn-color: var(--bp-color-text);
+    --btn-border: 1px solid var(--site-color-border-strong);
+    align-self: flex-start;
+    margin-top: var(--bp-space-1);
+  }
+
+  .share-copy:hover {
+    --btn-background: var(--bp-color-bg-subtle);
+  }
+
+  .share-status {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
+    min-height: 1lh;
+    padding-block: 0;
   }
 </style>
