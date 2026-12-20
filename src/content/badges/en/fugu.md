@@ -1,10 +1,10 @@
 ---
-slug: fuju
+slug: "fugu"
 imgSrc: https://developers.google.com/static/profile/badges/playlists/fugu-apis/projectfugu.svg
-title: Fugu Project
-description: En esta ruta de aprendizaje, se exploran algunas de las formas en que puedes extender las apps web y cerrar la brecha entre la Web y las apps nativas
+title: "Project Fugu"
+description: "A learning path on ways to extend web apps and close the gap between the web and native apps."
 cardColor: "#ea4335"
-category: HTML5
+category: "Web"
 link: https://developers.google.com/profile/u/giorgiosaud
 date: 2022-07-21
 poweredBy: Webdev

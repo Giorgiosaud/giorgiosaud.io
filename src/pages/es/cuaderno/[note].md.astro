@@ -1,9 +1,9 @@
 ---
-import { getCollection } from 'astro:content'
+import { getRoutableNotes } from '@helpers/collections'
 
 export const prerender = true
 export async function getStaticPaths() {
-  const pages = await getCollection('notas')
+  const pages = await getRoutableNotes('es')
   return pages.map(page => ({
     params: {
       note: page.id,

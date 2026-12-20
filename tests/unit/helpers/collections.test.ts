@@ -9,6 +9,7 @@ import {
   getBadges,
   getPublishedNotes,
   getPublishedPortfolio,
+  getRoutableNotes,
   isDraftInDevMode,
 } from '@helpers/collections'
 
@@ -187,5 +188,36 @@ describe('getBadges', () => {
     mockGetCollection.mockResolvedValue([older, newer])
     const result = await getBadges('en')
     expect(result[0].data.date.valueOf()).toBeGreaterThan(result[1].data.date.valueOf())
+  })
+})
+
+describe('getRoutableNotes', () => {
+  beforeEach(() => {
+    mockGetCollection.mockReset()
+  })
+
+  function runFilter(entry: ReturnType<typeof makeNoteEntry>) {
+    mockGetCollection.mockImplementation(async (_name, filter) =>
+      (filter as (e: unknown) => boolean)(entry) ? [entry] : [],
+    )
+  }
+
+  it('excludes drafts in production', async () => {
+    import.meta.env.DEV = false
+    runFilter(makeNoteEntry({ draft: true }))
+    expect(await getRoutableNotes('en')).toHaveLength(0)
+  })
+
+  it('keeps future-dated published notes in production', async () => {
+    import.meta.env.DEV = false
+    runFilter(makeNoteEntry({ publishDate: new Date('2999-01-01') }))
+    expect(await getRoutableNotes('es')).toHaveLength(1)
+    expect(mockGetCollection).toHaveBeenCalledWith('notas', expect.any(Function))
+  })
+
+  it('includes drafts in DEV mode', async () => {
+    import.meta.env.DEV = true
+    runFilter(makeNoteEntry({ draft: true }))
+    expect(await getRoutableNotes('en')).toHaveLength(1)
   })
 })
