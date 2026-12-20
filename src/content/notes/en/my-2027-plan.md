@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "My 2027 Plan: Claude Certified Architect and Four More Phases, in Public"
-description: "My learning plan for 2027, published with a date for every step so I can't quietly skip it. The center of it: Claude Certified Architect, Foundations in April and Professional in November, plus Google Cloud and AWS."
+title: "My 2027 Plan: From Solutions Architect to AI Architect, in Public"
+description: "My learning plan for 2027, with a date for every step: understand the clouds and on-premises, and climb from solutions architect to an AI architect role with five certifications, two of them Claude Certified Architect."
 publishDate: 2026-12-20
 cover: ../../../assets/images/my-2027-plan.webp
 coverAlt: "A year drawn as five brass segments on a midnight timeline, the first one marked as current"
@@ -21,22 +21,22 @@ tags:
 linkedinCopy: |
   Dear notebook haha, nah, let's get to the point: I published my 2027 plan, with a date for every step.
 
-  The goal: grow as a solutions architect for AI. The most important milestone: Claude Certified Architect, from Anthropic.
+  The goal: go from solutions architect to an AI architect role. That means understanding where AI runs (the clouds and on-premises) and proving it with exams, not only badges.
   → Q1: agents, MCP and the Claude API, ending with Claude Certified Architect: Foundations
-  → Q2: Google Cloud Professional Cloud Architect
-  → Q3: AWS Certified AI Practitioner
-  → Q4: Claude Certified Architect: Professional, open source, a talk and a retrospective
+  → Q2: Google Cloud Professional Cloud Architect, including hybrid with on-premises
+  → Q3: AWS Certified Generative AI Developer, Professional, and NVIDIA AI Infrastructure and Operations
+  → Q4: Claude Certified Architect: Professional, an open source MCP server and a retrospective
 
-  26 steps, around 150 hours, 4 certification exams and a public note at the end of every phase.
+  26 steps, around 185 hours, 5 certification exams and a public note at the end of every phase.
 
-  The page marks every step that passes its date as overdue, in red. That's the point: if I skip something, anyone can see it.
+  The page marks every step that passes its date as overdue, in red. If I skip something, anyone can see it.
 
   Help me keep it: create an account on the notebook and leave a comment. What would you add, what would you cut, and which phase do you want me to write about first?
   https://www.giorgiosaud.io/notebook/my-2027-plan-plnyrs
 
-  #LearningInPublic #AI #CloudArchitecture #Career #MCP
+  #LearningInPublic #AI #AIArchitecture #CloudArchitecture #MCP
 twitterCopy: |
-  Dear notebook haha, nah, let's get to the point: my 2027 plan is public, with dates. The big one: Claude Certified Architect, Foundations in April and Professional in November. Plus Google Cloud and AWS. If I miss a date, it shows in red. Sign up and tell me what you'd change: https://www.giorgiosaud.io/notebook/my-2027-plan-plnyrs #LearningInPublic
+  Dear notebook haha, nah, let's get to the point: my 2027 plan is public, with dates. From solutions architect to AI architect: Claude Certified Architect, Google Cloud, AWS GenAI and NVIDIA for on-premises. If I miss a date, it shows in red: https://www.giorgiosaud.io/notebook/my-2027-plan-plnyrs #LearningInPublic
 ---
 
 Dear notebook haha, nah, let's get to the point: today I want to write about my plan for 2027, and why I'm publishing it with dates.
@@ -49,13 +49,12 @@ This year it's different: the plan lives on [its own page](https://www.giorgiosa
 
 ## The objective
 
-Grow as a **solutions architect for AI**. Not "learn some AI": design systems where agents, models and cloud fit together, and be able to prove it.
+Move from **solutions architect** to an **AI architect** role. Today I design web platforms and integrations, and more and more of that work is agents, models and the infrastructure under them. I want that to be the job, not a side of it.
 
-That has three parts:
+For that I need two things:
 
-1. **Depth on what I already use every day**: agents, MCP and the Claude API.
-2. **Exam-backed certifications** for the title I already use. Badges are nice, but an exam weighs more. The one that matters most to me is **Claude Certified Architect**, from Anthropic: it certifies exactly what I do with clients.
-3. **Output other people can use**: code, notes and a talk. If I can't explain it, I didn't learn it.
+1. **Understand where AI runs.** A managed service on a cloud, or models on your own GPUs on premises. Each option changes cost, latency, data control and who operates it. An AI architect has to know when each one fits.
+2. **Prove it with exams.** Badges are nice, but an exam weighs more. Every certification in this plan is either about AI or about the infrastructure AI runs on.
 
 ## The five phases
 
@@ -65,23 +64,34 @@ First, an administrative step: Claude certification exams are only open to membe
 
 ### 2. Claude Certified Architect: Foundations (February to April)
 
-The most important milestone of the year. Claude Platform 101, tool use, evals and Building with the Claude API, the longest course (nine hours). Then the official exam prep in the Anthropic Partner Academy and the proctored exam, before the end of April. It covers exactly what phases 1 and 2 build: the Claude API, the Agent SDK, Claude Code and MCP. The note that closes the phase explains how I prepared, with a feature on this site measured with evals, not with a demo.
+The most important milestone of the year. Claude Platform 101, tool use, evals and Building with the Claude API, then the official exam prep in the Anthropic Partner Academy and the proctored exam, before the end of April. It's the certification for solution architects who design with Claude: the API, the Agent SDK, Claude Code and MCP. Exactly the layer where an AI architect makes decisions.
 
-### 3. Google Cloud Professional Cloud Architect (April to July)
+### 3. Google Cloud Professional Cloud Architect (May to July)
 
-The official learning path on Google Skills and then the exam: around 40 hours of preparation. Claude certifies how I design with AI; this one certifies the cloud underneath.
+The cloud base. The official learning path on Google Skills and then the exam, around 40 hours. The exam covers designing networks, storage and compute, including hybrid links with on-premises systems. Claude certifies how I design with AI; this one certifies the platform underneath.
 
-### 4. AI on AWS (July to September)
+### 4. AI on the cloud and on premises (July to October)
 
-The AWS Skills Center has live classes for **Becoming an AI Practitioner**, five parts plus an exam prep. Then the **AWS Certified AI Practitioner** exam. Same AI skills, validated by another provider. I skipped the Cloud Practitioner track on purpose: I already have the Cloud Quest and it's entry level.
+Two certifications, one for each side:
 
-### 5. Claude Certified Architect: Professional, and teach it (October to December)
+- **AWS Certified Generative AI Developer, Professional.** I start with the live Becoming an AI Practitioner classes from the AWS Skills Center as a base, then the official exam prep on Skill Builder. Professional level, not entry level: RAG, agents and generative AI in production on Bedrock.
+- **NVIDIA-Certified Associate: AI Infrastructure and Operations.** GPUs, data centers and running AI on your own hardware. It's the on-premises side, and the one I know least today.
 
-The advanced level of the Anthropic certification: governance, integration architecture and evaluation at enterprise scale, after a year of designing with Claude. Around it, the real test:
+The note that closes the phase compares the same agent on Bedrock, on Google Cloud and on premises: cost, latency and control.
+
+### 5. Claude Certified Architect: Professional (October to December)
+
+The advanced level of the Anthropic certification: governance, integration architecture and evaluation at enterprise scale. It's the step from "I design with AI" to "I lead AI architecture". Around it:
 
 - An **open source MCP server** for this notebook, as practice for the exam.
-- **One public talk** about the year.
 - A **retrospective** note: what I finished, what I missed and why.
+
+## What I left out, on purpose
+
+- **AWS Cloud Practitioner and AI Practitioner exams.** Entry level. I'd rather spend those hours on the professional one.
+- **Microsoft Azure (AI-103).** A third cloud would dilute the year. It's the first candidate for 2028.
+- **Red Hat OpenShift AI.** Strong for on premises, but hands-on and heavy. Also for 2028, if the NVIDIA exam leaves me wanting more.
+- **A public talk.** I had it in the plan; five exams already fill the year.
 
 ## The rules
 
@@ -92,16 +102,16 @@ The advanced level of the Anthropic certification: governance, integration archi
 ## The numbers
 
 - 5 phases, 26 steps.
-- Around 150 hours: about three hours a week.
-- 4 certification exams (two of them from Anthropic) and 11 badges.
-- 5 notebook notes, including this one's sequel in January.
+- Around 185 hours: about three and a half hours a week.
+- 5 certification exams: Anthropic (2), Google Cloud, AWS and NVIDIA.
+- 5 notebook notes, including this one's sequel in February.
 
 ## Help me keep it
 
 This is where you come in. Create an account on the notebook (with GitHub or email) and leave a comment below:
 
 - What would you add, and what would you cut?
+- If you already made the jump to an AI role, which certification actually helped?
 - Which phase do you want me to write about first?
-- If you're doing something similar in 2027, share your plan. I'll check yours too.
 
 And if in March you see a red "overdue" on the page, you have my permission to remind me.
