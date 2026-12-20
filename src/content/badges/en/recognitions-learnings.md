@@ -1,10 +1,10 @@
 ---
 slug: "Aprendizaje"
-imgSrc: "https://developers.google.com/static/profile/badges/recognitions/learnings/learnings.svg" 
-title: "Aprendizaje" 
-description: "11 Actividades de aprendizaje completadas en el ecosistema de desarrolladores de Google" 
+imgSrc: "https://developers.google.com/static/profile/badges/recognitions/learnings/learnings.svg"
+title: "Learning"
+description: "11 learning activities completed in the Google developer ecosystem."
 cardColor: "#669df6"
-category: "WEB"
+category: "Web"
 link: "https://developers.google.com/profile/u/giorgiosaud"
 date: 2025-04-08
 poweredBy: "Webdev"
