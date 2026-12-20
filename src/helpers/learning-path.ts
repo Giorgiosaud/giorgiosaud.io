@@ -1,7 +1,9 @@
 /**
- * Public learning path (/learning-path, /es/ruta-de-aprendizaje).
- * To update progress, set `done` to the completion date (YYYY-MM-DD) of a
- * step. Steps past their `due` date and not done show as overdue.
+ * Public 2027 plan (/learning-path, /es/ruta-de-aprendizaje).
+ * Trainings have a target `due` date; exams (`exam: true`) have none on
+ * purpose and get booked when their training is done. Phases marked `extra`
+ * have no dates at all and never count as overdue.
+ * To update progress, set `done` to the completion date (YYYY-MM-DD).
  */
 export type Lang = 'en' | 'es'
 
@@ -14,14 +16,16 @@ export interface PathStep {
     | 'Anthropic'
     | 'Google Cloud'
     | 'AWS'
+    | 'NVIDIA'
     | 'Notebook'
     | 'GitHub'
-    | 'Community'
   url: string
   /** Effort in hours */
   hours: number
-  /** Target date, YYYY-MM-DD */
-  due: string
+  /** Target date, YYYY-MM-DD. Exams and extras have none. */
+  due?: string
+  /** Certification exam */
+  exam?: boolean
   /** Completion date, YYYY-MM-DD */
   done?: string
   badge: boolean
@@ -30,12 +34,12 @@ export interface PathStep {
 
 export interface PathPhase {
   id: string
+  /** Bonus phase: no dates, not counted in progress */
+  extra?: boolean
   title: Record<Lang, string>
   goal: Record<Lang, string>
   steps: PathStep[]
 }
-
-const academy = (slug: string) => `https://academy.claude.com/courses/${slug}`
 
 export const learningPath: PathPhase[] = [
   {
@@ -59,15 +63,15 @@ export const learningPath: PathPhase[] = [
         due: '2027-01-08',
         badge: false,
         why: {
-          en: 'Claude certification exams are open only to partner network members. Membership is free.',
-          es: 'Los exámenes de certificación de Claude son solo para miembros de la red de partners. La membresía es gratis.',
+          en: 'Claude certification exams are only open to Claude Partner Network members. I own Be Partner Labs, so this one is on me. Membership is free.',
+          es: 'Los exámenes de certificación de Claude son solo para miembros de la Claude Partner Network. Soy owner de Be Partner Labs, así que este paso es mío. La membresía es gratis.',
         },
       },
       {
         id: 'mcp-intro',
         title: 'Introduction to Model Context Protocol',
         provider: 'Anthropic',
-        url: academy('introduction-to-model-context-protocol'),
+        url: 'https://academy.claude.com/courses/introduction-to-model-context-protocol',
         hours: 1,
         due: '2027-01-10',
         badge: true,
@@ -80,7 +84,7 @@ export const learningPath: PathPhase[] = [
         id: 'mcp-advanced',
         title: 'Model Context Protocol: Advanced topics',
         provider: 'Anthropic',
-        url: academy('model-context-protocol-advanced-topics'),
+        url: 'https://academy.claude.com/courses/model-context-protocol-advanced-topics',
         hours: 1.5,
         due: '2027-01-17',
         badge: true,
@@ -93,7 +97,7 @@ export const learningPath: PathPhase[] = [
         id: 'subagents',
         title: 'Introduction to subagents',
         provider: 'Anthropic',
-        url: academy('introduction-to-subagents'),
+        url: 'https://academy.claude.com/courses/introduction-to-subagents',
         hours: 0.75,
         due: '2027-01-24',
         badge: false,
@@ -106,7 +110,7 @@ export const learningPath: PathPhase[] = [
         id: 'agent-skills',
         title: 'Introduction to agent skills',
         provider: 'Anthropic',
-        url: academy('introduction-to-agent-skills'),
+        url: 'https://academy.claude.com/courses/introduction-to-agent-skills',
         hours: 1,
         due: '2027-01-31',
         badge: false,
@@ -122,7 +126,7 @@ export const learningPath: PathPhase[] = [
         provider: 'Notebook',
         url: '/notebook',
         hours: 4,
-        due: '2027-02-07',
+        due: '2027-03-07',
         badge: false,
         why: {
           en: 'Proof of learning: a public note with real code.',
@@ -132,7 +136,7 @@ export const learningPath: PathPhase[] = [
     ],
   },
   {
-    id: 'claude-api',
+    id: 'claude-architect-foundations',
     title: {
       en: 'Claude Certified Architect: Foundations',
       es: 'Claude Certified Architect: Foundations',
@@ -146,9 +150,9 @@ export const learningPath: PathPhase[] = [
         id: 'platform-101',
         title: 'Claude Platform 101',
         provider: 'Anthropic',
-        url: academy('claude-platform-101'),
+        url: 'https://academy.claude.com/courses/claude-platform-101',
         hours: 1.5,
-        due: '2027-02-14',
+        due: '2027-03-14',
         badge: true,
         why: {
           en: 'The map of the platform before going deep.',
@@ -159,9 +163,9 @@ export const learningPath: PathPhase[] = [
         id: 'tool-use',
         title: 'Tool use with the Messages API',
         provider: 'Anthropic',
-        url: academy('tool-use-with-the-messages-api'),
+        url: 'https://academy.claude.com/courses/tool-use-with-the-messages-api',
         hours: 1.5,
-        due: '2027-02-21',
+        due: '2027-03-21',
         badge: true,
         why: {
           en: 'The core of every agent I design for clients.',
@@ -172,9 +176,9 @@ export const learningPath: PathPhase[] = [
         id: 'evals',
         title: 'Introduction to evals',
         provider: 'Anthropic',
-        url: academy('introduction-to-evals'),
+        url: 'https://academy.claude.com/courses/introduction-to-evals',
         hours: 1,
-        due: '2027-02-28',
+        due: '2027-03-28',
         badge: true,
         why: {
           en: 'Measuring quality instead of trusting demos.',
@@ -185,9 +189,9 @@ export const learningPath: PathPhase[] = [
         id: 'claude-api',
         title: 'Building with the Claude API',
         provider: 'Anthropic',
-        url: academy('building-with-the-claude-api'),
+        url: 'https://academy.claude.com/courses/building-with-the-claude-api',
         hours: 9,
-        due: '2027-03-28',
+        due: '2027-04-25',
         badge: true,
         why: {
           en: 'The most complete Anthropic course, the one with the most weight.',
@@ -202,7 +206,7 @@ export const learningPath: PathPhase[] = [
         provider: 'Anthropic',
         url: 'https://anthropic-partners.skilljar.com',
         hours: 12,
-        due: '2027-04-11',
+        due: '2027-05-16',
         badge: false,
         why: {
           en: 'The official prep course, plus practice on real client architectures.',
@@ -216,11 +220,11 @@ export const learningPath: PathPhase[] = [
         provider: 'Anthropic',
         url: 'https://www.credly.com/org/anthropic/badge/claude-certified-architect-foundations',
         hours: 2,
-        due: '2027-04-25',
+        exam: true,
         badge: true,
         why: {
-          en: 'Proctored exam. The certification that matters most to me this year.',
-          es: 'Examen supervisado. La certificación que más me importa este año.',
+          en: 'Proctored exam. No date on purpose: I book it when the training is done.',
+          es: 'Examen supervisado. Sin fecha a propósito: lo agendo cuando termine el training.',
         },
       },
       {
@@ -230,7 +234,7 @@ export const learningPath: PathPhase[] = [
         provider: 'Notebook',
         url: '/notebook',
         hours: 4,
-        due: '2027-05-02',
+        due: '2027-05-30',
         badge: false,
         why: {
           en: 'Proof of learning, with an AI feature on this site measured with evals.',
@@ -240,67 +244,14 @@ export const learningPath: PathPhase[] = [
     ],
   },
   {
-    id: 'cloud-architect',
+    id: 'ai-on-aws',
     title: {
-      en: 'Cloud architecture certification',
-      es: 'Certificación de arquitectura cloud',
+      en: 'AI on AWS',
+      es: 'IA en AWS',
     },
     goal: {
-      en: 'Understand cloud architecture end to end, including hybrid links to on-premises systems, with an exam to prove it.',
-      es: 'Entender la arquitectura cloud de punta a punta, incluidas las conexiones híbridas con sistemas on premises, con un examen que lo demuestre.',
-    },
-    steps: [
-      {
-        id: 'pca-path',
-        title: 'Professional Cloud Architect learning path',
-        provider: 'Google Cloud',
-        url: 'https://www.skills.google/paths/12',
-        hours: 40,
-        due: '2027-06-20',
-        badge: true,
-        why: {
-          en: 'The official preparation, with skill badges along the way.',
-          es: 'La preparación oficial, con skill badges en el camino.',
-        },
-      },
-      {
-        id: 'pca-exam',
-        title: 'Professional Cloud Architect exam',
-        provider: 'Google Cloud',
-        url: 'https://cloud.google.com/learn/certification/cloud-architect',
-        hours: 2,
-        due: '2027-07-04',
-        badge: true,
-        why: {
-          en: 'The goal of the whole path.',
-          es: 'La meta de toda la ruta.',
-        },
-      },
-      {
-        id: 'note-pca',
-        title: 'Notebook note: how I prepared the certification',
-        titleEs: 'Nota en el cuaderno: cómo preparé la certificación',
-        provider: 'Notebook',
-        url: '/notebook',
-        hours: 4,
-        due: '2027-07-11',
-        badge: false,
-        why: {
-          en: 'Proof of learning, and a guide for whoever comes next.',
-          es: 'Prueba de aprendizaje, y una guía para quien venga después.',
-        },
-      },
-    ],
-  },
-  {
-    id: 'ai-cloud-onprem',
-    title: {
-      en: 'AI on the cloud and on premises',
-      es: 'IA en la nube y on premises',
-    },
-    goal: {
-      en: 'Know where an AI workload should run, a managed cloud service or your own GPUs, and certify both sides.',
-      es: 'Saber dónde debe correr una carga de IA, en un servicio cloud administrado o en GPUs propias, y certificar ambos lados.',
+      en: 'Generative AI in production on the biggest cloud, at professional level: the step that moves the title, not only the knowledge.',
+      es: 'IA generativa en producción en la nube más grande, a nivel profesional: el paso que mueve el título, no solo el conocimiento.',
     },
     steps: [
       {
@@ -311,7 +262,7 @@ export const learningPath: PathPhase[] = [
         provider: 'AWS',
         url: 'https://educationprograms.skillbuilder.aws/skillscenters/dashboard',
         hours: 15,
-        due: '2027-08-01',
+        due: '2027-06-27',
         badge: false,
         why: {
           en: 'Live classes as a base: Bedrock, prompts, customization and responsible AI.',
@@ -325,7 +276,7 @@ export const learningPath: PathPhase[] = [
         provider: 'AWS',
         url: 'https://skillbuilder.aws/',
         hours: 30,
-        due: '2027-09-05',
+        due: '2027-08-29',
         badge: false,
         why: {
           en: 'The official prep on AWS Skill Builder: RAG, agents and GenAI in production.',
@@ -341,7 +292,7 @@ export const learningPath: PathPhase[] = [
         provider: 'AWS',
         url: 'https://aws.amazon.com/certification/certified-generative-ai-developer-professional/',
         hours: 3.5,
-        due: '2027-09-19',
+        exam: true,
         badge: true,
         why: {
           en: 'Professional level, not entry level: AI on the biggest cloud.',
@@ -349,45 +300,14 @@ export const learningPath: PathPhase[] = [
         },
       },
       {
-        id: 'nvidia-prep',
-        title: 'AI infrastructure and operations fundamentals',
-        titleEs: 'Fundamentos de infraestructura y operación de IA',
-        provider: 'NVIDIA',
-        url: 'https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/',
-        hours: 12,
-        due: '2027-10-03',
-        badge: false,
-        why: {
-          en: 'GPUs, data centers and running models on your own hardware.',
-          es: 'GPUs, data centers y correr modelos en hardware propio.',
-        },
-      },
-      {
-        id: 'nvidia-exam',
-        title:
-          'NVIDIA-Certified Associate: AI Infrastructure and Operations exam',
-        titleEs:
-          'Examen NVIDIA-Certified Associate: AI Infrastructure and Operations',
-        provider: 'NVIDIA',
-        url: 'https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/',
-        hours: 1,
-        due: '2027-10-10',
-        badge: true,
-        why: {
-          en: 'The on-premises side, certified.',
-          es: 'El lado on premises, certificado.',
-        },
-      },
-      {
         id: 'note-aws',
-        title:
-          'Notebook note: the same agent on Bedrock, on Google Cloud and on premises',
+        title: 'Notebook note: the same agent on Bedrock and on the Claude API',
         titleEs:
-          'Nota en el cuaderno: el mismo agente en Bedrock, en Google Cloud y on premises',
+          'Nota en el cuaderno: el mismo agente en Bedrock y en la API de Claude',
         provider: 'Notebook',
         url: '/notebook',
         hours: 4,
-        due: '2027-10-17',
+        due: '2027-09-12',
         badge: false,
         why: {
           en: 'Proof of learning: cost, latency and control, compared.',
@@ -397,10 +317,10 @@ export const learningPath: PathPhase[] = [
     ],
   },
   {
-    id: 'apply-teach',
+    id: 'claude-architect-professional',
     title: {
-      en: 'Claude Certified Architect: Professional, and teach it',
-      es: 'Claude Certified Architect: Professional, y enseñarlo',
+      en: 'Claude Certified Architect: Professional',
+      es: 'Claude Certified Architect: Professional',
     },
     goal: {
       en: 'Close the year with the advanced Anthropic certification, the step from solutions architect to AI architect, and turn it into code other people can use.',
@@ -429,7 +349,7 @@ export const learningPath: PathPhase[] = [
         provider: 'GitHub',
         url: 'https://github.com/giorgiosaud',
         hours: 12,
-        due: '2027-11-14',
+        due: '2027-11-21',
         badge: false,
         why: {
           en: 'Everything from phases 1 and 2, as code anyone can read.',
@@ -443,7 +363,7 @@ export const learningPath: PathPhase[] = [
         provider: 'Anthropic',
         url: 'https://www.credly.com/org/anthropic/badge/claude-certified-architect-professional',
         hours: 2,
-        due: '2027-11-28',
+        exam: true,
         badge: true,
         why: {
           en: 'The advanced level, after a year of designing with Claude.',
@@ -466,41 +386,118 @@ export const learningPath: PathPhase[] = [
       },
     ],
   },
+  {
+    id: 'extras',
+    extra: true,
+    title: {
+      en: 'Extras, if there is energy left',
+      es: 'Extras, si sobra energía',
+    },
+    goal: {
+      en: 'The cloud base and the on-premises side. No dates on purpose: they never show as overdue, and they count as a bonus if they happen.',
+      es: 'La base cloud y el lado on premises. Sin fechas a propósito: nunca aparecen como atrasados, y si pasan, cuentan como bonus.',
+    },
+    steps: [
+      {
+        id: 'pca-path',
+        title: 'Professional Cloud Architect learning path',
+        provider: 'Google Cloud',
+        url: 'https://www.skills.google/paths/12',
+        hours: 40,
+        badge: true,
+        why: {
+          en: 'The official preparation, with skill badges along the way.',
+          es: 'La preparación oficial, con skill badges en el camino.',
+        },
+      },
+      {
+        id: 'pca-exam',
+        title: 'Professional Cloud Architect exam',
+        provider: 'Google Cloud',
+        url: 'https://cloud.google.com/learn/certification/cloud-architect',
+        hours: 2,
+        exam: true,
+        badge: true,
+        why: {
+          en: 'The goal of the whole path.',
+          es: 'La meta de toda la ruta.',
+        },
+      },
+      {
+        id: 'nvidia-prep',
+        title: 'AI infrastructure and operations fundamentals',
+        titleEs: 'Fundamentos de infraestructura y operación de IA',
+        provider: 'NVIDIA',
+        url: 'https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/',
+        hours: 12,
+        badge: false,
+        why: {
+          en: 'GPUs, data centers and running models on your own hardware.',
+          es: 'GPUs, data centers y correr modelos en hardware propio.',
+        },
+      },
+      {
+        id: 'nvidia-exam',
+        title:
+          'NVIDIA-Certified Associate: AI Infrastructure and Operations exam',
+        titleEs:
+          'Examen NVIDIA-Certified Associate: AI Infrastructure and Operations',
+        provider: 'NVIDIA',
+        url: 'https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/',
+        hours: 1,
+        exam: true,
+        badge: true,
+        why: {
+          en: 'The on-premises side, certified.',
+          es: 'El lado on premises, certificado.',
+        },
+      },
+    ],
+  },
 ]
 
-export type StepStatus = 'done' | 'overdue' | 'next' | 'planned'
+export type StepStatus =
+  'done' | 'overdue' | 'next' | 'planned' | 'open' | 'extra'
 
-/** Status of every step on a given day: the first pending step is "next". */
+/**
+ * Status of every step on a given day. The first pending dated step is
+ * "next"; undated steps are "open" (book when ready), extras are "extra".
+ */
 export function stepStatuses(
   phases: PathPhase[],
   today: string,
 ): Map<string, StepStatus> {
   const statuses = new Map<string, StepStatus>()
   let nextAssigned = false
-  for (const step of phases.flatMap(phase => phase.steps)) {
-    if (step.done) {
-      statuses.set(step.id, 'done')
-    } else if (step.due < today) {
-      statuses.set(step.id, 'overdue')
-    } else if (!nextAssigned) {
-      statuses.set(step.id, 'next')
-      nextAssigned = true
-    } else {
-      statuses.set(step.id, 'planned')
+  for (const phase of phases) {
+    for (const step of phase.steps) {
+      if (step.done) statuses.set(step.id, 'done')
+      else if (phase.extra) statuses.set(step.id, 'extra')
+      else if (!step.due) statuses.set(step.id, 'open')
+      else if (step.due < today) statuses.set(step.id, 'overdue')
+      else if (!nextAssigned) {
+        statuses.set(step.id, 'next')
+        nextAssigned = true
+      } else statuses.set(step.id, 'planned')
     }
   }
   return statuses
 }
 
+/** Progress of the committed phases (extras left out). */
 export function pathProgress(phases: PathPhase[]) {
-  const steps = phases.flatMap(phase => phase.steps)
-  const done = steps.filter(step => step.done).length
+  const steps = phases
+    .filter(phase => !phase.extra)
+    .flatMap(phase => phase.steps)
+  const exams = steps.filter(step => step.exam)
   return {
-    done,
+    done: steps.filter(step => step.done).length,
     total: steps.length,
+    examsDone: exams.filter(step => step.done).length,
+    exams: exams.length,
     hours: steps.reduce((sum, step) => sum + step.hours, 0),
     deadline: steps.reduce(
-      (max, step) => (step.due > max ? step.due : max),
+      (max, step) => (step.due && step.due > max ? step.due : max),
       '',
     ),
   }
