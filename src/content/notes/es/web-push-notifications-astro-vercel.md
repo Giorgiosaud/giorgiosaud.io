@@ -34,11 +34,11 @@ El flujo tiene cuatro actores:
 3. **Tu servidor** — envía el mensaje al push service
 4. **Service worker** — recibe el evento push y muestra la notificación
 
-Nunca hablás directamente con el navegador del usuario. Enviás un mensaje al push service, que lo entrega al navegador, que despierta al service worker.
+Nunca hablas directamente con el navegador del usuario. Envías un mensaje al push service, que lo entrega al navegador, que despierta al service worker.
 
 ### VAPID keys
 
-VAPID (Voluntary Application Server Identification) es cómo probás al push service que sos quien creó la suscripción. Generás un par de claves pública/privada una vez y mantenés la privada secreta.
+VAPID (Voluntary Application Server Identification) es cómo pruebas al push service que eres quien creó la suscripción. Generas un par de claves pública/privada una vez y mantienes la privada secreta.
 
 ```bash
 bunx web-push generate-vapid-keys

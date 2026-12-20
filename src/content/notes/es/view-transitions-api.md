@@ -32,7 +32,7 @@ Este sitio tiene transiciones suaves entre páginas. No hay ninguna librería de
 
 Eso es todo. El navegador captura la página actual, carga la nueva en segundo plano, y reproduce un crossfade. Nativo, acelerado por GPU, sin configuración.
 
-Acá está exactamente como lo tengo en este sitio:
+Aquí está exactamente como lo tengo en este sitio:
 
 ```css
 @layer root {
@@ -78,7 +78,7 @@ Queda fijo mientras el resto de la página transiciona. Sin flash, sin salto de 
 
 ## Personalizar la animación
 
-Si el crossfade por defecto no te alcanza, tenés control total sobre los pseudo-elementos:
+Si el crossfade por defecto no te alcanza, tienes control total sobre los pseudo-elementos:
 
 ```css
 ::view-transition-old(root) {
@@ -100,7 +100,7 @@ Si el crossfade por defecto no te alcanza, tenés control total sobre los pseudo
 }
 ```
 
-Y si querés slides direccionales:
+Y si quieres slides direccionales:
 
 ```css
 @keyframes slide-from-right {
@@ -126,4 +126,4 @@ Y si querés slides direccionales:
 
 A principios de 2026, Chrome, Edge, Firefox y Safari ya soportan View Transitions. Y si algún navegador viejo no lo entiende, simplemente ignora el `@view-transition` — sin errores, sin nada roto.
 
-Navegás entre páginas en este sitio y ya lo estás viendo en acción. Vale la pena tenerlo en cuenta para cualquier sitio multipágina.
+Navegas entre páginas en este sitio y ya lo estás viendo en acción. Vale la pena tenerlo en cuenta para cualquier sitio multipágina.
