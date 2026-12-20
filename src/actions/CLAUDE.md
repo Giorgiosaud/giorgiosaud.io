@@ -33,8 +33,8 @@ Sends emails via Resend API from contact forms.
 
 - `RESEND_API_KEY` - Resend API key (secret, server-side)
 - `RESEND_TO_EMAIL` - Recipient email (default: jorgelsaud@gmail.com)
-- `RESEND_FROM_EMAIL` - Sender email (default: notebook@giorgiosaud.io)
-- `RESEND_FROM_NAME` - Sender name (default: Notebook)
+- `RESEND_FROM_EMAIL` - Sender email (default: noreply@notebook.giorgiosaud.io)
+- `RESEND_FROM_NAME` - Sender name (default: Giorgio Notebook)
 
 Access these via `astro:env/server`:
 
@@ -150,17 +150,4 @@ Reference this when creating similar actions.
 
 ## Testing Actions
 
-Test actions using Vitest with Astro Container:
-
-```typescript
-import { experimental_AstroContainer as AstroContainer } from "astro/container";
-import { actions } from "astro:actions";
-
-test("action works", async () => {
-  const result = await actions.myAction({
-    field1: "test",
-    field2: 42,
-  });
-  expect(result.success).toBe(true);
-});
-```
+Unit tests live in `tests/unit/**` (Vitest, `bun run test`). Test the action's logic (validation, error mapping) as plain functions; the Astro Container API is not used in this repo.

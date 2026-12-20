@@ -10,18 +10,10 @@ This directory contains Astro components used throughout the site. The project u
 - Can include any framework as islands within them
 - Examples: `ContactForm.astro`, `Hero.astro`, `Note.astro`
 
-### React Components (.tsx)
-- Located in `src/example-components/react/`
-- Must use `client:*` directive to hydrate
-- Available directives: `client:load`, `client:idle`, `client:visible`, `client:media`, `client:only`
-
-### Vue Components (.vue)
-- Located in `src/example-components/vue/`
-- Same client directive rules as React
-
-### Svelte Components (.svelte)
-- Located in `src/example-components/svelte/`
-- Same client directive rules as React
+### Framework islands
+- Production islands are Svelte and live next to the Astro components here (`auth/`, `comments/`, `dashboard/`, `Turnstile.svelte`, …).
+- `src/example-components/{react,vue,svelte}/` holds framework demos used by notes, not site UI.
+- Islands need a `client:*` directive to hydrate (`client:load`, `client:idle`, `client:visible`, `client:media`, `client:only`).
 
 ## Global Components
 
@@ -35,7 +27,7 @@ Global reusable components are in `src/global/components/`:
 Import components using configured aliases:
 ```astro
 import Hero from '@components/Hero.astro'
-import Layout from '@global-components/Layout.astro'
+import Header from '@global-components/Header.astro'
 import MyIcon from '@icons/MyIcon.astro'
 ```
 
