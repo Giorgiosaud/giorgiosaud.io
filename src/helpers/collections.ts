@@ -30,6 +30,25 @@ export async function getPublishedNotes(
 }
 
 /**
+ * Get the notes that get their own page (note, .md and self-healing routes, RSS).
+ *
+ * In development mode, returns all notes including drafts.
+ * In production, filters out drafts so they can't be opened by URL.
+ * Future-dated notes keep their page; only listings hide them.
+ *
+ * @param lang - The language code ('en' or 'es')
+ */
+export async function getRoutableNotes(
+  lang: SupportedLanguages,
+): Promise<CollectionEntry<'notes' | 'notas'>[]> {
+  const collectionName = lang === 'es' ? 'notas' : 'notes'
+  return getCollection(collectionName, ({ data }) => {
+    if (import.meta.env.DEV) return true
+    return !data.draft
+  })
+}
+
+/**
  * Get published portfolio entries for a given language.
  *
  * In development mode, returns all entries including drafts.
