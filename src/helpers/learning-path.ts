@@ -50,6 +50,20 @@ export const learningPath: PathPhase[] = [
     },
     steps: [
       {
+        id: 'partner-network',
+        title: 'Register Be Partner Labs in the Claude Partner Network',
+        titleEs: 'Registrar Be Partner Labs en la Claude Partner Network',
+        provider: 'Anthropic',
+        url: 'https://claude.com/partners',
+        hours: 1,
+        due: '2027-01-08',
+        badge: false,
+        why: {
+          en: 'Claude certification exams are open only to partner network members. Membership is free.',
+          es: 'Los exámenes de certificación de Claude son solo para miembros de la red de partners. La membresía es gratis.',
+        },
+      },
+      {
         id: 'mcp-intro',
         title: 'Introduction to Model Context Protocol',
         provider: 'Anthropic',
@@ -120,12 +134,12 @@ export const learningPath: PathPhase[] = [
   {
     id: 'claude-api',
     title: {
-      en: 'Building on the Claude API',
-      es: 'Construir sobre la API de Claude',
+      en: 'Claude Certified Architect: Foundations',
+      es: 'Claude Certified Architect: Foundations',
     },
     goal: {
-      en: 'Design AI features end to end, from tool use to evals.',
-      es: 'Diseñar funcionalidades con IA de punta a punta, desde tool use hasta evals.',
+      en: 'The most important milestone of the year: the Anthropic certification for solution architects, built on the Claude API, the Agent SDK, Claude Code and MCP.',
+      es: 'El hito más importante del año: la certificación de Anthropic para arquitectos de soluciones, sobre la API de Claude, el Agent SDK, Claude Code y MCP.',
     },
     steps: [
       {
@@ -181,17 +195,46 @@ export const learningPath: PathPhase[] = [
         },
       },
       {
+        id: 'cca-f-prep',
+        title: 'Architect Foundations exam prep (Anthropic Partner Academy)',
+        titleEs:
+          'Preparación del examen Architect Foundations (Anthropic Partner Academy)',
+        provider: 'Anthropic',
+        url: 'https://anthropic-partners.skilljar.com',
+        hours: 12,
+        due: '2027-04-11',
+        badge: false,
+        why: {
+          en: 'The official prep course, plus practice on real client architectures.',
+          es: 'El curso oficial de preparación, más práctica con arquitecturas reales de clientes.',
+        },
+      },
+      {
+        id: 'cca-f-exam',
+        title: 'Claude Certified Architect: Foundations exam',
+        titleEs: 'Examen Claude Certified Architect: Foundations',
+        provider: 'Anthropic',
+        url: 'https://www.credly.com/org/anthropic/badge/claude-certified-architect-foundations',
+        hours: 2,
+        due: '2027-04-25',
+        badge: true,
+        why: {
+          en: 'Proctored exam. The certification that matters most to me this year.',
+          es: 'Examen supervisado. La certificación que más me importa este año.',
+        },
+      },
+      {
         id: 'note-api',
-        title: 'Notebook note: an AI feature with evals',
-        titleEs: 'Nota en el cuaderno: una funcionalidad con IA y sus evals',
+        title: 'Notebook note: how I prepared Claude Certified Architect',
+        titleEs: 'Nota en el cuaderno: cómo preparé Claude Certified Architect',
         provider: 'Notebook',
         url: '/notebook',
         hours: 4,
-        due: '2027-04-04',
+        due: '2027-05-02',
         badge: false,
         why: {
-          en: 'Proof of learning: a feature on this site, measured.',
-          es: 'Prueba de aprendizaje: una funcionalidad en este sitio, medida.',
+          en: 'Proof of learning, with an AI feature on this site measured with evals.',
+          es: 'Prueba de aprendizaje, con una funcionalidad con IA en este sitio medida con evals.',
         },
       },
     ],
@@ -213,7 +256,7 @@ export const learningPath: PathPhase[] = [
         provider: 'Google Cloud',
         url: 'https://www.skills.google/paths/12',
         hours: 40,
-        due: '2027-05-31',
+        due: '2027-06-20',
         badge: true,
         why: {
           en: 'The official preparation, with skill badges along the way.',
@@ -226,7 +269,7 @@ export const learningPath: PathPhase[] = [
         provider: 'Google Cloud',
         url: 'https://cloud.google.com/learn/certification/cloud-architect',
         hours: 2,
-        due: '2027-06-30',
+        due: '2027-07-04',
         badge: true,
         why: {
           en: 'The goal of the whole path.',
@@ -240,7 +283,7 @@ export const learningPath: PathPhase[] = [
         provider: 'Notebook',
         url: '/notebook',
         hours: 4,
-        due: '2027-07-07',
+        due: '2027-07-11',
         badge: false,
         why: {
           en: 'Proof of learning, and a guide for whoever comes next.',
@@ -335,38 +378,27 @@ export const learningPath: PathPhase[] = [
   {
     id: 'apply-teach',
     title: {
-      en: 'Apply it and teach it',
-      es: 'Aplicarlo y enseñarlo',
+      en: 'Claude Certified Architect: Professional, and teach it',
+      es: 'Claude Certified Architect: Professional, y enseñarlo',
     },
     goal: {
-      en: 'Turn the year into things other people can use: code, a talk and a retrospective.',
-      es: 'Convertir el año en cosas que otros puedan usar: código, una charla y una retrospectiva.',
+      en: 'Close the year with the advanced Anthropic certification and turn it into things other people can use.',
+      es: 'Cerrar el año con la certificación avanzada de Anthropic y convertirla en cosas que otros puedan usar.',
     },
     steps: [
       {
-        id: 'ai-capabilities',
-        title: 'AI capabilities and limitations',
+        id: 'cca-p-prep',
+        title: 'Architect Professional exam prep (Anthropic Partner Academy)',
+        titleEs:
+          'Preparación del examen Architect Professional (Anthropic Partner Academy)',
         provider: 'Anthropic',
-        url: academy('ai-capabilities-and-limitations'),
-        hours: 3.5,
-        due: '2027-10-17',
-        badge: true,
-        why: {
-          en: 'Knowing where AI fails is part of designing with it.',
-          es: 'Saber dónde falla la IA es parte de diseñar con ella.',
-        },
-      },
-      {
-        id: 'human-agent-teams',
-        title: 'Building effective human-agent teams',
-        provider: 'Anthropic',
-        url: academy('building-effective-human-agent-teams'),
-        hours: 0.75,
+        url: 'https://anthropic-partners.skilljar.com',
+        hours: 15,
         due: '2027-10-31',
-        badge: true,
+        badge: false,
         why: {
-          en: 'How teams like ours split work with agents.',
-          es: 'Cómo equipos como el nuestro reparten trabajo con agentes.',
+          en: 'Governance, integration architecture and evaluation at enterprise scale.',
+          es: 'Gobernanza, arquitectura de integraciones y evaluación a escala enterprise.',
         },
       },
       {
@@ -376,11 +408,25 @@ export const learningPath: PathPhase[] = [
         provider: 'GitHub',
         url: 'https://github.com/giorgiosaud',
         hours: 12,
-        due: '2027-11-21',
+        due: '2027-11-14',
         badge: false,
         why: {
           en: 'Everything from phases 1 and 2, as code anyone can read.',
           es: 'Todo lo de las fases 1 y 2, como código que cualquiera puede leer.',
+        },
+      },
+      {
+        id: 'cca-p-exam',
+        title: 'Claude Certified Architect: Professional exam',
+        titleEs: 'Examen Claude Certified Architect: Professional',
+        provider: 'Anthropic',
+        url: 'https://www.credly.com/org/anthropic/badge/claude-certified-architect-professional',
+        hours: 2,
+        due: '2027-11-28',
+        badge: true,
+        why: {
+          en: 'The advanced level, after a year of designing with Claude.',
+          es: 'El nivel avanzado, después de un año diseñando con Claude.',
         },
       },
       {
@@ -390,7 +436,7 @@ export const learningPath: PathPhase[] = [
         provider: 'Community',
         url: '/contact',
         hours: 10,
-        due: '2027-12-05',
+        due: '2027-12-12',
         badge: false,
         why: {
           en: 'Explaining it out loud is the real test.',
