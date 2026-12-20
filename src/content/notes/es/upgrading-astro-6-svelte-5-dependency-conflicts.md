@@ -22,7 +22,7 @@ tags:
 
 Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de lo que se rompió cuando actualicé este sitio a Astro 6 y de cómo lo arreglé.
 
-Me pasé un domingo actualizando giorgiosaud.io de Astro 5 a Astro 6, `@astrojs/svelte` 7 a 8, y `better-auth` 1.4 a 1.6. El build se rompió de tres maneras distintas. Acá va el post-mortem para que no tengas que redescubrir cada una.
+Me pasé un domingo actualizando giorgiosaud.io de Astro 5 a Astro 6, `@astrojs/svelte` 7 a 8, y `better-auth` 1.4 a 1.6. El build se rompió de tres maneras distintas. Aquí va el post-mortem para que no tengas que redescubrir cada una.
 
 ## Problema 1: Async IIFE dentro de `onMount` rompe el preprocesamiento TypeScript de Svelte
 
@@ -142,13 +142,13 @@ Localmente el build pasaba porque `3.0.3` ya era la versión hoisted de una inst
 }
 ```
 
-Para limpiar la caché en Vercel: abrí el deployment fallido → **Redeploy** → marcá **"Clear cache and redeploy"**.
+Para limpiar la caché en Vercel: abre el deployment fallido → **Redeploy** → marca **"Clear cache and redeploy"**.
 
 ## El patrón
 
 Los cuatro problemas comparten la misma raíz: **un paquete que incluye sus propias dependencias en una versión específica queda tapado por una versión más antigua hoisted**. El fix es siempre el mismo — forzar la versión correcta con `overrides`/`resolutions` — pero diagnosticar qué paquete está en conflicto requiere leer el error con atención y cruzarlo con los `node_modules` anidados.
 
-Si después de una actualización mayor de dependencias encontrás errores de `Missing specifier` o `does not provide an export named`, revisá los `node_modules` anidados con:
+Si después de una actualización mayor de dependencias encuentras errores de `Missing specifier` o `does not provide an export named`, revisa los `node_modules` anidados con:
 
 ```bash
 find node_modules -name "package.json" -path "*/<paquete>/package.json" | xargs grep '"version"'

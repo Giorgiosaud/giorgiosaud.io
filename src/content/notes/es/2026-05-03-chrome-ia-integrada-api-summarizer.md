@@ -24,7 +24,7 @@ Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de la API Sum
 
 Si estás en Chrome con el flag habilitado, habrás notado el botón 🤖 flotando en esta página. Eso es la API Summarizer integrada de Chrome funcionando — sin servidor, sin clave de API, el modelo corre completamente en tu dispositivo. Me pareció que valía la pena escribir sobre esto porque cambia la forma en que pensamos en agregar IA a la web.
 
-## ¿Qué está pasando acá?
+## ¿Qué está pasando aquí?
 
 Chrome 131 lanzó un conjunto de APIs de IA experimentales que corren modelos localmente usando Gemini Nano. Sin petición de red, sin costo por token, sin datos saliendo del dispositivo. El Summarizer fue el primero que me pareció lo suficientemente práctico como para usarlo de verdad.
 
@@ -64,7 +64,7 @@ El usuario lo ve construirse palabra por palabra. Mucho mejor experiencia.
 
 ## Cosas que aprendí por las malas
 
-**Pasá las opciones a `availability()` también.** La API no solo verifica si el modelo existe — verifica si soporta tu configuración específica. Si omitís las opciones, Chrome lanza una advertencia y el chequeo no es preciso:
+**Pasa las opciones a `availability()` también.** La API no solo verifica si el modelo existe — verifica si soporta tu configuración específica. Si omites las opciones, Chrome lanza una advertencia y el chequeo no es preciso:
 
 ```js
 const options = {
@@ -74,7 +74,7 @@ const options = {
   expectedOutputLanguage: 'es',
 }
 
-// Pasá las mismas opciones acá, no solo a create()
+// Pasa las mismas opciones aquí, no solo a create()
 const availability = await Summarizer.availability(options)
 
 if (availability === 'unavailable') return
@@ -83,7 +83,7 @@ if (availability === 'unavailable') return
 const summarizer = await Summarizer.create(options)
 ```
 
-**`sharedContext` es donde definís el tono.** Básicamente es tu system prompt — usalo para decirle al modelo qué tipo de contenido está resumiendo y cómo responder:
+**`sharedContext` es donde defines el tono.** Básicamente es tu system prompt — úsalo para decirle al modelo qué tipo de contenido está resumiendo y cómo responder:
 
 ```js
 const summarizer = await Summarizer.create({
@@ -95,12 +95,12 @@ const summarizer = await Summarizer.create({
 })
 ```
 
-**Cargá el renderer de markdown de forma lazy.** No incluyas `marked` en el bundle de la página — la mayoría de usuarios no van a hacer clic en el botón. Solo importalo cuando lo hagan:
+**Carga el renderer de markdown de forma lazy.** No incluyas `marked` en el bundle de la página — la mayoría de usuarios no van a hacer clic en el botón. Solo impórtalo cuando lo hagan:
 
 ```js
 button.addEventListener('click', async () => {
   const { marked } = await import('https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js')
-  // usarlo acá
+  // usarlo aquí
 })
 ```
 
@@ -108,9 +108,9 @@ button.addEventListener('click', async () => {
 
 La API está detrás de un flag por ahora:
 
-1. Abrí `chrome://flags`
-2. Buscá **Summarization API for Gemini Nano**
-3. Habilitalo y reiniciá Chrome
+1. Abre `chrome://flags`
+2. Busca **Summarization API for Gemini Nano**
+3. Habilítalo y reinicia Chrome
 
 Chrome va a descargar Gemini Nano en segundo plano — unos cientos de MB, una sola vez. Después es instantáneo.
 
@@ -118,9 +118,9 @@ Chrome va a descargar Gemini Nano en segundo plano — unos cientos de MB, una s
 
 La historia habitual de integración de IA es: elegir un proveedor, configurar facturación, manejar claves de API, lidiar con la latencia, preocuparse por qué datos estás enviando. Esto se salta todo eso.
 
-Para casos donde la privacidad importa — resumir un documento privado, procesar notas que no querés en un servidor — el procesamiento en el dispositivo es la única opción real. Y para los demás, gratis e instantáneo es difícil de discutir.
+Para casos donde la privacidad importa — resumir un documento privado, procesar notas que no quieres en un servidor — el procesamiento en el dispositivo es la única opción real. Y para los demás, gratis e instantáneo es difícil de discutir.
 
-El tradeoff es obvio: solo Chrome, flag requerido por ahora. Así que siempre tratalo como mejora progresiva:
+El tradeoff es obvio: solo Chrome, flag requerido por ahora. Así que siempre trátalo como mejora progresiva:
 
 ```js
 async function agregarFuncionResumen() {
@@ -141,4 +141,4 @@ El Summarizer es solo el primero. El roadmap de IA integrada de Chrome también 
 
 El navegador convirtiéndose en un runtime de IA es un cambio más grande de lo que parece. Vale la pena tenerlo en el radar.
 
-> **Probalo en acción**: si estás en Chrome con el flag habilitado, hacé clic en el botón 🤖 de esta página y dejá que resuma este artículo.
+> **Pruébalo en acción**: si estás en Chrome con el flag habilitado, haz clic en el botón 🤖 de esta página y deja que resuma este artículo.

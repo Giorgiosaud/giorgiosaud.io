@@ -22,7 +22,7 @@ tags:
 
 Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de cómo actualicé mis URLs autocorregidas para las nuevas content collections de Astro 5.
 
-Cuando publicás un artículo y alguien lo comparte, ese link puede vivir años. Si después renombrás el post o cambiás el slug, el link se rompe. Medium lo resuelve con un ID al final de la URL — `mi-articulo-abc123` — que siempre apunta al post correcto sin importar cómo cambió el título.
+Cuando publicas un artículo y alguien lo comparte, ese link puede vivir años. Si después renombras el post o cambias el slug, el link se rompe. Medium lo resuelve con un ID al final de la URL — `mi-articulo-abc123` — que siempre apunta al post correcto sin importar cómo cambió el título.
 
 Implementé lo mismo en este sitio con un campo `selfHealing` en cada nota.
 
@@ -98,7 +98,7 @@ return Astro.redirect('/404')
 
 ## El CLI para generar códigos
 
-Para no armar los códigos a mano, usá el script incluido:
+Para no armar los códigos a mano, usa el script incluido:
 
 ```typescript
 // scripts/generateSelfHealingCode.ts
@@ -147,6 +147,6 @@ const slug = note.data.slug || note.id.replace(/\.md$/, '')
 const redirect = `/notebook/${slug}`
 ```
 
-En Astro 5 el `slug` ya no se genera automáticamente. Tenés que definirlo en el frontmatter o derivarlo del `id`. Ojo con eso si venís de Astro 4.
+En Astro 5 el `slug` ya no se genera automáticamente. Tienes que definirlo en el frontmatter o derivarlo del `id`. Ojo con eso si vienes de Astro 4.
 
 Los links que se comparten desde este sitio incluyen el `selfHealing` code — así sobreviven cualquier renombrado futuro. Vale la pena tenerlo en cuenta desde el arranque.

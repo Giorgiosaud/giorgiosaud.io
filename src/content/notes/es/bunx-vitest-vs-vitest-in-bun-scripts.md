@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "bunx vitest vs vitest en scripts de Bun"
-description: "Si bun run test falla con 'vitest: command not found', el fix es una palabra: bunx. Acá está por qué Bun no siempre pone node_modules/.bin en el PATH, y cuándo importa."
+description: "Si bun run test falla con 'vitest: command not found', el fix es una palabra: bunx. Aquí está por qué Bun no siempre pone node_modules/.bin en el PATH, y cuándo importa."
 publishDate: 2026-04-28
 cover: ../../../assets/images/bunx-vitest-vs-vitest.avif
 coverAlt: Terminal mostrando el error vitest command not found bajo bun
@@ -21,7 +21,7 @@ tags:
 
 Querido notebook jajaja, naaaa vamos al grano, hoy quiero escribir de `bunx vitest` contra `vitest` a secas dentro de los scripts de Bun.
 
-Corto. Si `bun run test` falla con `vitest: command not found` aunque vitest claramente está en tus `devDependencies`, seguí leyendo.
+Corto. Si `bun run test` falla con `vitest: command not found` aunque vitest claramente está en tus `devDependencies`, sigue leyendo.
 
 ## Qué Está Pasando
 
@@ -41,7 +41,7 @@ Bun hace esto también — *la mayoría del tiempo*. Pero el comportamiento no s
 
 ## El Fix
 
-Reemplazá el nombre del binario por `bunx`:
+Reemplaza el nombre del binario por `bunx`:
 
 ```json
 {
@@ -57,7 +57,7 @@ Reemplazá el nombre del binario por `bunx`:
 
 ## Por Qué No Instalar Vitest Globalmente
 
-Podrías — `bun add -g vitest` — pero entonces introducís una dependencia de versión en lo que esté instalado globalmente en cada máquina. Tu CI pasa con vitest 3.x, alguien lo corre localmente con vitest 4.x, los tests se comportan diferente. `bunx` siempre usa la versión de `node_modules` del proyecto, que está pinneada en `bun.lockb`.
+Podrías — `bun add -g vitest` — pero entonces introduces una dependencia de versión en lo que esté instalado globalmente en cada máquina. Tu CI pasa con vitest 3.x, alguien lo corre localmente con vitest 4.x, los tests se comportan diferente. `bunx` siempre usa la versión de `node_modules` del proyecto, que está pinneada en `bun.lockb`.
 
 ## Por Qué No Hardcodear el Path
 
@@ -65,11 +65,11 @@ Podrías — `bun add -g vitest` — pero entonces introducís una dependencia d
 "test": "bun node_modules/.bin/vitest run"
 ```
 
-Funciona pero es frágil. El separador de paths es específico de plataforma, y va a romperse en cualquier proyecto donde `node_modules` esté en otro lugar (monorepos, workspaces). `bunx` maneja todo eso por vos.
+Funciona pero es frágil. El separador de paths es específico de plataforma, y va a romperse en cualquier proyecto donde `node_modules` esté en otro lugar (monorepos, workspaces). `bunx` maneja todo eso por ti.
 
 ## El Patrón
 
-Para cualquier herramienta CLI que ejecutes en scripts de `package.json` bajo Bun, preferí `bunx <herramienta>` sobre el binario directo. Es explícito, portable, y siempre resuelve desde la instalación local:
+Para cualquier herramienta CLI que ejecutes en scripts de `package.json` bajo Bun, prefiere `bunx <herramienta>` sobre el binario directo. Es explícito, portable, y siempre resuelve desde la instalación local:
 
 ```json
 {
