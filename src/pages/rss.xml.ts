@@ -1,10 +1,10 @@
-import { getCollection } from 'astro:content'
 import rss from '@astrojs/rss'
+import { getRoutableNotes } from '@helpers/collections'
 import type { AstroSharedContext } from 'astro'
 
 export async function GET(context: AstroSharedContext) {
-  const notes = await getCollection('notes')
-  const notas = await getCollection('notas')
+  const notes = await getRoutableNotes('en')
+  const notas = await getRoutableNotes('es')
   const itemsNotes = notes.map(note => ({
     title: note.data.title,
     pubDate: note.data.publishDate,

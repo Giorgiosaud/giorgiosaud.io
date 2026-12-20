@@ -1,10 +1,10 @@
 ---
-import { getCollection } from 'astro:content'
+import { getRoutableNotes } from '@helpers/collections'
 
 export const prerender = true
 
 export async function getStaticPaths() {
-  const notes = await getCollection('notes')
+  const notes = await getRoutableNotes('en')
   return notes
     .filter(note => note.data.selfHealing)
     .map(note => ({
