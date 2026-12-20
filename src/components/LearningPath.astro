@@ -1,0 +1,300 @@
+---
+/**
+ * Public learning path: what I'm studying next, with a target date per step.
+ * Data in src/helpers/learning-path.ts. Statuses are computed at build time
+ * and refreshed in the browser, so a missed date shows as overdue without a
+ * new deploy.
+ */
+import PageHero from '@components/PageHero.astro'
+import SectionHeader from '@components/SectionHeader.astro'
+import {
+  learningPath,
+  pathProgress,
+  type StepStatus,
+  stepStatuses,
+} from '@helpers/learning-path'
+import { getLang, useTranslatedPath } from '@i18n/utils'
+
+const lang = getLang(Astro.currentLocale)
+const es = lang === 'es'
+const { translatePath } = useTranslatedPath(lang)
+
+const today = new Date().toISOString().slice(0, 10)
+const statuses = stepStatuses(learningPath, today)
+const progress = pathProgress(learningPath)
+
+const labels: Record<StepStatus, string> = es
+  ? {
+      done: 'Hecho',
+      overdue: 'Atrasado',
+      next: 'Ahora',
+      planned: 'Pendiente',
+    }
+  : {
+      done: 'Done',
+      overdue: 'Overdue',
+      next: 'Now',
+      planned: 'Planned',
+    }
+
+const fmt = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(es ? 'es-ES' : 'en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  })
+const hours = (h: number) =>
+  h < 1
+    ? `${Math.round(h * 60)} min`
+    : `${h.toLocaleString(es ? 'es-ES' : 'en-US')} h`
+const stepUrl = (url: string) =>
+  url === '/notebook'
+    ? translatePath('notebook', lang)
+    : url === '/contact'
+      ? translatePath('contact', lang)
+      : url
+const providerLabel = (p: string) =>
+  es
+    ? ({
+        Notebook: 'Cuaderno',
+        Community: 'Comunidad',
+      }[p] ?? p)
+    : p
+---
+
+<PageHero
+  title={es ? 'Plan 2027' : '2027 plan'}
+  lede={es
+    ? 'Mi plan para crecer como arquitecto de soluciones con IA: cinco fases, una fecha para cada paso y una nota pública al cierre de cada fase. Lo publico para obligarme a cumplirlo: si una fecha pasa, aquí se ve como atrasada.'
+    : 'My plan to grow as a solutions architect for AI: five phases, a date for every step and a public note at the end of each phase. I publish it to hold myself to it: if a date passes, it shows here as overdue.'}
+>
+  <dl class="stats">
+    <div class="stat">
+      <dt>{es ? 'Pasos hechos' : 'Steps done'}</dt>
+      <dd>{progress.done}/{progress.total}</dd>
+    </div>
+    <div class="stat">
+      <dt>{es ? 'Horas de estudio' : 'Hours of study'}</dt>
+      <dd>{Math.round(progress.hours)}</dd>
+    </div>
+    <div class="stat">
+      <dt>{es ? 'Fecha límite' : 'Deadline'}</dt>
+      <dd class="small">{fmt(progress.deadline)}</dd>
+    </div>
+  </dl>
+</PageHero>
+
+<div class="phases" data-learning-path data-labels={JSON.stringify(labels)}>
+  {learningPath.map((phase, i) => (
+    <section aria-labelledby={`phase-${phase.id}`}>
+      <SectionHeader id={`phase-${phase.id}`} title={`${i + 1}. ${phase.title[lang]}`} />
+      <p class="goal">{phase.goal[lang]}</p>
+      <ol>
+        {phase.steps.map(step => {
+          const status = statuses.get(step.id) ?? 'planned'
+          return (
+            <li class={`step is-${status}`} data-due={step.due} data-done={step.done ?? ''}>
+              <span class="status">{labels[status]}</span>
+              <div class="body">
+                <a href={stepUrl(step.url)} rel={step.url.startsWith('http') ? 'noopener' : undefined}>
+                  {es && step.titleEs ? step.titleEs : step.title}
+                </a>
+                <p>{step.why[lang]}</p>
+              </div>
+              <span class="meta">
+                {providerLabel(step.provider)} · {hours(step.hours)}{step.badge ? (es ? ' · insignia' : ' · badge') : ''}
+              </span>
+              <span class="meta date">
+                {step.done
+                  ? `${es ? 'Hecho' : 'Done'} ${fmt(step.done)}`
+                  : `${es ? 'Meta' : 'Due'} ${fmt(step.due)}`}
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  ))}
+  <p class="footnote">
+    {es ? 'Lo que ya completé está en ' : 'What I’ve already completed is on '}
+    <a href={translatePath('badges', lang)}>{es ? 'insignias' : 'badges'}</a>.
+  </p>
+</div>
+
+<script>
+  // Refresh statuses on the visitor's date: the page is prerendered
+  const root = document.querySelector<HTMLElement>('[data-learning-path]')
+  if (root) {
+    const labels = JSON.parse(root.dataset.labels ?? '{}') as Record<string, string>
+    const today = new Date().toISOString().slice(0, 10)
+    let nextAssigned = false
+    for (const step of root.querySelectorAll<HTMLElement>('.step')) {
+      const due = step.dataset.due ?? ''
+      const status = step.dataset.done
+        ? 'done'
+        : due < today
+          ? 'overdue'
+          : nextAssigned
+            ? 'planned'
+            : 'next'
+      if (status === 'next') nextAssigned = true
+      step.className = `step is-${status}`
+      const badge = step.querySelector('.status')
+      if (badge) badge.textContent = labels[status] ?? status
+    }
+  }
+</script>
+
+<style>
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding-top: var(--bp-space-6);
+    border-top: 1px solid var(--site-color-line-on-dark);
+  }
+
+  .stat {
+    flex: 1 1 12.5rem;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--bp-space-2);
+    padding-inline: var(--bp-space-6);
+
+    &:first-child {
+      padding-inline-start: 0;
+    }
+
+    & + .stat {
+      border-left: 1px solid var(--site-color-line-on-dark);
+    }
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--site-font-display);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--site-color-on-dark);
+  }
+
+  dd.small {
+    font-size: 2rem;
+    padding-top: 1.5rem;
+  }
+
+  dt {
+    font-size: 0.9375rem;
+    color: var(--site-color-on-dark-muted);
+  }
+
+  .phases {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    padding-block: 2.5rem 6rem;
+  }
+
+  .goal {
+    color: var(--bp-color-text-muted);
+    padding: var(--bp-space-3) 0 0;
+    max-width: 45rem;
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .step {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--bp-space-2) var(--bp-space-6);
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--bp-color-border);
+  }
+
+  .status {
+    flex: 0 0 6.5rem;
+    font-family: var(--bp-font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--bp-color-text-muted);
+  }
+
+  .is-next .status {
+    color: var(--site-color-accent);
+  }
+
+  .is-overdue .status {
+    color: var(--bp-color-error, #b3261e);
+  }
+
+  .is-done .status {
+    color: var(--bp-color-success, #2e7d32);
+  }
+
+  .is-done .body a {
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+
+  .body {
+    flex: 999 1 22rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-1);
+
+    a {
+      font-size: 1.1875rem;
+      font-weight: var(--bp-font-weight-medium);
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      &:focus-visible {
+        outline: none;
+        box-shadow: var(--bp-focus-ring);
+      }
+    }
+
+    p {
+      font-size: 0.9375rem;
+      color: var(--bp-color-text-muted);
+    }
+  }
+
+  .is-next .body a {
+    color: var(--bp-color-text);
+    border-bottom: 2px solid var(--bp-primary);
+    align-self: flex-start;
+  }
+
+  .meta {
+    flex: 0 0 auto;
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
+  }
+
+  .date {
+    flex-basis: 8.5rem;
+    text-align: end;
+  }
+
+  .footnote {
+    color: var(--bp-color-text-muted);
+
+    a {
+      color: var(--site-color-accent);
+    }
+  }
+</style>

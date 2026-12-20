@@ -1,0 +1,107 @@
+---
+draft: false
+title: "My 2027 Plan: Five Phases to Grow as an AI Solutions Architect, in Public"
+description: "My learning plan for 2027, published with a date for every step so I can't quietly skip it: agents and MCP, the Claude API, two exam-backed certifications and a last quarter to apply and teach it all."
+publishDate: 2026-12-20
+cover: ../../../assets/images/my-2027-plan.webp
+coverAlt: "A year drawn as five brass segments on a midnight timeline, the first one marked as current"
+selfHealing: plnyrs
+lang: en
+category: Career
+author: 000001-jorge-saud
+collections:
+  - ai
+  - architecture
+tags:
+  - learning
+  - career
+  - certifications
+  - ai
+  - "2027"
+linkedinCopy: |
+  Dear notebook haha, nah, let's get to the point: I published my 2027 plan, with a date for every step.
+
+  The goal: grow as a solutions architect for AI. Five phases:
+  → Q1: agents and MCP, then building on the Claude API
+  → Q2: Google Cloud Professional Cloud Architect
+  → Q3: AWS Certified AI Practitioner
+  → Q4: apply it and teach it (open source, a talk, a retrospective)
+
+  23 steps, around 125 hours, 2 certification exams and a public note at the end of every phase.
+
+  The page marks every step that passes its date as overdue, in red. That's the point: if I skip something, anyone can see it.
+
+  Help me keep it: create an account on the notebook and leave a comment. What would you add, what would you cut, and which phase do you want me to write about first?
+  https://www.giorgiosaud.io/notebook/my-2027-plan-plnyrs
+
+  #LearningInPublic #AI #CloudArchitecture #Career #MCP
+twitterCopy: |
+  Dear notebook haha, nah, let's get to the point: my 2027 plan is public, with dates. Agents and MCP, the Claude API, Google Cloud Architect, AWS AI Practitioner. If I miss a date, it shows in red. Sign up and tell me what you'd change: https://www.giorgiosaud.io/notebook/my-2027-plan-plnyrs #LearningInPublic
+---
+
+Dear notebook haha, nah, let's get to the point: today I want to write about my plan for 2027, and why I'm publishing it with dates.
+
+## Why in public
+
+Every December I make a list of courses and certifications for the next year. Every December I find the old list half done. Nobody saw it, so nobody asked.
+
+This year it's different: the plan lives on [its own page](https://www.giorgiosaud.io/learning-path), with a target date for every step. The page checks the date every time someone opens it. When a step passes its date and isn't done, it shows as **overdue**, in red. No new deploy needed, no way to hide it.
+
+## The objective
+
+Grow as a **solutions architect for AI**. Not "learn some AI": design systems where agents, models and cloud fit together, and be able to prove it.
+
+That has three parts:
+
+1. **Depth on what I already use every day**: agents, MCP and the Claude API.
+2. **Exam-backed certifications** for the title I already use. Badges are nice, but an exam weighs more.
+3. **Output other people can use**: code, notes and a talk. If I can't explain it, I didn't learn it.
+
+## The five phases
+
+### 1. Agents and MCP (January)
+
+Introduction to MCP, MCP advanced topics, subagents and agent skills, all from Anthropic Academy. I already wrote about [WebMCP on this notebook](https://www.giorgiosaud.io/notebook/webmcp-notebook-tools-wbmcpn); now I want the formal base under it.
+
+### 2. Building on the Claude API (February and March)
+
+Claude Platform 101, tool use, evals and Building with the Claude API, the longest course (nine hours). The phase ends with a feature on this site measured with evals, not with a demo.
+
+### 3. Google Cloud Professional Cloud Architect (April to July)
+
+The official learning path on Google Skills and then the exam. This is the big one: around 40 hours of preparation. It's the certification that matches the title I already use.
+
+### 4. AI on AWS (July to September)
+
+The AWS Skills Center has live classes for **Becoming an AI Practitioner**, five parts plus an exam prep. Then the **AWS Certified AI Practitioner** exam. Same AI skills, validated by another provider. I skipped the Cloud Practitioner track on purpose: I already have the Cloud Quest and it's entry level.
+
+### 5. Apply it and teach it (October to December)
+
+Two short Anthropic courses (AI capabilities and limitations, human-agent teams), then the real test:
+
+- An **open source MCP server** for this notebook.
+- **One public talk** about the year.
+- A **retrospective** note: what I finished, what I missed and why.
+
+## The rules
+
+1. **Every step has a date.** Missing a date isn't failing, but it shows.
+2. **Every phase ends with a public note.** Studying without writing doesn't count.
+3. **I only mark something done when it's done.** Badges go to the [badges page](https://www.giorgiosaud.io/badges), with a link to verify.
+
+## The numbers
+
+- 5 phases, 23 steps.
+- Around 125 hours: about two and a half hours a week.
+- 2 certification exams and 11 badges.
+- 5 notebook notes, including this one's sequel in January.
+
+## Help me keep it
+
+This is where you come in. Create an account on the notebook (with GitHub or email) and leave a comment below:
+
+- What would you add, and what would you cut?
+- Which phase do you want me to write about first?
+- If you're doing something similar in 2027, share your plan. I'll check yours too.
+
+And if in March you see a red "overdue" on the page, you have my permission to remind me.
