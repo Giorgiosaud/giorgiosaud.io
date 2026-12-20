@@ -3,7 +3,7 @@ import Base from '@templates/Base.astro'
 
 interface Props {
   title: string
-  currentPage: 'dashboard' | 'comments' | 'users' | 'notifications'
+  currentPage: 'dashboard' | 'comments' | 'users' | 'notifications' | 'share'
 }
 
 const { title, currentPage } = Astro.props
@@ -18,6 +18,11 @@ const navItems = [
     id: 'notifications',
     label: 'Notifications',
     href: '/admin/notifications',
+  },
+  {
+    id: 'share',
+    label: 'Share',
+    href: '/admin/share',
   },
   {
     id: 'comments',

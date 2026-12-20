@@ -1,0 +1,11 @@
+---
+import AdminLayout from '@components/admin/AdminLayout.astro'
+import ShareCards from '@components/dashboard/ShareCards.astro'
+
+// Access is enforced by the admin middleware (/admin requires role admin).
+export const prerender = false
+---
+
+<AdminLayout title="Share" currentPage="share">
+  <ShareCards lang="en" />
+</AdminLayout>
