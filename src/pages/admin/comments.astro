@@ -119,18 +119,20 @@ const [stats] = await db
   })
   .from(comments)
   .where(isNull(comments.deletedAt))
+
+const dateFormat = new Intl.DateTimeFormat('en', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+})
 ---
 
 <AdminLayout title="Comments" currentPage="comments">
   <section class="comments-section">
-    <header class="section-header">
-      <h2>Comments Management</h2>
-      <div class="stats">
-        <span class="stat">Total: <strong>{stats.total}</strong></span>
-        <span class="stat">Approved: <span class="bp-badge bp-badge--success">{stats.approved}</span></span>
-        <span class="stat">Pending: <span class="bp-badge bp-badge--warning">{stats.pending}</span></span>
-      </div>
-    </header>
+    <p class="stats">
+      <span>Total <strong>{stats.total}</strong></span>
+      <span>Approved <strong>{stats.approved}</strong></span>
+      <span>Pending <strong>{stats.pending}</strong></span>
+    </p>
 
     <!-- Filters -->
     <form class="filters" method="GET">
@@ -204,8 +206,8 @@ const [stats] = await db
                 <span class="comment-email">{comment.author?.email}</span>
               </div>
               <div class="comment-meta-right">
-                <span class="comment-date">{new Date(comment.createdAt).toLocaleString()}</span>
-                {comment.depth > 0 && <span class="bp-badge bp-badge--neutral">Reply (depth: {comment.depth})</span>}
+                <time class="comment-date" datetime={new Date(comment.createdAt).toISOString()}>{dateFormat.format(new Date(comment.createdAt))}</time>
+                {comment.depth > 0 && <span class="comment-depth">Reply · depth {comment.depth}</span>}
               </div>
             </div>
 
@@ -224,7 +226,7 @@ const [stats] = await db
                     class="post-link"
                     title={noteInfo?.title || comment.noteSelfHealing}
                   >
-                    📝 {noteInfo?.title || comment.noteSelfHealing}
+                    {noteInfo?.title || comment.noteSelfHealing}
                   </a>
                 )
               })()}
@@ -401,37 +403,27 @@ const [stats] = await db
 </script>
 
 <style>
-  .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--bp-space-6);
-    flex-wrap: wrap;
-    gap: var(--bp-space-4);
-  }
-
-  h2 {
-    font-size: var(--bp-text-2xl);
-    margin: 0;
-  }
-
   .stats {
     display: flex;
-    gap: var(--bp-space-4);
-  }
-
-  .stat {
-    font-size: var(--bp-text-sm);
+    flex-wrap: wrap;
+    gap: var(--bp-space-2) var(--bp-space-6);
+    margin: 0 0 var(--bp-space-6);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
+
+    strong {
+      color: var(--bp-color-text);
+      font-weight: var(--bp-font-weight-medium);
+    }
   }
 
-  /* Filters */
+  /* Filters: a hairline-ruled band, no box */
   .filters {
-    background: var(--bp-color-bg-subtle);
-    border: 1px solid var(--bp-color-border);
-    padding: var(--bp-space-4);
-    border-radius: var(--bp-radius-lg);
+    padding-block: var(--bp-space-4);
+    border-block: 1px solid var(--bp-color-border);
     margin-bottom: var(--bp-space-4);
+    --input-border: 1px solid var(--site-color-border-strong);
   }
 
   .filter-row {
@@ -446,49 +438,41 @@ const [stats] = await db
   }
 
   .results-info {
-    font-size: var(--bp-text-sm);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
-    margin-bottom: var(--bp-space-4);
+    margin-bottom: var(--bp-space-2);
   }
 
   .empty {
     color: var(--bp-color-text-muted);
-    font-style: italic;
-    text-align: center;
-    padding: var(--bp-space-8);
+    padding-block: var(--bp-space-8);
   }
 
-  /* Comment list */
+  /* Comment rows separated by hairlines */
   .comment-list {
     list-style: none;
     padding: 0;
     margin: 0;
+    border-top: 1px solid var(--bp-color-border);
   }
 
   .comment-item {
-    padding: var(--bp-space-4);
-    background: var(--bp-color-bg-elevated);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
-    margin-bottom: var(--bp-space-3);
-    transition: border-color var(--bp-duration-fast) var(--bp-ease);
+    padding-block: var(--bp-space-5);
+    border-bottom: 1px solid var(--bp-color-border);
   }
 
   /* Approval state comes from data-approved (updated by the script) */
   .comment-item[data-approved='false'] {
-    border-left: 3px solid var(--bp-color-warning);
     --badge-background: color-mix(in srgb, var(--bp-color-warning) 15%, transparent);
     --badge-color: var(--bp-color-text);
+    --badge-border: 1px solid var(--bp-color-warning);
   }
 
   .comment-item[data-approved='true'] {
-    border-left: 3px solid var(--bp-color-success);
     --badge-background: color-mix(in srgb, var(--bp-color-success) 15%, transparent);
     --badge-color: var(--bp-color-text);
-  }
-
-  .status-badge {
-    text-transform: uppercase;
+    --badge-border: 1px solid var(--bp-color-success);
   }
 
   .comment-header {
@@ -502,6 +486,7 @@ const [stats] = await db
   .comment-author {
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
 
   .author-row {
@@ -516,9 +501,13 @@ const [stats] = await db
     border-radius: var(--bp-radius-full);
   }
 
-  .comment-email {
-    font-size: var(--bp-text-xs);
+  .comment-email,
+  .comment-date,
+  .comment-depth {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
+    overflow-wrap: anywhere;
   }
 
   .comment-meta-right {
@@ -528,17 +517,10 @@ const [stats] = await db
     gap: var(--bp-space-1);
   }
 
-  .comment-date {
-    font-size: var(--bp-text-xs);
-    color: var(--bp-color-text-muted);
-  }
-
   .comment-content {
     margin: var(--bp-space-3) 0;
-    line-height: var(--bp-leading-normal);
-    padding: var(--bp-space-3);
-    background: var(--bp-color-bg-subtle);
-    border-radius: var(--bp-radius-sm);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
   }
 
   .comment-footer {
@@ -550,13 +532,29 @@ const [stats] = await db
   }
 
   .post-link {
-    font-size: var(--bp-text-xs);
+    font-size: 0.875rem;
     color: var(--site-color-accent);
     text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .post-link:hover {
     text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .post-link:focus-visible {
+    outline: none;
+    box-shadow: var(--bp-focus-ring);
+  }
+
+  /* 44px touch targets for the small DS buttons (Level 2 token, inherited) */
+  .comment-actions,
+  .filter-row,
+  .pagination {
+    --btn-padding: calc((44px - 1em) / 2) var(--bp-space-4);
   }
 
   .comment-actions {
@@ -564,19 +562,17 @@ const [stats] = await db
     gap: var(--bp-space-2);
   }
 
-  /* Pagination */
   .pagination {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     gap: var(--bp-space-4);
     margin-top: var(--bp-space-6);
-    padding-top: var(--bp-space-4);
-    border-top: 1px solid var(--bp-color-border);
   }
 
   .page-info {
-    font-size: var(--bp-text-sm);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
   }
 
@@ -585,11 +581,6 @@ const [stats] = await db
   }
 
   @media (max-width: 768px) {
-    .section-header {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
     .filter-row {
       flex-direction: column;
       align-items: stretch;

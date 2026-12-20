@@ -30,26 +30,26 @@ const translations = {
   en: {
     dashboard: 'Dashboard',
     profile: 'Profile',
-    addPasskey: 'Add Passkey',
+    addPasskey: 'Add passkey',
     passkeyAdded: 'Passkey added!',
     notifications: 'Notifications',
     share: 'Share on social',
-    notificationsOn: 'Notifications On',
-    notificationsOff: 'Notifications Off',
-    signOut: 'Sign Out',
-    loading: 'Loading...',
+    notificationsOn: 'Notifications on',
+    notificationsOff: 'Notifications off',
+    signOut: 'Sign out',
+    loading: 'Loading…',
   },
   es: {
     dashboard: 'Panel',
     profile: 'Perfil',
-    addPasskey: 'Agregar Passkey',
-    passkeyAdded: 'Passkey agregada!',
+    addPasskey: 'Agregar passkey',
+    passkeyAdded: '¡Passkey agregada!',
     notifications: 'Notificaciones',
     share: 'Compartir en redes',
-    notificationsOn: 'Notificaciones On',
-    notificationsOff: 'Notificaciones Off',
-    signOut: 'Cerrar sesion',
-    loading: 'Cargando...',
+    notificationsOn: 'Notificaciones activadas',
+    notificationsOff: 'Notificaciones desactivadas',
+    signOut: 'Cerrar sesión',
+    loading: 'Cargando…',
   },
 }
 
@@ -188,27 +188,28 @@ async function handleToggleNotifications() {
   <div class="hidden" aria-hidden="true"></div>
 {:else if isLoading}
   <div class="container">
-    <div class="bp-skeleton bp-skeleton--circle avatar-placeholder" aria-hidden="true"></div>
+    <div class="avatar-trigger" aria-hidden="true">
+      <div class="bp-skeleton bp-skeleton--circle avatar-placeholder"></div>
+    </div>
   </div>
 {:else}
   <div class="container">
     <button
       type="button"
-      class="avatar"
+      class="avatar-trigger"
       onclick={() => (showMenu = !showMenu)}
       aria-expanded={showMenu}
       aria-haspopup="true"
+      aria-label={user?.name ?? "User"}
       title={user?.name ?? "User"}
     >
-      {#if user?.image}
-        <img
-          src={user.image}
-          alt={user.name ?? "User avatar"}
-          class="avatar-image"
-        />
-      {:else}
-        <span class="initials">{initials}</span>
-      {/if}
+      <span class="avatar">
+        {#if user?.image}
+          <img src={user.image} alt="" class="avatar-image" />
+        {:else}
+          <span class="initials" aria-hidden="true">{initials}</span>
+        {/if}
+      </span>
     </button>
 
     {#if showMenu}
@@ -376,28 +377,41 @@ async function handleToggleNotifications() {
     position: relative;
   }
 
+  /* 44px touch target around a 36px avatar, in the midnight header band */
+  .avatar-trigger {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: var(--bp-radius-md);
+    cursor: pointer;
+  }
+
+  /* The bronze focus ring is too dark on midnight: use the brass outline */
+  .avatar-trigger:focus-visible {
+    outline: 2px solid var(--site-color-accent-on-dark);
+    outline-offset: 2px;
+  }
+
+  /* Avatars are the one place circles are allowed */
   .avatar {
     width: 36px;
     height: 36px;
-    border-radius: var(--bp-radius-full);
-    border: 2px solid var(--site-color-accent);
-    background: var(--bp-color-bg-subtle);
-    cursor: pointer;
-    padding: 0;
+    display: grid;
+    place-items: center;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform var(--bp-duration-fast) var(--bp-ease);
+    border-radius: var(--bp-radius-full);
+    border: 1px solid var(--site-color-line-on-dark-strong);
+    background: var(--site-color-line-on-dark);
+    transition: border-color var(--bp-duration-fast) var(--bp-ease);
   }
 
-  .avatar:hover {
-    transform: scale(1.05);
-  }
-
-  .avatar:focus-visible {
-    outline: none;
-    box-shadow: var(--bp-focus-ring);
+  .avatar-trigger:hover .avatar,
+  .avatar-trigger[aria-expanded='true'] .avatar {
+    border-color: var(--site-color-accent-on-dark);
   }
 
   .avatar-placeholder {
@@ -412,22 +426,23 @@ async function handleToggleNotifications() {
   }
 
   .initials {
-    font-size: var(--bp-text-sm);
-    font-weight: var(--bp-font-weight-semibold);
-    color: var(--site-color-accent);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    font-weight: var(--bp-font-weight-medium);
+    color: var(--site-color-on-dark);
   }
 
+  /* Popover on the page surface: 1px border, no shadow */
   .menu {
     position: absolute;
     top: 100%;
     right: 0;
     margin-top: var(--bp-space-2);
-    min-width: 220px;
+    min-width: 240px;
     background: var(--bp-color-bg-elevated);
     color: var(--bp-color-text);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
-    box-shadow: var(--bp-shadow-lg);
+    border: 1px solid var(--site-color-border-strong);
+    border-radius: var(--bp-radius-md);
     padding: var(--bp-space-2);
     z-index: 100;
   }
@@ -435,17 +450,20 @@ async function handleToggleNotifications() {
   .user-info {
     display: flex;
     flex-direction: column;
+    gap: 2px;
     padding: var(--bp-space-2) var(--bp-space-3);
   }
 
   .user-name {
     font-weight: var(--bp-font-weight-semibold);
-    font-size: var(--bp-text-sm);
+    font-size: 0.9375rem;
   }
 
   .user-email {
-    font-size: var(--bp-text-xs);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
+    overflow-wrap: anywhere;
   }
 
   .divider {
@@ -459,11 +477,12 @@ async function handleToggleNotifications() {
     align-items: center;
     gap: var(--bp-space-3);
     width: 100%;
+    min-height: 44px;
     padding: var(--bp-space-2) var(--bp-space-3);
     background: none;
     border: none;
     border-radius: var(--bp-radius-md);
-    font-size: var(--bp-text-sm);
+    font-size: 0.9375rem;
     cursor: pointer;
     color: inherit;
     text-decoration: none;
@@ -486,7 +505,7 @@ async function handleToggleNotifications() {
   }
 
   .menu-item[aria-checked="true"] {
-    color: var(--bp-color-success);
+    color: var(--site-color-accent);
   }
 
   .menu-alert {

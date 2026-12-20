@@ -18,6 +18,53 @@ type ConsentState = {
 
 type ActionType = 'accept_all' | 'reject_all' | 'custom'
 
+// Global component without a lang prop: read the page language on mount
+const translations = {
+  en: {
+    dialog: 'Cookie consent',
+    intro: 'We use cookies to enhance your experience. Read our',
+    policy: 'Privacy Policy',
+    introEnd: 'to learn more.',
+    policyHref: '/privacy-policy',
+    customize: 'Customize',
+    rejectAll: 'Reject all',
+    acceptAll: 'Accept all',
+    preferences: 'Cookie preferences',
+    necessary: 'Necessary',
+    necessaryDesc: 'Required for the website to function. Cannot be disabled.',
+    analytics: 'Analytics',
+    analyticsDesc: 'Help us understand how visitors interact with the website.',
+    marketing: 'Marketing',
+    marketingDesc: 'Used to deliver personalized ads and track campaigns.',
+    back: 'Back',
+    save: 'Save preferences',
+  },
+  es: {
+    dialog: 'Consentimiento de cookies',
+    intro: 'Usamos cookies para mejorar tu experiencia. Lee nuestra',
+    policy: 'Política de privacidad',
+    introEnd: 'para saber más.',
+    policyHref: '/es/politica-de-privacidad',
+    customize: 'Personalizar',
+    rejectAll: 'Rechazar todas',
+    acceptAll: 'Aceptar todas',
+    preferences: 'Preferencias de cookies',
+    necessary: 'Necesarias',
+    necessaryDesc:
+      'Imprescindibles para que el sitio funcione. No se pueden desactivar.',
+    analytics: 'Analítica',
+    analyticsDesc: 'Nos ayudan a entender cómo se usa el sitio.',
+    marketing: 'Marketing',
+    marketingDesc:
+      'Se usan para mostrar anuncios personalizados y medir campañas.',
+    back: 'Volver',
+    save: 'Guardar preferencias',
+  },
+}
+
+let lang = $state<'en' | 'es'>('en')
+const t = $derived(translations[lang])
+
 let showBanner = $state(false)
 let showSettings = $state(false)
 let consent = $state<ConsentState>({
@@ -64,6 +111,7 @@ async function recordConsentToServer(
 }
 
 onMount(() => {
+  lang = document.documentElement.lang === 'es' ? 'es' : 'en'
   const stored = localStorage.getItem(CONSENT_KEY)
   if (stored) {
     try {
@@ -158,63 +206,63 @@ declare global {
 
 {#if !showBanner}
   <button type="button" class="manage-btn" onclick={() => { showBanner = true; showSettings = false }}>
-    <span aria-hidden="true">🍪</span> Cookies
+    Cookies
   </button>
 {/if}
 
 {#if showBanner}
-  <div class="cookie-banner" role="dialog" aria-label="Cookie consent">
+  <div class="cookie-banner" role="dialog" aria-label={t.dialog}>
     {#if !showSettings}
       <div class="banner-content">
         <p>
-          We use cookies to enhance your experience. Read our <a href="/privacy-policy" class="policy-link">Privacy Policy</a> to learn more.
+          {t.intro} <a href={t.policyHref} class="policy-link">{t.policy}</a> {t.introEnd}
         </p>
         <div class="banner-actions">
           <button type="button" class="btn-link" onclick={() => showSettings = true}>
-            Customize
+            {t.customize}
           </button>
           <button type="button" class="bp-btn bp-btn--secondary bp-btn--sm" onclick={rejectAll}>
-            Reject All
+            {t.rejectAll}
           </button>
           <button type="button" class="bp-btn bp-btn--sm" onclick={acceptAll}>
-            Accept All
+            {t.acceptAll}
           </button>
         </div>
       </div>
     {:else}
       <div class="settings-content">
-        <h3>Cookie Preferences</h3>
+        <h3>{t.preferences}</h3>
 
         <div class="cookie-option">
           <label class="bp-checkbox">
             <input class="bp-checkbox__input" type="checkbox" checked disabled />
-            <span class="option-title">Necessary</span>
+            <span class="option-title">{t.necessary}</span>
           </label>
-          <p class="option-desc">Required for the website to function. Cannot be disabled.</p>
+          <p class="option-desc">{t.necessaryDesc}</p>
         </div>
 
         <div class="cookie-option">
           <label class="bp-checkbox">
             <input class="bp-checkbox__input" type="checkbox" bind:checked={consent.analytics} />
-            <span class="option-title">Analytics</span>
+            <span class="option-title">{t.analytics}</span>
           </label>
-          <p class="option-desc">Help us understand how visitors interact with the website.</p>
+          <p class="option-desc">{t.analyticsDesc}</p>
         </div>
 
         <div class="cookie-option">
           <label class="bp-checkbox">
             <input class="bp-checkbox__input" type="checkbox" bind:checked={consent.marketing} />
-            <span class="option-title">Marketing</span>
+            <span class="option-title">{t.marketing}</span>
           </label>
-          <p class="option-desc">Used to deliver personalized ads and track campaigns.</p>
+          <p class="option-desc">{t.marketingDesc}</p>
         </div>
 
         <div class="settings-actions">
           <button type="button" class="btn-link" onclick={() => showSettings = false}>
-            Back
+            {t.back}
           </button>
           <button type="button" class="bp-btn bp-btn--sm" onclick={saveCustom}>
-            Save Preferences
+            {t.save}
           </button>
         </div>
       </div>
@@ -223,19 +271,21 @@ declare global {
 {/if}
 
 <style>
+  /* Solid surface with a 1px border; no shadow */
   .cookie-banner {
+    --btn-padding: calc((44px - 1em) / 2) var(--bp-space-4);
+
     position: fixed;
     bottom: var(--bp-space-6);
     right: var(--bp-space-6);
-    width: min(360px, calc(100vw - 2rem));
+    width: min(380px, calc(100vw - 2rem));
     background: var(--bp-color-bg-elevated);
     color: var(--bp-color-text);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
+    border: 1px solid var(--site-color-border-strong);
+    border-radius: var(--bp-radius-md);
     padding: var(--bp-space-4) var(--bp-space-5);
-    font-size: var(--bp-text-xs);
+    font-size: 0.875rem;
     z-index: 9998;
-    box-shadow: var(--bp-shadow-xl);
   }
 
   .banner-content,
@@ -248,7 +298,7 @@ declare global {
   .banner-content p {
     margin: 0;
     font-size: inherit;
-    line-height: var(--bp-leading-normal);
+    line-height: 1.55;
     color: var(--bp-color-text-muted);
   }
 
@@ -256,6 +306,7 @@ declare global {
     font-size: inherit;
     color: var(--site-color-accent);
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .banner-actions,
@@ -269,37 +320,38 @@ declare global {
 
   .settings-content h3 {
     margin: 0;
-    font-size: var(--bp-text-sm);
+    font-size: 1.25rem;
     color: var(--bp-color-text);
   }
 
+  /* Options separated by hairlines */
   .cookie-option {
-    margin-bottom: var(--bp-space-2);
-    padding: var(--bp-space-3);
-    background: var(--bp-color-bg-subtle);
-    border-radius: var(--bp-radius-md);
+    padding-block: var(--bp-space-3);
+    border-top: 1px solid var(--bp-color-border);
   }
 
   .option-title {
     font-weight: var(--bp-font-weight-medium);
-    font-size: var(--bp-text-sm);
+    font-size: 0.875rem;
   }
 
   .option-desc {
     margin: var(--bp-space-1) 0 0 var(--bp-space-6);
-    font-size: inherit;
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
   }
 
   .btn-link {
-    padding: var(--bp-space-1) var(--bp-space-2);
+    min-height: 44px;
+    padding: 0 var(--bp-space-2);
     background: none;
     border: none;
     color: var(--bp-color-text-muted);
     cursor: pointer;
-    font-size: var(--bp-text-sm);
+    font-size: 0.875rem;
     text-decoration: underline;
-    border-radius: var(--bp-radius-sm);
+    text-underline-offset: 3px;
+    border-radius: var(--bp-radius-md);
   }
 
   .btn-link:hover {
@@ -316,21 +368,21 @@ declare global {
     position: fixed;
     bottom: var(--bp-space-4);
     right: var(--bp-space-4);
+    min-height: 44px;
     background: var(--bp-color-bg-elevated);
     color: var(--bp-color-text-muted);
     border: 1px solid var(--bp-color-border);
     border-radius: var(--bp-radius-md);
-    padding: var(--bp-space-1) var(--bp-space-3);
-    font-size: var(--bp-text-xs);
+    padding: 0 var(--bp-space-3);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     cursor: pointer;
     z-index: 9997;
-    opacity: 0.7;
-    transition: opacity var(--bp-duration-fast) var(--bp-ease);
+    transition: color var(--bp-duration-fast) var(--bp-ease);
   }
 
-  .manage-btn:hover,
-  .manage-btn:focus-visible {
-    opacity: 1;
+  .manage-btn:hover {
+    color: var(--bp-color-text);
   }
 
   @media (width < 48rem) {

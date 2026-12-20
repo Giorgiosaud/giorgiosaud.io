@@ -1,0 +1,171 @@
+---
+/**
+ * Team member profile: midnight hero (breadcrumb, name, headline, links),
+ * profile rows from MDX, and the member's latest notes.
+ */
+import type { CollectionEntry } from 'astro:content'
+import { render } from 'astro:content'
+import PageHero from '@components/PageHero.astro'
+import ProfileSection from '@components/profile/ProfileSection.astro'
+import { getPublishedNotes } from '@helpers/collections'
+import { formatNoteDate, noteHref } from '@helpers/notes'
+import { getLang, useTranslatedPath } from '@i18n/utils'
+import '@be-partner-labs/ds/components/button'
+
+interface Props {
+  member: CollectionEntry<'team' | 'equipo'>
+}
+
+const { member } = Astro.props
+const lang = getLang(Astro.currentLocale)
+const es = lang === 'es'
+const { translatePath } = useTranslatedPath(lang)
+const { Content } = await render(member)
+
+const name = member.data.fullName ?? member.data.name
+const links = member.data.links ?? []
+const firstName = member.data.alias.split(' ')[0]
+const notes = (await getPublishedNotes(lang))
+  .filter(note => note.data.author.id === member.id)
+  .slice(0, 3)
+---
+
+<PageHero
+  title={name}
+  breadcrumb={[{ label: es ? 'equipo' : 'team' }, { label: member.id }]}
+>
+  {member.data.headline && <p class="headline">{member.data.headline}</p>}
+  {links.length > 0 && (
+    <div class="links">
+      {links.map((link, i) => (
+        <a
+          class:list={['bp-btn bp-btn--lg', i > 0 && 'bp-btn--secondary on-dark']}
+          href={link.href}
+          rel="me noopener"
+          target="_blank"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  )}
+</PageHero>
+
+<div class="profile">
+  <Content />
+
+  {notes.length > 0 && (
+    <ProfileSection title={es ? `Notas de ${firstName}` : `Notes by ${firstName}`} id="member-notes">
+      <div class="notes">
+        {notes.map(note => (
+          <a class="note" href={noteHref(note, lang)}>
+            <span class="meta">
+              <time datetime={note.data.publishDate.toISOString()}>{formatNoteDate(note.data.publishDate, lang)}</time>
+              {' · '}/{note.data.selfHealing}
+            </span>
+            <h3>{note.data.title}</h3>
+            {note.data.description && <p class="excerpt">{note.data.description}</p>}
+          </a>
+        ))}
+      </div>
+      <a class="all" href={translatePath('notebook', lang)}>{es ? 'Todas las notas →' : 'All notes →'}</a>
+    </ProfileSection>
+  )}
+</div>
+
+<style>
+  .headline {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--site-color-on-dark);
+    padding: 0;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bp-space-3);
+  }
+
+  /* Secondary button on the midnight band: Level 2 tokens only (DS rule E1) */
+  .on-dark {
+    --btn-background: transparent;
+    --btn-color: var(--site-color-on-dark);
+    --btn-border: 1px solid var(--site-color-line-on-dark-strong);
+  }
+
+  .on-dark:hover {
+    --btn-background: var(--site-color-line-on-dark);
+  }
+
+  .profile {
+    padding-block: var(--bp-space-6) 5.5rem;
+  }
+
+  .notes {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--bp-color-border);
+  }
+
+  .note {
+    --site-prose-padding-block: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+    padding-block: var(--bp-space-5);
+    border-bottom: 1px solid var(--bp-color-border);
+    color: var(--bp-color-text);
+    text-decoration: none;
+
+    &:hover h3 {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--bp-focus-ring);
+    }
+  }
+
+  .meta {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
+  }
+
+  .note h3 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    padding: 0;
+  }
+
+  .notes .excerpt {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--bp-color-text-muted);
+    padding: 0;
+  }
+
+  .all {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--site-color-accent);
+    font-weight: var(--bp-font-weight-medium);
+    font-size: 0.9375rem;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--bp-focus-ring);
+    }
+  }
+</style>

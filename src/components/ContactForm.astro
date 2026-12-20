@@ -176,37 +176,18 @@ const initialError = errorCode
     gap: var(--bp-space-4);
   }
 
+  /* One column, labels above fields (Midnight & Brass contact layout) */
   .contact-form {
-    display: grid;
-    gap: var(--bp-space-5);
-    grid-template-areas:
-      'name'
-      'email'
-      'message'
-      'turnstile'
-      'submit';
-
-    @container contact-card (inline-size >= 40rem) {
-      grid-template-columns: 1fr 1fr;
-      grid-template-areas:
-        'name email'
-        'message message'
-        'turnstile turnstile'
-        'submit submit';
-    }
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-6);
   }
 
-  .field-name {
-    grid-area: name;
-  }
-  .field-email {
-    grid-area: email;
-  }
-  .field-message {
-    grid-area: message;
-  }
-  .field-turnstile {
-    grid-area: turnstile;
+  /* DS input on a white surface with the strong hairline: Level 2 tokens only */
+  .contact-form {
+    --input-background: var(--bp-color-bg-elevated);
+    --input-border: 1px solid var(--site-color-border-strong);
+    --input-border-radius: var(--bp-radius-md);
   }
 
   /* DS textarea sizes to content (min 6rem); the message field starts taller.
@@ -222,8 +203,8 @@ const initialError = errorCode
   }
 
   .submit {
-    grid-area: submit;
-    justify-self: start;
+    align-self: flex-start;
+    min-height: 48px;
   }
 
   .hp {

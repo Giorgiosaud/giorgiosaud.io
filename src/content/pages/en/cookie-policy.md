@@ -2,9 +2,8 @@
 title: "Cookie Policy"
 description: "Detailed information about which cookies giorgiosaud.io uses, why, and how to control them."
 pathToTranslate: cookies
+heading: "Cookie policy"
 ---
-
-# Cookie Policy
 
 **Last updated: April 2026**
 
@@ -55,7 +54,7 @@ Google Analytics (GA4) may set cookies from the `google-analytics.com` domain. T
 
 ## How to Control Cookies
 
-**On this Site:** Use the **🍪 Cookies** button at the bottom of the page to review or change your consent at any time.
+**On this Site:** Use the **Cookies** button at the bottom of the page to review or change your consent at any time.
 
 **In your browser:** You can block or delete cookies through your browser settings:
 - [Chrome](https://support.google.com/chrome/answer/95647)

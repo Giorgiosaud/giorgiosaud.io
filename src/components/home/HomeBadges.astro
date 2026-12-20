@@ -1,0 +1,74 @@
+---
+import SectionHeader from '@components/SectionHeader.astro'
+import { getBadges } from '@helpers/collections'
+import { getLang, useTranslatedPath, useTranslations } from '@i18n/utils'
+
+const lang = getLang(Astro.currentLocale)
+const t = useTranslations(lang)
+const { translatePath } = useTranslatedPath(lang)
+const badges = await getBadges(lang)
+const shown = badges.slice(0, 3)
+const fmt = (d: Date) =>
+  d.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  })
+---
+
+<section class="badges" aria-labelledby="badges-title">
+  <SectionHeader
+    id="badges-title"
+    title={t('badges.title')}
+    linkLabel={lang === 'es' ? `Las ${badges.length} insignias →` : `All ${badges.length} badges →`}
+    linkHref={translatePath('badges', lang)}
+  />
+  <ul>
+    {shown.map(badge => (
+      <li>
+        <span class="issuer">{badge.data.poweredBy}</span>
+        <span class="title">{badge.data.title}</span>
+        <time datetime={badge.data.date.toISOString()}>{fmt(badge.data.date)}</time>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .badges {
+    padding-block: var(--bp-space-8) var(--bp-space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+    gap: var(--bp-space-4) var(--bp-space-6);
+    align-items: baseline;
+    padding-block: var(--bp-space-4);
+    border-bottom: 1px solid var(--bp-color-border);
+
+    @media (width < 40rem) {
+      grid-template-columns: 1fr;
+      gap: var(--bp-space-1);
+    }
+  }
+
+  .issuer,
+  time {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
+  }
+
+  .title {
+    font-size: 1.0625rem;
+  }
+</style>

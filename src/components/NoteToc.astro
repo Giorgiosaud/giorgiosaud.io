@@ -1,0 +1,112 @@
+---
+/**
+ * "On this page" list of the note's h2 headings. The active section is marked
+ * with aria-current="location" while reading (no class-based state).
+ */
+import type { SupportedLanguages } from '@i18n/utils'
+import type { MarkdownHeading } from 'astro'
+
+interface Props {
+  headings: MarkdownHeading[]
+  lang: SupportedLanguages
+}
+
+const { headings, lang } = Astro.props
+const items = headings.filter(h => h.depth === 2 && h.slug)
+const label = lang === 'es' ? 'En esta página' : 'On this page'
+---
+
+{items.length > 1 && (
+  <nav class="note-toc" aria-labelledby="note-toc-title">
+    <p id="note-toc-title" class="title">{label}</p>
+    <ul>
+      {items.map(h => (
+        <li>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<script>
+  const toc = document.querySelector<HTMLElement>('.note-toc')
+  if (toc) {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
+    const byId = new Map(links.map(link => [decodeURIComponent(link.hash.slice(1)), link]))
+    const targets = [...byId.keys()]
+      .map(id => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+
+    const setCurrent = (id: string) => {
+      for (const [key, link] of byId) {
+        if (key === id) link.setAttribute('aria-current', 'location')
+        else link.removeAttribute('aria-current')
+      }
+    }
+
+    if (targets.length > 0 && 'IntersectionObserver' in window) {
+      const visible = new Set<string>()
+      const observer = new IntersectionObserver(
+        entries => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) visible.add(entry.target.id)
+            else visible.delete(entry.target.id)
+          }
+          // The first heading still in the reading band wins; keep the last one otherwise
+          const first = targets.find(t => visible.has(t.id))
+          if (first) setCurrent(first.id)
+        },
+        { rootMargin: '0px 0px -60% 0px' },
+      )
+      for (const target of targets) observer.observe(target)
+    }
+  }
+</script>
+
+<style>
+  .note-toc {
+    border-left: 1px solid var(--bp-color-border);
+  }
+
+  .title {
+    font-size: 0.875rem;
+    font-weight: var(--bp-font-weight-semibold);
+    padding: 0 0 var(--bp-space-2) var(--bp-space-4);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+  }
+
+  a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: var(--bp-space-1) 0 var(--bp-space-1) var(--bp-space-4);
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--bp-color-text-muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--bp-color-text);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--bp-focus-ring);
+    }
+
+    &[aria-current] {
+      border-left-color: var(--site-color-accent);
+      color: var(--site-color-accent);
+      font-weight: var(--bp-font-weight-semibold);
+    }
+  }
+</style>

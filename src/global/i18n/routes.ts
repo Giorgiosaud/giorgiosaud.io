@@ -35,6 +35,10 @@ export const routes = {
     es: 'panel',
     en: 'dashboard',
   },
+  badges: {
+    es: 'insignias',
+    en: 'badges',
+  },
   privacy: {
     es: 'politica-de-privacidad',
     en: 'privacy-policy',

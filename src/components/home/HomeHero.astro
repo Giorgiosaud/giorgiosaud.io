@@ -1,0 +1,151 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { formatNoteDate, noteHref } from '@helpers/notes'
+import { getLang, useTranslatedPath, useTranslations } from '@i18n/utils'
+import '@be-partner-labs/ds/components/button'
+
+interface Props {
+  recent: CollectionEntry<'notes' | 'notas'>[]
+}
+
+const { recent } = Astro.props
+const lang = getLang(Astro.currentLocale)
+const t = useTranslations(lang)
+const { translatePath } = useTranslatedPath(lang)
+---
+
+<section class="home-hero full-width" aria-labelledby="home-title">
+  <div class="inner">
+    <h1 id="home-title">{t('hero.title')}</h1>
+    <div class="split">
+      <div class="intro">
+        <p class="lede">{t('hero.description')}</p>
+        <div class="actions">
+          <a class="bp-btn bp-btn--lg" href={translatePath('notebook', lang)}>{t('hero.notebook')}</a>
+          <a class="bp-btn bp-btn--lg bp-btn--secondary on-dark" href="https://github.com/giorgiosaud" rel="noopener" target="_blank">{t('hero.githubProfileButton')}</a>
+        </div>
+      </div>
+      <div class="recent">
+        <h2>{t('notes.starred.title')}</h2>
+        <ul>
+          {recent.map(note => (
+            <li>
+              <a href={noteHref(note, lang)}>
+                <time datetime={note.data.publishDate.toISOString()}>{formatNoteDate(note.data.publishDate, lang)}</time>
+                <span>{note.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-hero {
+    background: var(--site-color-ground-dark);
+    color: var(--site-color-on-dark);
+    padding-block: var(--bp-space-12) var(--bp-space-16);
+  }
+
+  /* .full-width keeps its children on the content column (DS grid) */
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-12);
+  }
+
+  h1 {
+    color: var(--site-color-on-dark);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 13ch;
+  }
+
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bp-space-12);
+    padding-top: var(--bp-space-8);
+    border-top: 1px solid var(--site-color-line-on-dark);
+  }
+
+  .intro {
+    flex: 1 1 26rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-6);
+  }
+
+  .lede {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--site-color-on-dark-muted);
+    max-width: 40rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bp-space-3);
+  }
+
+  /* Secondary button on the midnight band: Level 2 tokens only (DS rule E1) */
+  .on-dark {
+    --btn-background: transparent;
+    --btn-color: var(--site-color-on-dark);
+    --btn-border: 1px solid var(--site-color-line-on-dark-strong);
+  }
+
+  .on-dark:hover {
+    --btn-background: var(--site-color-line-on-dark);
+  }
+
+  .recent {
+    flex: 1 1 28rem;
+    min-width: 0;
+
+    h2 {
+      font-family: var(--bp-font-sans);
+      font-size: 0.9375rem;
+      font-weight: var(--bp-font-weight-semibold);
+      line-height: 1.4;
+      color: var(--site-color-on-dark-muted);
+      padding-bottom: var(--bp-space-3);
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+    }
+
+    a {
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: var(--bp-space-4);
+      padding-block: var(--bp-space-4);
+      border-top: 1px solid var(--site-color-line-on-dark);
+      color: var(--site-color-on-dark);
+      font-size: 1rem;
+      line-height: 1.45;
+
+      &:hover span {
+        text-decoration: underline;
+      }
+
+      &:focus-visible {
+        outline: none;
+        box-shadow: var(--bp-focus-ring);
+      }
+    }
+
+    time {
+      font-family: var(--bp-font-mono);
+      font-size: 0.8125rem;
+      color: var(--site-color-accent-on-dark);
+    }
+  }
+</style>

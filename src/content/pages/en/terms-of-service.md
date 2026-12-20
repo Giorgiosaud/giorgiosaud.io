@@ -2,9 +2,8 @@
 title: "Terms of Service"
 description: "Terms and conditions for using giorgiosaud.io, including acceptable use, disclaimers, and limitation of liability."
 pathToTranslate: terms
+heading: "Terms of service"
 ---
-
-# Terms of Service
 
 **Last updated: April 2026**
 

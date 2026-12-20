@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import Note from '@components/Note.astro'
+import SectionHeader from '@components/SectionHeader.astro'
+import { noteCollectionSlugs, noteHref } from '@helpers/notes'
 import type { SupportedLanguages } from '@i18n/utils'
 
 interface Props {
@@ -11,18 +12,25 @@ interface Props {
 
 const { notes, lang, sourceNoteId = '' } = Astro.props
 
-const heading = lang === 'es' ? 'Artículos Relacionados' : 'Related Posts'
+const heading = lang === 'es' ? 'Notas relacionadas' : 'Related notes'
 ---
 
 {notes.length > 0 && (
-  <section class="related-notes" aria-label={heading} data-source-note-id={sourceNoteId} data-lang={lang}>
-    <h2>{heading}</h2>
-    <ul class="related-grid">
-      {notes.slice(0, 4).map(note => (
-        <li>
-          <Note note={note} context="related" />
-        </li>
-      ))}
+  <section class="related-notes" aria-labelledby="related-notes-title" data-source-note-id={sourceNoteId} data-lang={lang}>
+    <SectionHeader title={heading} id="related-notes-title" />
+    <ul class="related-list">
+      {notes.slice(0, 3).map(note => {
+        const collections = noteCollectionSlugs(note)
+        return (
+          <li>
+            <a href={noteHref(note, lang)}>
+              {note.data.selfHealing && <span class="code">/{note.data.selfHealing}</span>}
+              <span class="title">{note.data.title}</span>
+              {collections.length > 0 && <span class="tags">{collections.join(' · ')}</span>}
+            </a>
+          </li>
+        )
+      })}
     </ul>
   </section>
 )}
@@ -44,21 +52,59 @@ const heading = lang === 'es' ? 'Artículos Relacionados' : 'Related Posts'
 
 <style>
   .related-notes {
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--bp-color-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+    padding-block: var(--bp-space-12) var(--bp-space-24);
   }
 
-  h2 {
-    margin-bottom: 1.25rem;
-  }
-
-  .related-grid {
+  .related-list {
     list-style: none;
-    padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    column-gap: var(--bp-space-8);
+  }
+
+  a {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+    padding-block: var(--bp-space-5);
+    border-bottom: 1px solid var(--bp-color-border);
+    color: var(--bp-color-text);
+    text-decoration: none;
+
+    &:hover .title {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--bp-focus-ring);
+    }
+  }
+
+  .code,
+  .tags {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .code {
+    color: var(--site-color-accent);
+  }
+
+  .tags {
+    color: var(--bp-color-text-muted);
+  }
+
+  .title {
+    font-family: var(--site-font-display);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    text-wrap: balance;
   }
 </style>

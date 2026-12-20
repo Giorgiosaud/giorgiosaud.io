@@ -1,18 +1,18 @@
 {
   "starred": {
-    "title": "🌟 Starred Notes",
+    "title": "Starred notes",
     "carousel": {
       "title": "Starred Notes Carousel"
     }
   },
   "latest": {
-    "title": "🗓️ Latest Notes",
+    "title": "Latest notes",
     "carousel": {
       "title": "Latest Notes Carousel"
     }
   },
   "collections": {
-    "title": "🗂️ Collections"
+    "title": "Collections"
   },
-  "read-more": "read more"
+  "read-more": "Read more"
 }

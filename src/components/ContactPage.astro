@@ -1,5 +1,6 @@
 ---
 import ContactForm from '@components/ContactForm.astro'
+import PageHero from '@components/PageHero.astro'
 import { getLang, useTranslations } from '@i18n/utils'
 
 interface Props {
@@ -12,69 +13,73 @@ const lang = getLang(Astro.currentLocale)
 const t = useTranslations(lang)
 const tx = (key: string) => t(key as Parameters<typeof t>[0]) as string
 ---
-<section class="contact" aria-labelledby="contact-heading">
-  <header class="contact-intro">
-    <h1 id="contact-heading">{tx('contact.heading')}</h1>
-    <p>{tx('contact.intro')}</p>
-  </header>
+<PageHero id="contact-heading" title={tx('contact.heading')} lede={tx('contact.intro')} />
 
-  <ContactForm sent={sent} errorCode={errorCode} />
+<div class="contact">
+  <div class="form-col">
+    <ContactForm sent={sent} errorCode={errorCode} />
+  </div>
 
-  <aside class="contact-aside" aria-label={tx('contact.aside.title')}>
-    <p class="contact-aside__title">{tx('contact.aside.title')}</p>
-    <ul>
-      <li><a href="https://www.linkedin.com/in/giorgiosaud/" rel="me noopener" target="_blank">{tx('contact.aside.linkedin')}</a></li>
-      <li><a href="mailto:jorgelsaud@gmail.com">{tx('contact.aside.email')}</a></li>
-    </ul>
+  <aside class="channels" aria-labelledby="contact-channels">
+    <h2 id="contact-channels">{tx('contact.aside.title')}</h2>
+    <a href="https://www.linkedin.com/in/giorgiosaud/" rel="me noopener" target="_blank">
+      {tx('contact.aside.linkedin')} <span aria-hidden="true">→</span>
+    </a>
+    <a href="mailto:jorgelsaud@gmail.com">
+      {tx('contact.aside.email')} <span aria-hidden="true">→</span>
+    </a>
   </aside>
-</section>
+</div>
 
 <style>
   .contact {
-    display: grid;
-    gap: var(--bp-space-8);
-    max-inline-size: 48rem;
-    margin-inline: auto;
-    padding-block: var(--bp-space-8);
-  }
-
-  .contact-intro {
-    display: grid;
-    gap: var(--bp-space-3);
-
-    h1 {
-      font-size: var(--bp-text-3xl);
-      line-height: var(--bp-leading-tight);
-    }
-
-    p {
-      max-inline-size: 60ch;
-      color: var(--bp-color-text-muted);
-    }
-  }
-
-  .contact-aside {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--bp-space-3) var(--bp-space-5);
-    padding-block-start: var(--bp-space-5);
-    border-block-start: 1px solid var(--bp-color-border);
-    font-size: var(--bp-text-sm);
+    align-items: flex-start;
+    gap: 3.5rem;
+    padding-block: 3.5rem 6rem;
+  }
 
-    ul {
-      display: flex;
-      gap: var(--bp-space-5);
+  .form-col {
+    flex: 2 1 32rem;
+    min-width: 0;
+    max-width: 42.5rem;
+  }
+
+  /* Strong top rule (text color) marks the aside as a separate block */
+  .channels {
+    flex: 1 1 17.5rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-3);
+    padding-top: var(--bp-space-5);
+    border-top: 1px solid var(--bp-color-text);
+
+    h2 {
+      font-size: 1.75rem;
+      line-height: 1.15;
+      padding: 0;
     }
 
     a {
-      /* --bp-primary is a fill color (1.85:1 as text on light bg); accent passes AA */
-      color: var(--site-color-accent);
-      text-underline-offset: 0.2em;
-    }
-  }
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      border-bottom: 1px solid var(--bp-color-border);
+      font-size: 1.0625rem;
+      color: var(--bp-color-text);
+      text-decoration: none;
 
-  .contact-aside__title {
-    color: var(--bp-color-text-muted);
+      &:hover {
+        color: var(--site-color-accent);
+      }
+
+      &:focus-visible {
+        outline: none;
+        box-shadow: var(--bp-focus-ring);
+      }
+    }
   }
 </style>

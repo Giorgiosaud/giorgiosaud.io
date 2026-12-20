@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import SectionHeader from '@components/SectionHeader.astro'
+import { formatNoteDate, noteCollectionSlugs, noteHref } from '@helpers/notes'
+import { getLang, useTranslatedPath, useTranslations } from '@i18n/utils'
+
+interface Props {
+  notes: CollectionEntry<'notes' | 'notas'>[]
+}
+
+const { notes } = Astro.props
+const lang = getLang(Astro.currentLocale)
+const t = useTranslations(lang)
+const { translatePath } = useTranslatedPath(lang)
+const [featured, ...rest] = notes
+const meta = (
+  note: CollectionEntry<'notes' | 'notas'>,
+  withCollections = false,
+) =>
+  [
+    formatNoteDate(note.data.publishDate, lang),
+    `/${note.data.selfHealing}`,
+    withCollections ? noteCollectionSlugs(note).join(', ') : '',
+  ]
+    .filter(Boolean)
+    .join(' · ')
+---
+
+<section class="latest" aria-labelledby="latest-title">
+  <SectionHeader
+    id="latest-title"
+    title={t('notes.latest.title')}
+    linkLabel={lang === 'es' ? 'Todas las notas →' : 'All notes →'}
+    linkHref={translatePath('notebook', lang)}
+  />
+  <div class="layout">
+    {featured && (
+      <a class="featured" href={noteHref(featured, lang)}>
+        {featured.data.cover && (
+          <Image src={featured.data.cover} alt={featured.data.coverAlt ?? ''} width={760} height={428} loading="eager" />
+        )}
+        <span class="meta">{meta(featured, true)}</span>
+        <h3>{featured.data.title}</h3>
+        {featured.data.description && <p>{featured.data.description}</p>}
+      </a>
+    )}
+    <ul class="rows">
+      {rest.map(note => (
+        <li>
+          <a href={noteHref(note, lang)}>
+            <span class="meta">{meta(note)}</span>
+            <h3>{note.data.title}</h3>
+            {note.data.description && <p>{note.data.description}</p>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .latest {
+    padding-block: var(--bp-space-16) var(--bp-space-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-8);
+  }
+
+  .layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bp-space-12);
+  }
+
+  .featured {
+    flex: 3 1 35rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-4);
+    color: inherit;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    h3 {
+      font-size: clamp(1.625rem, 3vw, 1.875rem);
+      line-height: 1.12;
+    }
+
+    p {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--bp-color-text-muted);
+    }
+  }
+
+  .rows {
+    flex: 2 1 21rem;
+    min-width: 0;
+    list-style: none;
+    margin: 0;
+    border-top: 1px solid var(--bp-color-border);
+
+    a {
+      display: flex;
+      flex-direction: column;
+      gap: var(--bp-space-2);
+      padding-block: var(--bp-space-5);
+      border-bottom: 1px solid var(--bp-color-border);
+      color: inherit;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--bp-color-text-muted);
+    }
+  }
+
+  a:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  a:focus-visible {
+    outline: none;
+    box-shadow: var(--bp-focus-ring);
+  }
+
+  .meta {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
+  }
+</style>

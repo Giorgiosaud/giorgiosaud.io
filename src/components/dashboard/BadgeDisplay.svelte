@@ -23,8 +23,8 @@ const translations = {
     earnedOn: 'Earned on',
   },
   es: {
-    noBadges: 'Aun no has ganado insignias.',
-    earnedOn: 'Ganado el',
+    noBadges: 'Aún no has ganado insignias.',
+    earnedOn: 'Obtenida el',
   },
 }
 
@@ -66,11 +66,10 @@ onMount(() => {
   {:else if badges.length === 0}
     <p class="no-badges">{t.noBadges}</p>
   {:else}
-    <div class="badge-grid">
+    <ul class="badge-list">
       {#each badges as badge (badge.id)}
-        <!-- Per-badge color comes from data, so it can only be passed inline -->
-        <div class="badge-item" style="--site-badge-item-border-color: {badge.color}">
-          <div class="badge-icon" aria-hidden="true">{badge.icon}</div>
+        <li class="badge-item">
+          <span class="badge-mark" aria-hidden="true"></span>
           <div class="badge-info">
             <span class="badge-name">{badge.name}</span>
             <span class="badge-description">{badge.description}</span>
@@ -78,9 +77,9 @@ onMount(() => {
               >{t.earnedOn} {formatDate(badge.earnedAt)}</span
             >
           </div>
-        </div>
+        </li>
       {/each}
-    </div>
+    </ul>
   {/if}
 </div>
 
@@ -90,75 +89,65 @@ onMount(() => {
   }
 
   .no-badges {
-    text-align: center;
+    margin: 0;
+    padding-block: var(--bp-space-4);
+    border-block: 1px solid var(--bp-color-border);
     color: var(--bp-color-text-muted);
-    padding: var(--bp-space-8);
-    background: var(--bp-color-bg-subtle);
-    border: 1px dashed var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
   }
 
-  .badge-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--bp-space-4);
+  /* Badge rows separated by hairlines; the mark is a square outline */
+  .badge-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--bp-color-border);
   }
 
   .badge-item {
-    --_border-color: var(--site-badge-item-border-color, var(--site-color-accent));
-
     display: flex;
     align-items: center;
     gap: var(--bp-space-4);
-    padding: var(--bp-space-4);
-    background: var(--bp-color-bg-elevated);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
-    border-left: 4px solid var(--_border-color);
+    padding-block: var(--bp-space-4);
+    border-bottom: 1px solid var(--bp-color-border);
   }
 
-  .badge-icon {
-    font-size: var(--bp-text-3xl);
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bp-color-bg-subtle);
-    border-radius: var(--bp-radius-full);
-    flex-shrink: 0;
+  .badge-mark {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border: 1px solid var(--site-color-border-strong);
   }
 
   .badge-info {
     display: flex;
     flex-direction: column;
-    gap: var(--bp-space-1);
+    gap: 2px;
     min-width: 0;
   }
 
   .badge-name {
     font-weight: var(--bp-font-weight-semibold);
-    font-size: var(--bp-text-base);
   }
 
   .badge-description {
-    font-size: var(--bp-text-sm);
+    font-size: 0.875rem;
     color: var(--bp-color-text-muted);
   }
 
   .badge-earned {
-    font-size: var(--bp-text-xs);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
   }
 
   .loading {
     display: flex;
-    gap: var(--bp-space-4);
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: var(--bp-space-2);
   }
 
   .skeleton-badge {
-    width: 280px;
-    height: 80px;
+    width: 100%;
+    height: 72px;
   }
 </style>

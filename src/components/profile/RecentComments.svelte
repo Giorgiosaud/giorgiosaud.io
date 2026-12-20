@@ -15,9 +15,11 @@ interface Props {
 const translations = {
   en: {
     on: 'on',
+    viewNote: 'View note',
   },
   es: {
     on: 'en',
+    viewNote: 'Ver nota',
   },
 }
 
@@ -40,11 +42,10 @@ function formatDate(dateStr: string): string {
     <li class="comment-item">
       <p class="comment-content">{comment.content}</p>
       <div class="comment-meta">
-        <span class="comment-date">{formatDate(comment.createdAt)}</span>
+        <time datetime={comment.createdAt}>{formatDate(comment.createdAt)}</time>
         {#if comment.note}
-          <span class="comment-note">
-            {t.on} <a href={comment.note.url}>{comment.note.title}</a>
-          </span>
+          <span>{t.on} {comment.note.title}</span>
+          <a href={comment.note.url}>{t.viewNote} <span aria-hidden="true">→</span></a>
         {/if}
       </div>
     </li>
@@ -58,34 +59,48 @@ function formatDate(dateStr: string): string {
     padding: 0;
   }
 
+  /* Rows separated by hairlines, no cards */
   .comment-item {
-    padding: var(--bp-space-4);
-    background: var(--bp-color-bg-elevated);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
-    margin-bottom: var(--bp-space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+    padding-block: var(--bp-space-5);
+    border-bottom: 1px solid var(--bp-color-border);
   }
 
   .comment-content {
-    margin: 0 0 var(--bp-space-3);
-    line-height: var(--bp-leading-normal);
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
     color: var(--bp-color-text);
+    overflow-wrap: anywhere;
   }
 
   .comment-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--bp-space-2);
-    font-size: var(--bp-text-sm);
+    align-items: center;
+    gap: var(--bp-space-2) var(--bp-space-4);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
   }
 
-  .comment-note a {
+  .comment-meta a {
     color: var(--site-color-accent);
     text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
-  .comment-note a:hover {
+  .comment-meta a:hover {
     text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .comment-meta a:focus-visible {
+    outline: none;
+    box-shadow: var(--bp-focus-ring);
   }
 </style>

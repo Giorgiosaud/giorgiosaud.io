@@ -33,33 +33,33 @@ interface SocialProviders {
 
 const translations = {
   en: {
-    signIn: 'Sign In',
-    signUp: 'Sign Up',
-    loading: 'Loading...',
+    signIn: 'Sign in',
+    signUp: 'Sign up',
+    loading: 'Loading…',
     email: 'Email',
     password: 'Password',
     name: 'Name',
-    loginButton: 'Log In',
-    signUpButton: 'Create Account',
+    loginButton: 'Log in',
+    signUpButton: 'Create account',
     orContinueWith: 'or continue with',
-    usePasskey: 'Use Passkey',
+    usePasskey: 'Use passkey',
     noAccount: "Don't have an account?",
     haveAccount: 'Already have an account?',
     back: 'Back',
   },
   es: {
-    signIn: 'Iniciar sesion',
+    signIn: 'Iniciar sesión',
     signUp: 'Registrarse',
-    loading: 'Cargando...',
-    email: 'Correo electronico',
-    password: 'Contrasena',
+    loading: 'Cargando…',
+    email: 'Correo electrónico',
+    password: 'Contraseña',
     name: 'Nombre',
     loginButton: 'Entrar',
-    signUpButton: 'Crear Cuenta',
-    orContinueWith: 'o continuar con',
-    usePasskey: 'Usar Passkey',
-    noAccount: 'No tienes cuenta?',
-    haveAccount: 'Ya tienes cuenta?',
+    signUpButton: 'Crear cuenta',
+    orContinueWith: 'o continúa con',
+    usePasskey: 'Usar passkey',
+    noAccount: '¿No tienes cuenta?',
+    haveAccount: '¿Ya tienes cuenta?',
     back: 'Volver',
   },
 }
@@ -166,7 +166,7 @@ function goBack() {
   <div class="container" bind:this={containerRef}>
     <button
       type="button"
-      class="bp-btn bp-btn--sm"
+      class="bp-btn bp-btn--sm signin-trigger"
       onclick={() => (showMenu = !showMenu)}
       aria-expanded={showMenu}
       aria-haspopup="true"
@@ -515,18 +515,42 @@ function goBack() {
     position: relative;
   }
 
+  /* Placeholder while the session loads: muted text on the midnight header */
   .loading {
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
-    padding: var(--bp-space-2) var(--bp-space-4);
-    background: var(--bp-color-bg-subtle);
-    color: var(--bp-color-text-muted);
-    border-radius: var(--bp-radius-md);
-    font-size: var(--bp-text-sm);
+    padding: 0 var(--bp-space-2);
+    color: var(--site-color-on-dark-muted);
+    font-size: 0.875rem;
     line-height: 1;
     pointer-events: none;
   }
 
+  /*
+   * "Sign in" trigger lives in the midnight header band: secondary outline
+   * button on dark, set only through the DS Level 2 tokens (rule E1).
+   */
+  .signin-trigger {
+    --btn-background: transparent;
+    --btn-color: var(--site-color-on-dark);
+    --btn-border: 1px solid var(--site-color-line-on-dark-strong);
+    --btn-border-radius: var(--bp-radius-md);
+    --btn-padding: calc((44px - 1em) / 2 - 1px) 0.875rem;
+  }
+
+  .signin-trigger:hover,
+  .signin-trigger[aria-expanded='true'] {
+    --btn-background: var(--site-color-line-on-dark);
+  }
+
+  /* The bronze focus ring is too dark on midnight: use the brass outline */
+  .signin-trigger:focus-visible {
+    outline: 2px solid var(--site-color-accent-on-dark);
+    outline-offset: 2px;
+  }
+
+  /* Popover on the page surface: 1px border, no shadow */
   .menu {
     position: absolute;
     top: 100%;
@@ -535,9 +559,8 @@ function goBack() {
     min-width: 280px;
     background: var(--bp-color-bg-elevated);
     color: var(--bp-color-text);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-lg);
-    box-shadow: var(--bp-shadow-lg);
+    border: 1px solid var(--site-color-border-strong);
+    border-radius: var(--bp-radius-md);
     padding: var(--bp-space-2);
     z-index: 100;
   }
@@ -547,11 +570,12 @@ function goBack() {
     align-items: center;
     gap: var(--bp-space-3);
     width: 100%;
-    padding: var(--bp-space-3);
+    min-height: 44px;
+    padding: var(--bp-space-2) var(--bp-space-3);
     background: none;
     border: none;
     border-radius: var(--bp-radius-md);
-    font-size: var(--bp-text-sm);
+    font-size: 0.9375rem;
     cursor: pointer;
     color: inherit;
     text-align: left;
@@ -579,7 +603,7 @@ function goBack() {
     align-items: center;
     gap: var(--bp-space-3);
     padding: var(--bp-space-2) var(--bp-space-3);
-    font-size: var(--bp-text-xs);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
   }
 
@@ -593,6 +617,9 @@ function goBack() {
 
   /* Column flex: children (incl. the submit .bp-btn) stretch to full width */
   .form {
+    --input-border: 1px solid var(--site-color-border-strong);
+    --btn-padding: calc((44px - 1em) / 2) var(--bp-space-4);
+
     display: flex;
     flex-direction: column;
     gap: var(--bp-space-3);
@@ -604,36 +631,44 @@ function goBack() {
     align-self: flex-start;
     align-items: center;
     gap: var(--bp-space-1);
+    min-height: 44px;
     background: none;
     border: none;
     padding: 0;
-    font-size: var(--bp-text-sm);
+    font-size: 0.875rem;
     color: var(--bp-color-text-muted);
     cursor: pointer;
-    margin-bottom: var(--bp-space-2);
   }
 
   .back-button:hover {
     color: var(--site-color-accent);
   }
 
+  .back-button:focus-visible,
+  .switch-mode button:focus-visible {
+    outline: none;
+    box-shadow: var(--bp-focus-ring);
+  }
+
   .switch-mode {
-    font-size: var(--bp-text-sm);
-    text-align: center;
+    font-size: 0.875rem;
     color: var(--bp-color-text-muted);
     margin: 0;
   }
 
   .switch-mode button {
+    min-height: 44px;
     background: none;
     border: none;
     color: var(--site-color-accent);
     cursor: pointer;
     font-size: inherit;
-    padding: 0;
+    font-weight: var(--bp-font-weight-medium);
+    padding: 0 var(--bp-space-1);
   }
 
   .switch-mode button:hover {
     text-decoration: underline;
+    text-underline-offset: 4px;
   }
 </style>

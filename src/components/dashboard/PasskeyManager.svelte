@@ -1,5 +1,4 @@
 <script lang="ts">
-import '@be-partner-labs/ds/components/card'
 import '@be-partner-labs/ds/components/input'
 import '@be-partner-labs/ds/components/button'
 import '@be-partner-labs/ds/components/alert'
@@ -23,16 +22,16 @@ const translations = {
   en: {
     title: 'Passkeys',
     description: 'Manage your passkeys for secure, passwordless login.',
-    add: 'Add Passkey',
-    adding: 'Adding...',
+    add: 'Add passkey',
+    adding: 'Adding…',
     namePrompt: 'Enter a name for this passkey',
     namePlaceholder: 'e.g., MacBook Touch ID',
     noPasskeys: 'No passkeys registered yet.',
     delete: 'Delete',
-    deleting: 'Deleting...',
+    deleting: 'Deleting…',
     confirmDelete: 'Are you sure you want to delete this passkey?',
-    deviceType: 'Device Type',
-    backedUp: 'Backed Up',
+    deviceType: 'Device type',
+    backedUp: 'Backed up',
     createdAt: 'Added',
     error: 'Failed to manage passkey',
     yes: 'Yes',
@@ -40,22 +39,22 @@ const translations = {
     cancel: 'Cancel',
   },
   es: {
-    title: 'Llaves de Acceso',
+    title: 'Llaves de acceso',
     description:
-      'Administra tus llaves de acceso para inicio de sesion seguro sin contrasena.',
-    add: 'Agregar Llave',
-    adding: 'Agregando...',
+      'Administra tus llaves de acceso para iniciar sesión de forma segura y sin contraseña.',
+    add: 'Agregar llave',
+    adding: 'Agregando…',
     namePrompt: 'Ingresa un nombre para esta llave de acceso',
     namePlaceholder: 'ej., MacBook Touch ID',
     noPasskeys: 'No hay llaves de acceso registradas.',
     delete: 'Eliminar',
-    deleting: 'Eliminando...',
-    confirmDelete: 'Estas seguro de que quieres eliminar esta llave de acceso?',
-    deviceType: 'Tipo de Dispositivo',
-    backedUp: 'Respaldado',
-    createdAt: 'Agregado',
-    error: 'Error al administrar llave de acceso',
-    yes: 'Si',
+    deleting: 'Eliminando…',
+    confirmDelete: '¿Seguro que quieres eliminar esta llave de acceso?',
+    deviceType: 'Tipo de dispositivo',
+    backedUp: 'Respaldada',
+    createdAt: 'Agregada',
+    error: 'Error al administrar la llave de acceso',
+    yes: 'Sí',
     no: 'No',
     cancel: 'Cancelar',
   },
@@ -162,7 +161,7 @@ async function handleDelete(id: string) {
 }
 </script>
 
-<div class="bp-card passkey-manager">
+<section class="passkey-manager">
   <div class="header">
     <div>
       <h2>{t.title}</h2>
@@ -253,32 +252,43 @@ async function handleDelete(id: string) {
       {/each}
     </ul>
   {/if}
-</div>
+</section>
 
 <style>
+  .passkey-manager {
+    --input-border: 1px solid var(--site-color-border-strong);
+    /* 44px touch targets for the small DS buttons (Level 2 token, inherited) */
+    --btn-padding: calc((44px - 1em) / 2) var(--bp-space-4);
+
+    max-width: 42.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-6);
+  }
+
   .header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
     gap: var(--bp-space-4);
   }
 
   .header h2 {
-    font-size: var(--bp-text-xl);
+    font-size: 2rem;
+    line-height: 1.1;
     margin: 0;
   }
 
   .description {
-    font-size: var(--bp-text-sm);
+    font-size: 0.9375rem;
     color: var(--bp-color-text-muted);
     margin: var(--bp-space-2) 0 0;
   }
 
   .name-prompt {
-    background: var(--bp-color-bg-subtle);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-md);
-    padding: var(--bp-space-4);
+    padding-block: var(--bp-space-4);
+    border-block: 1px solid var(--bp-color-border);
   }
 
   .prompt-actions {
@@ -287,26 +297,28 @@ async function handleDelete(id: string) {
   }
 
   .no-passkeys {
-    text-align: center;
+    margin: 0;
+    padding-block: var(--bp-space-4);
+    border-block: 1px solid var(--bp-color-border);
     color: var(--bp-color-text-muted);
-    padding: var(--bp-space-8);
   }
 
+  /* Passkey rows separated by hairlines */
   .passkey-list {
     list-style: none;
     margin: 0;
     padding: 0;
+    border-top: 1px solid var(--bp-color-border);
   }
 
   .passkey-item {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: var(--bp-space-4);
-    padding: var(--bp-space-4);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-md);
-    margin-bottom: var(--bp-space-2);
+    padding-block: var(--bp-space-4);
+    border-bottom: 1px solid var(--bp-color-border);
   }
 
   .passkey-info {
@@ -317,19 +329,16 @@ async function handleDelete(id: string) {
   .passkey-name {
     font-weight: var(--bp-font-weight-semibold);
     display: block;
-    margin-bottom: var(--bp-space-2);
+    margin-bottom: var(--bp-space-1);
   }
 
   .passkey-details {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--bp-space-3);
-    font-size: var(--bp-text-xs);
+    gap: var(--bp-space-1) var(--bp-space-4);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
-  }
-
-  .detail-label {
-    font-weight: var(--bp-font-weight-medium);
   }
 
   /* Outline danger: secondary button recolored through its public tokens */
@@ -340,16 +349,15 @@ async function handleDelete(id: string) {
   }
 
   .delete-button:hover {
-    --btn-background: var(--bp-color-error-surface);
-    --btn-color: #fff;
+    --btn-background: color-mix(in srgb, var(--bp-color-error) 10%, transparent);
   }
 
   .loading {
-    padding: var(--bp-space-4) 0;
+    padding-block: var(--bp-space-4);
   }
 
   .skeleton-item {
-    height: 80px;
+    height: 72px;
     margin-bottom: var(--bp-space-2);
   }
 </style>

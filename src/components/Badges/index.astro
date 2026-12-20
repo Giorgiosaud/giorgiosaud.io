@@ -1,117 +1,215 @@
 ---
-import { getCollection } from 'astro:content'
-import MinimalBadge from './MinimalBadge.astro'
-import '@be-partner-labs/ds/components/badge'
+/**
+ * Badges page body: midnight hero with per-issuer counts, then one hairline
+ * list per issuer (title · category · date · verify link). Event and activity
+ * recognitions go in a separate "Participation" group at the end.
+ */
+import type { CollectionEntry } from 'astro:content'
+import PageHero from '@components/PageHero.astro'
+import SectionHeader from '@components/SectionHeader.astro'
+import { getBadges } from '@helpers/collections'
+import { formatNoteDate } from '@helpers/notes'
+import { getLang } from '@i18n/utils'
 
-const badges = (await getCollection('badges')).sort(
-  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
-)
-interface Props {
-  title: string
-  readMore: string
+type Badge = CollectionEntry<'badges' | 'insignias'>
+
+const lang = getLang(Astro.currentLocale)
+const es = lang === 'es'
+const badges = await getBadges(lang)
+
+const ISSUERS: Record<string, string> = {
+  Anthropic: 'Anthropic',
+  Webdev: 'Google for Developers',
+  AWS: 'AWS',
 }
-const { title, readMore } = Astro.props as Props
+const ISSUER_ORDER = Object.values(ISSUERS)
+const order = (title: string) => {
+  const i = ISSUER_ORDER.indexOf(title)
+  return i === -1 ? ISSUER_ORDER.length : i
+}
+const PARTICIPATION = es ? 'Participación' : 'Participation'
+
+/** Google Developer Profile events and recognitions are not courses */
+const isParticipation = (b: Badge) =>
+  /\/badges\/(events|recognitions)\//.test(b.data.imgSrc)
+
+const groups = new Map<string, Badge[]>()
+for (const badge of badges) {
+  const key = isParticipation(badge)
+    ? PARTICIPATION
+    : (ISSUERS[badge.data.poweredBy] ?? badge.data.poweredBy)
+  groups.set(key, [
+    ...(groups.get(key) ?? []),
+    badge,
+  ])
+}
+const issuerGroups = [
+  ...groups.entries(),
+]
+  .filter(([key]) => key !== PARTICIPATION)
+  .sort((a, b) => order(a[0]) - order(b[0]))
+const participation = groups.get(PARTICIPATION) ?? []
+const sections = [
+  ...issuerGroups.map(([title, items]) => ({
+    title,
+    items,
+    note: '',
+  })),
+  ...(participation.length
+    ? [
+        {
+          title: PARTICIPATION,
+          items: participation,
+          note: es
+            ? 'Reconocimientos por eventos y actividades.'
+            : 'Event and activity recognitions.',
+        },
+      ]
+    : []),
+]
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+const verify = es ? 'Verificar' : 'Verify'
 ---
 
-<section class="full-width">
-  <header>
-    <h3>{title}</h3><span class="bp-badge bp-badge--primary count">{badges.length}</span>
-  </header>
-  <ul class="badges-carousel" data-name="badges-carousel">
-    {
-      badges.map((badge) => (
-        <li data-name={badge.data.title} data-title={badge.data.title}>
-          <MinimalBadge
-            imgSrc={badge.data.imgSrc}
-            title={badge.data.title}
-            description={badge.data.description}
-            cardColor={badge.data.cardColor}
-            category={badge.data.category}
-            poweredBy={badge.data.poweredBy}
-            readMore={readMore}
-          />
-        </li>
-      ))
-    }
-  </ul>
-</section>
-<style>
-  section {
-    margin-block: 1lh;
-  }
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .count {
-    margin-left: var(--bp-space-2);
-  }
-  ul {
-    display: grid;
-    grid-auto-flow: column;
-    gap: 1rem;
-    overflow-x: scroll;
-    width: 100%;
-    margin-block: var(--bp-space-20);
-    anchor-name: --badges-carousel;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    scroll-behavior: smooth;
-    scroll-marker-group: after;
-    padding-inline-end: 2rem;
-    &::scroll-marker-group {
-      position-anchor: --badges-carousel;
-      position: fixed;
-      position-area: block-end;
-      margin-block: 20px;
+<PageHero
+  title={es ? 'Insignias' : 'Badges'}
+  lede={es
+    ? 'Cursos y rutas de aprendizaje que he completado, agrupados por emisor. Cada uno enlaza al sitio donde puedes verificarlo.'
+    : 'Courses and learning paths I’ve completed, grouped by issuer. Each one links to where you can verify it.'}
+>
+  <dl class="stats">
+    {issuerGroups.map(([title, items]) => (
+      <div class="stat">
+        <dt>{title}</dt>
+        <dd>{items.length}</dd>
+      </div>
+    ))}
+  </dl>
+</PageHero>
 
-      display: grid;
-      grid-auto-columns: auto;
-      gap: 10px;
-      grid-auto-flow: column;
+<div class="groups">
+  {sections.map(section => (
+    <section aria-labelledby={`badges-${slug(section.title)}`}>
+      <SectionHeader id={`badges-${slug(section.title)}`} title={section.title} />
+      {section.note && <p class="note">{section.note}</p>}
+      <ul>
+        {section.items.map(badge => (
+          <li>
+            <span class="title">{badge.data.title}</span>
+            <span class="meta">{badge.data.category}</span>
+            <time class="meta" datetime={badge.data.date.toISOString()}>{formatNoteDate(badge.data.date, lang)}</time>
+            {badge.data.link ? (
+              <a href={badge.data.link} rel="noopener" target="_blank" aria-label={`${verify}: ${badge.data.title}`}>
+                {verify} <span aria-hidden="true">→</span>
+              </a>
+            ) : <span />}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding-top: var(--bp-space-6);
+    border-top: 1px solid var(--site-color-line-on-dark);
+  }
+
+  .stat {
+    flex: 1 1 12.5rem;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--bp-space-2);
+    padding-inline: var(--bp-space-6);
+
+    &:first-child {
+      padding-inline-start: 0;
+    }
+
+    & + .stat {
+      border-left: 1px solid var(--site-color-line-on-dark);
     }
   }
-  li {
-    width: 216px;
-    height: 300px;
+
+  dd {
+    margin: 0;
+    font-family: var(--site-font-display);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--site-color-on-dark);
+  }
+
+  dt {
+    font-size: 0.9375rem;
+    font-weight: var(--bp-font-weight-regular);
+    color: var(--site-color-on-dark-muted);
+  }
+
+  .groups {
     display: flex;
-    align-items: stretch;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-    &::scroll-marker {
-      content: "" / attr(data-name);
-      width: 20px;
-      height: 20px;
-      background-color: var(--bp-color-border);
-      border-radius: 50%;
-      transition:
-        width 0.3s ease-in-out,
-        background-color 0.3s ease-in-out;
-      transition-delay: background-color 0.3s;
+    flex-direction: column;
+    gap: 3.5rem;
+    padding-block: 2.5rem 6rem;
+  }
+
+  .note {
+    font-size: 0.9375rem;
+    color: var(--bp-color-text-muted);
+    padding: var(--bp-space-3) 0 0;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--bp-space-1) var(--bp-space-6);
+    padding-block: 1.125rem;
+    border-bottom: 1px solid var(--bp-color-border);
+  }
+
+  .title {
+    flex: 999 1 22.5rem;
+    min-width: 0;
+    font-size: 1.1875rem;
+    font-weight: var(--bp-font-weight-medium);
+  }
+
+  .meta {
+    flex: 0 0 7.5rem;
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
+  }
+
+  li a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 5.5rem;
+    color: var(--site-color-accent);
+    font-size: 0.9375rem;
+    font-weight: var(--bp-font-weight-medium);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
-    &::scroll-marker:target-current {
-      background-color: var(--site-color-accent);
-      width: 40px;
-      border-radius: 20px;
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--bp-focus-ring);
     }
   }
 </style>
-<script>
-  import { isSafari } from "@global-scripts/isSafari";
-  if (isSafari()) {
-    const triggers =
-      document.querySelectorAll<HTMLButtonElement>("[popovertarget]");
-    triggers.forEach((trigger) => {
-      trigger.addEventListener("click", (e: MouseEvent) => {
-        const trigger = e.target as HTMLButtonElement;
-        const popover = (
-          trigger.closest("article") as HTMLElement
-        ).querySelector(".full") as HTMLElement;
-        const rect = trigger.getBoundingClientRect();
-        popover.style.top = `${rect.bottom + window.scrollY}px`;
-        popover.style.left = `${rect.left + window.scrollX}px`;
-      });
-    });
-  }
-</script>

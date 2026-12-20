@@ -1,5 +1,6 @@
 ---
-import { getCollection, render } from 'astro:content'
+import { getCollection } from 'astro:content'
+import StaticPage from '@components/StaticPage.astro'
 import { isRouteName } from '@i18n/utils'
 import Base from '@templates/Base.astro'
 import '@global-styles/md.css'
@@ -13,23 +14,18 @@ export async function getStaticPaths() {
     },
     props: {
       page,
+      pages,
     },
   }))
 }
 
-const { page } = Astro.props
+const { page, pages } = Astro.props
 if (!isRouteName(page.data.pathToTranslate)) {
   throw new Error(`Invalid route name: ${Astro.params.slug}`)
 }
-const { Content } = await render(page)
 ---
 <Base pathToTranslate={page.data.pathToTranslate}
   description={page.data.description}
   title={page.data.title}>
-<Content/>
+  <StaticPage page={page} pages={pages} />
 </Base>
-<style>
-	h1{
-		padding-block: 2lh;
-	}
-</style>

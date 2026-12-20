@@ -2,10 +2,9 @@
 title: "Understanding This Notebook: A Comprehensive Guide"
 description: Explore a developer's notebook filled with practical notes, code snippets, and insights to simplify your web development journey.
 pathToTranslate: about-this
+heading: "About this notebook"
+lede: "Inspired by the dev community — built for the curious."
 ---
-# 📒 About This Notebook
-
-> Inspired by the dev community — built for the curious.
 
 Welcome to my **Developer Notebook**: a curated collection of notes, ideas, and practical examples to help developers grow from zero to hero (or at least to “less confused,” haha).  
 This isn’t your typical blog. It’s a personal knowledge base built from real experiences, born from years of designing and building modern web applications.
@@ -16,7 +15,7 @@ Whether you’re just getting started or already deep into your dev journey, you
 
 ---
 
-## 🤔 Why this notebook?
+## Why this notebook?
 
 After more than **15 years in software development**—from leading front-end architectures to solving integration challenges in decoupled environments—I’ve realized that the web can be **unnecessarily complex**, often because *we* make it that way.
 
@@ -30,25 +29,21 @@ It's not filled with polished blog posts or SEO-driven clickbait. Instead, you'l
 
 ---
 
-## 📘 What will you find here?
+## What will you find here?
 
 This notebook is a reference point for developers navigating modern web development—especially in **decoupled** or **microfrontend** architectures. Here's what you’ll discover:
 
-### 🔧 Common issues and solutions  
+### Common issues and solutions
 Real-world problems (sometimes slightly anonymized), and practical solutions—especially when working with APIs, SSO, or integrating services in complex systems.
 
-### 🧪 Framework examples  
+### Framework examples
 Code snippets and patterns in tools like **Vue**, **React**, **Stencil**, and plain **JavaScript**—always focused on clarity and maintainability.
 
-<section class="full-width text-center focus">
+> Whether you're debugging your first API call or designing a scalable frontend system, there’s something here for you.
 
-## Whether you're debugging your first API call or designing a scalable frontend system, there’s something here for you.
-
-</section>
-
-### 💬 Personal experiences  
+### Personal experiences
 Stories, failures, and insights from more than a decade in the field—working with **banks**, **fintechs**, and **development teams** across Latin America and beyond.
 
 ---
 
-If this notebook helps you even a little, it’s already doing its job. Thanks for stopping by 🙌
+If this notebook helps you even a little, it’s already doing its job. Thanks for stopping by.

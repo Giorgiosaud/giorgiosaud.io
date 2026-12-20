@@ -10,7 +10,8 @@ const { lang = 'en', noteId = '' } = Astro.props
 
 const i18n = {
   en: {
-    buttonTitle: 'Generate summary',
+    buttonTitle: 'Summarize with AI',
+    close: 'Close summary',
     loading: 'Generating Summary...',
     unavailable: 'The summarization API is not available in this browser.',
     inputLang: 'en',
@@ -18,7 +19,8 @@ const i18n = {
     streamLang: 'en',
   },
   es: {
-    buttonTitle: 'Generar resumen',
+    buttonTitle: 'Resumir con IA',
+    close: 'Cerrar resumen',
     loading: 'Generando resumen...',
     unavailable: 'La API de resumen no está disponible en este navegador.',
     inputLang: 'es',
@@ -30,17 +32,16 @@ const i18n = {
 const t = i18n[lang]
 ---
 
-<!-- Floating bubble button for summary generation (hidden until API is available) -->
+<!-- Inline trigger in the note header (hidden until a summarizer API is available) -->
 <button
   id="generate-summary-bubble"
-  class="summary-bubble"
-  aria-label={t.buttonTitle}
-  title={t.buttonTitle}
+  class="bp-btn summary-trigger"
+  type="button"
   data-note-id={noteId}
   data-lang={lang}
   hidden
 >
-  <span aria-hidden="true">🤖</span>
+  {t.buttonTitle}
 </button>
 
 <!-- Emergent bubble/modal for summary result -->
@@ -51,7 +52,7 @@ const t = i18n[lang]
   data-loading={t.loading}
   data-unavailable={t.unavailable}
 >
-  <button id="close-summary-modal" class="bp-btn bp-btn--secondary bp-btn--icon bp-btn--sm close-summary-modal" type="button" aria-label="Close">&times;</button>
+  <button id="close-summary-modal" class="bp-btn bp-btn--secondary bp-btn--icon close-summary-modal" type="button" aria-label={t.close}>&times;</button>
   <div id="summary-content" aria-live="polite" aria-atomic="false"></div>
 </dialog>
 
@@ -167,99 +168,54 @@ const t = i18n[lang]
 </script>
 
 <style>
-  .summary-bubble[hidden] { display: none; }
-  .summary-bubble {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    @media (width < 48rem) {
-      bottom: calc(4.5rem + 1rem);
-    }
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--bp-primary);
-    color: var(--bp-primary-fg);
-    box-shadow: var(--bp-shadow-lg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    cursor: pointer;
-    z-index: 2000;
-    border: 2px solid var(--bp-color-bg-elevated);
-    transition: transform 0.2s, box-shadow 0.2s;
+  /* .bp-btn sets display, so [hidden] needs restating on the site class */
+  .summary-trigger[hidden] {
+    display: none;
   }
 
-  .summary-bubble:focus-visible {
-    outline: none;
-    box-shadow: var(--bp-focus-ring);
-  }
-
-  .summary-bubble:hover {
-    transform: scale(1.08);
-    box-shadow: var(--bp-shadow-xl);
-  }
-
+  /* Centered reading panel: solid surface, hairline border, no shadow */
   .summary-modal {
-    /* Reset browser dialog centering defaults */
-    position: fixed;
-    margin: 0;
-    inset: auto;
-    bottom: 6rem;
-    right: 2rem;
-    @media (width < 48rem) {
-      bottom: calc(4.5rem + 1rem + 4rem);
-      right: 1rem;
-      left: 1rem;
-      width: auto;
-    }
-    width: 320px;
-    max-width: calc(100vw - 2rem);
-    max-height: 70vh;
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: 80vh;
     overflow-y: auto;
     background: var(--bp-color-bg-elevated);
     color: var(--bp-color-text);
-    border-radius: var(--bp-radius-xl);
-    box-shadow: var(--bp-shadow-xl);
-    padding: 2rem 1.5rem 1.5rem 1.5rem;
     border: 1px solid var(--bp-color-border);
-    z-index: 2100;
+    border-radius: var(--bp-radius-md);
+    padding: var(--bp-space-10) var(--bp-space-6) var(--bp-space-6);
     flex-direction: column;
-    gap: 1rem;
-    animation: bubbleIn 0.3s ease;
-    &[open] { display: flex; }
+    gap: var(--bp-space-4);
+
+    &[open] {
+      display: flex;
+    }
   }
-  .summary-modal::backdrop { background: rgba(0,0,0,0.3); }
+
+  .summary-modal::backdrop {
+    background: color-mix(in srgb, var(--site-color-ground-dark) 60%, transparent);
+  }
+
   code {
     background: var(--bp-color-bg-subtle);
     color: var(--bp-color-text);
     font-family: var(--bp-font-mono);
-    padding: 0.2rem 0.4rem;
-    border-radius: var(--bp-radius-sm);
+    padding: 0.0625rem 0.3125rem;
   }
 
   .close-summary-modal {
     position: absolute;
-    top: var(--bp-space-3);
-    right: var(--bp-space-3);
+    top: var(--bp-space-2);
+    right: var(--bp-space-2);
     font-size: var(--bp-text-lg);
   }
 
   #summary-content {
     font-size: var(--bp-text-base);
     color: var(--bp-color-text);
-    & p, & li { line-height: 1.6; }
-  }
 
-  @keyframes bubbleIn {
-    from {
-      opacity: 0;
-      transform: translateY(20px) scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+    & p,
+    & li {
+      line-height: 1.6;
     }
   }
 </style>

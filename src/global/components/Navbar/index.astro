@@ -36,14 +36,12 @@ const menuItems = [
 ]
 ---
 
-<nav class="floating-nav" aria-label="Site header">
-  <div class="pill">
-    <a class="logo" href={translatePath('home', lang)}>
-      Giorgiosaud<span class="logo-accent">.io</span>
-    </a>
+<nav class="site-nav" aria-label="Site header">
+  <a class="logo" href={translatePath('home', lang)}>
+    Giorgiosaud<span class="logo-accent">.io</span>
+  </a>
 
-    <div class="sep" aria-hidden="true"></div>
-
+  <div class="links">
     {menuItems.map(({ title, path }) => (
       <a
         href={path}
@@ -54,11 +52,10 @@ const menuItems = [
       </a>
     ))}
 
-    <div class="sep" aria-hidden="true"></div>
-
     <a
       href={translatePath(pathToTranslate, langToTranslate, pathToTranslateNote)}
       class="nav-link lang-link"
+      lang={langToTranslate}
     >
       {langLabel}
     </a>
@@ -72,100 +69,70 @@ const menuItems = [
 
 <style>
   /*
-   * Floating pill nav (desktop). Site component on the DS token chain.
+   * Site nav inside the midnight header band. Site component on the DS token chain.
    * Public API (set on a scoped ancestor, never :root):
-   *   --site-nav-background   pill background (default: --site-color-glass)
-   *   --site-nav-border       pill border (default: 1px solid --bp-color-border)
-   *   --site-nav-link-color   link text (default: --bp-color-text-muted)
+   *   --site-nav-link-color          link text (default: --site-color-on-dark-muted)
    *   --site-nav-link-border-radius  link corners (default: --bp-radius-md)
    */
-  .floating-nav {
-    display: none;
-    pointer-events: auto;
-
-    @media (width >= 48rem) {
-      display: flex;
-      justify-content: center;
-    }
-  }
-
-  .pill {
-    --_background: var(--site-nav-background, var(--site-color-glass));
-    --_border: var(--site-nav-border, 1px solid var(--bp-color-border));
-    --_link-color: var(--site-nav-link-color, var(--bp-color-text-muted));
+  .site-nav {
+    --_link-color: var(--site-nav-link-color, var(--site-color-on-dark-muted));
     --_link-border-radius: var(
       --site-nav-link-border-radius,
       var(--bp-radius-md)
     );
 
+    /* Same edge as the DS content zone (72rem) */
+    max-width: calc(72rem + 2 * var(--bp-space-8));
+    margin-inline: auto;
+    padding: var(--bp-space-2) var(--bp-space-8);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--bp-space-2);
-    background: var(--_background);
-    border: var(--_border);
-    border-radius: var(--bp-radius-md);
-    padding: 0.4rem 0.8rem;
-    box-shadow: var(--bp-shadow-lg);
-    animation: compress-pill linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0px 120px;
-  }
-
-  @keyframes compress-pill {
-    to {
-      gap: 0.1rem;
-      padding: 0.3rem 0.4rem;
-    }
-  }
-
-  @keyframes compress-link {
-    to {
-      padding: 0.4rem 0.4rem;
-    }
+    gap: var(--bp-space-1) var(--bp-space-6);
   }
 
   .logo {
     font-family: var(--bp-font-mono);
-    font-weight: var(--bp-font-weight-bold);
-    font-size: 0.95rem;
-    color: var(--bp-color-text);
+    font-weight: var(--bp-font-weight-medium);
+    font-size: 1rem;
+    color: var(--site-color-on-dark);
     text-decoration: none;
     white-space: nowrap;
-    padding: 0.3rem 1rem;
-    animation: compress-link linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0px 120px;
+    margin-right: auto;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 
     .logo-accent {
-      color: var(--site-color-accent);
+      color: var(--site-color-accent-on-dark);
     }
   }
 
-  .sep {
-    width: 1px;
-    height: 18px;
-    background: var(--bp-color-border);
-    margin: 0 0.1rem;
-    flex-shrink: 0;
+  .links {
+    display: none;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--bp-space-1) var(--bp-space-6);
+
+    @media (width >= 48rem) {
+      display: flex;
+    }
   }
 
   .nav-link {
     color: var(--_link-color);
-    font-size: var(--bp-text-sm);
-    padding: 0.4rem 1rem;
-    animation: compress-link linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0px 120px;
+    font-size: 0.9375rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
     border-radius: var(--_link-border-radius);
+    border-bottom: 1px solid transparent;
     text-decoration: none;
     white-space: nowrap;
-    transition:
-      color var(--bp-duration-fast) var(--bp-ease),
-      background-color var(--bp-duration-fast) var(--bp-ease);
+    transition: color var(--bp-duration-fast) var(--bp-ease);
 
     &:hover {
-      color: var(--bp-color-text);
-      background-color: var(--bp-color-bg-subtle);
+      color: var(--site-color-on-dark);
     }
 
     &:focus-visible {
@@ -174,16 +141,14 @@ const menuItems = [
     }
 
     &[aria-current='page'] {
-      background: var(--bp-primary);
-      color: var(--bp-primary-fg);
-      font-weight: var(--bp-font-weight-medium);
+      color: var(--site-color-on-dark);
+      border-bottom-color: var(--site-color-accent-on-dark);
     }
   }
 
   .lang-link {
-    font-size: var(--bp-text-xs);
-    font-weight: var(--bp-font-weight-semibold);
-    letter-spacing: 0.04em;
+    font-family: var(--bp-font-mono);
+    font-size: 0.875rem;
   }
 
   .auth-actions {
@@ -196,7 +161,7 @@ const menuItems = [
 <script>
   function syncActive() {
     const path = window.location.pathname
-    document.querySelectorAll<HTMLAnchorElement>('.floating-nav .nav-link:not(.lang-link)').forEach(a => {
+    document.querySelectorAll<HTMLAnchorElement>('.site-nav .nav-link:not(.lang-link)').forEach(a => {
       const matches = a.getAttribute('href') === path && path !== '/'
       if (matches) {
         a.setAttribute('aria-current', 'page')

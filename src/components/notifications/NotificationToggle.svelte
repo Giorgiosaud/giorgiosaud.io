@@ -19,8 +19,8 @@ const translations = {
     disable: 'Disable notifications',
     notSupported: 'Not supported',
     denied: 'Blocked',
-    enabling: 'Enabling...',
-    disabling: 'Disabling...',
+    enabling: 'Enabling…',
+    disabling: 'Disabling…',
     tooltip: 'Get notified when someone replies to your comments',
     deniedTooltip: 'Notifications blocked. Enable in browser settings.',
   },
@@ -29,11 +29,11 @@ const translations = {
     disable: 'Desactivar notificaciones',
     notSupported: 'No soportado',
     denied: 'Bloqueadas',
-    enabling: 'Activando...',
-    disabling: 'Desactivando...',
+    enabling: 'Activando…',
+    disabling: 'Desactivando…',
     tooltip: 'Recibe notificaciones cuando alguien responda a tus comentarios',
     deniedTooltip:
-      'Notificaciones bloqueadas. Activa en configuracion del navegador.',
+      'Notificaciones bloqueadas. Actívalas en la configuración del navegador.',
   },
 }
 
@@ -81,16 +81,16 @@ async function handleToggle() {
 
 {#if loading}
   <div class="notification-toggle loading" aria-hidden="true">
-    <span class="icon">🔔</span>
+    <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
   </div>
 {:else if !supported}
   <div class="notification-toggle disabled" title={t.notSupported}>
-    <span class="icon" aria-hidden="true">🔕</span>
+    <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5" /><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
     <span class="label">{t.notSupported}</span>
   </div>
 {:else if permission === 'denied'}
   <div class="notification-toggle disabled" title={t.deniedTooltip}>
-    <span class="icon" aria-hidden="true">🚫</span>
+    <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5" /><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
     <span class="label">{t.denied}</span>
   </div>
 {:else}
@@ -103,7 +103,11 @@ async function handleToggle() {
     disabled={actionLoading}
     title={t.tooltip}
   >
-    <span class="icon" aria-hidden="true">{subscribed ? '🔔' : '🔕'}</span>
+    {#if subscribed}
+      <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
+    {:else}
+      <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5" /><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+    {/if}
     <span class="label">
       {#if actionLoading}
         {subscribed ? t.disabling : t.enabling}
@@ -120,12 +124,12 @@ async function handleToggle() {
     display: inline-flex;
     align-items: center;
     gap: var(--bp-space-2);
-    padding: var(--bp-space-2) var(--bp-space-3);
+    min-height: 44px;
+    padding: 0 var(--bp-space-3);
     border: 1px solid var(--bp-color-border);
     border-radius: var(--bp-radius-md);
-    background: var(--bp-color-bg-subtle);
     color: var(--bp-color-text-muted);
-    font-size: var(--bp-text-sm);
+    font-size: 0.875rem;
   }
 
   .notification-toggle.disabled {
@@ -136,10 +140,15 @@ async function handleToggle() {
     opacity: 0.5;
   }
 
-  /* Subscribed: tinted success through the button's public tokens */
+  /* 44px touch target for the small DS button (Level 2 token) */
+  .notification-button {
+    --btn-padding: calc((44px - 1em) / 2) var(--bp-space-4);
+  }
+
+  /* Subscribed: accent outline through the button's public tokens */
   .notification-button[data-subscribed='true'] {
-    --btn-background: color-mix(in srgb, var(--bp-color-success) 12%, transparent);
-    --btn-border: 1px solid var(--bp-color-success);
+    --btn-background: var(--bp-primary-subtle);
+    --btn-border: 1px solid var(--site-color-accent);
   }
 
   .notification-button[aria-busy='true'] {
@@ -147,6 +156,6 @@ async function handleToggle() {
   }
 
   .icon {
-    font-size: var(--bp-text-base);
+    flex: none;
   }
 </style>

@@ -13,6 +13,19 @@ const teamSchema = z.object({
     alt: z.string(),
   }),
   publishDate: z.string().transform(str => new Date(str)),
+  /** Full name for the profile hero (falls back to `name`) */
+  fullName: z.string().optional(),
+  /** Role and location line under the name */
+  headline: z.string().optional(),
+  /** Profile links shown as buttons in the hero (first one is primary) */
+  links: z
+    .array(
+      z.object({
+        label: z.string(),
+        href: z.url(),
+      }),
+    )
+    .optional(),
 })
 
 export const equipo = defineCollection({

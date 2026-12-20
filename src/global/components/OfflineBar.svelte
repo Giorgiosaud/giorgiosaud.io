@@ -2,9 +2,12 @@
 import { onMount } from 'svelte'
 
 let isOffline = $state(false)
+// Global component without a lang prop: read the page language on mount
+let es = $state(false)
 let showBar = $state(false)
 
 onMount(() => {
+  es = document.documentElement.lang === 'es'
   isOffline = !navigator.onLine
 
   const handleOnline = () => {
@@ -43,9 +46,9 @@ onMount(() => {
     role="alert"
   >
     {#if isOffline}
-      <span>You're offline. Some features may not work.</span>
+      <span>{es ? 'Estás sin conexión. Algunas funciones pueden no funcionar.' : "You're offline. Some features may not work."}</span>
     {:else}
-      <span>You're back online!</span>
+      <span>{es ? 'Volviste a estar en línea.' : "You're back online."}</span>
     {/if}
   </div>
 {/if}
@@ -64,7 +67,7 @@ onMount(() => {
     z-index: 9999;
     background: color-mix(in srgb, var(--_accent) 18%, var(--bp-color-bg-elevated));
     color: var(--bp-color-text);
-    border-bottom: 2px solid var(--_accent);
+    border-bottom: 1px solid var(--_accent);
     animation: slideDown var(--bp-duration-slow) var(--bp-ease);
   }
 

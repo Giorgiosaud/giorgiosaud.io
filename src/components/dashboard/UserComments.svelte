@@ -1,5 +1,4 @@
 <script lang="ts">
-import '@be-partner-labs/ds/components/card'
 import '@be-partner-labs/ds/components/badge'
 import '@be-partner-labs/ds/components/alert'
 import '@be-partner-labs/ds/components/skeleton'
@@ -25,20 +24,20 @@ interface CommentItem {
 
 const translations = {
   en: {
-    title: 'My Comments',
+    title: 'My comments',
     description: "View all comments you've posted on notes.",
     noComments: "You haven't made any comments yet.",
-    viewNote: 'View Note',
+    viewNote: 'View note',
     pending: 'Pending',
     approved: 'Approved',
     deleted: 'Deleted',
     edited: 'edited',
   },
   es: {
-    title: 'Mis Comentarios',
-    description: 'Ve todos los comentarios que has publicado en las notas.',
-    noComments: 'Aun no has hecho ningun comentario.',
-    viewNote: 'Ver Nota',
+    title: 'Mis comentarios',
+    description: 'Revisa todos los comentarios que has publicado en las notas.',
+    noComments: 'Aún no has comentado ninguna nota.',
+    viewNote: 'Ver nota',
     pending: 'Pendiente',
     approved: 'Aprobado',
     deleted: 'Eliminado',
@@ -89,7 +88,7 @@ onMount(() => {
 })
 </script>
 
-<div class="bp-card comments-container">
+<section class="comments-container">
   <div class="header">
     <h2>{t.title}</h2>
     <p class="description">{t.description}</p>
@@ -116,7 +115,7 @@ onMount(() => {
       {#each comments as comment (comment.id)}
         <li class="comment-item" data-deleted={comment.deletedAt !== null ? 'true' : undefined}>
           <div class="comment-meta">
-            <span class="comment-date">{formatDate(comment.createdAt)}</span>
+            <time class="comment-date" datetime={comment.createdAt}>{formatDate(comment.createdAt)}</time>
             {#if comment.isEdited}
               <span class="edited-badge">({t.edited})</span>
             {/if}
@@ -141,96 +140,99 @@ onMount(() => {
           {#if comment.note}
             <a href={comment.note.url} class="note-link">
               <span class="note-title">{comment.note.title}</span>
-              <span class="view-note">{t.viewNote}</span>
+              <span class="view-note">{t.viewNote} <span aria-hidden="true">→</span></span>
             </a>
           {/if}
         </li>
       {/each}
     </ul>
   {/if}
-</div>
+</section>
 
 <style>
+  .comments-container {
+    max-width: 42.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-6);
+  }
+
   .header h2 {
-    font-size: var(--bp-text-xl);
+    font-size: 2rem;
+    line-height: 1.1;
     margin: 0;
   }
 
   .description {
-    font-size: var(--bp-text-sm);
+    font-size: 0.9375rem;
     color: var(--bp-color-text-muted);
     margin: var(--bp-space-2) 0 0;
   }
 
   .no-comments {
-    text-align: center;
+    margin: 0;
+    padding-block: var(--bp-space-4);
+    border-block: 1px solid var(--bp-color-border);
     color: var(--bp-color-text-muted);
-    padding: var(--bp-space-8);
   }
 
+  /* Comment rows separated by hairlines */
   .comment-list {
     list-style: none;
     margin: 0;
     padding: 0;
+    border-top: 1px solid var(--bp-color-border);
   }
 
   .comment-item {
-    padding: var(--bp-space-4);
-    border: 1px solid var(--bp-color-border);
-    border-radius: var(--bp-radius-md);
-    margin-bottom: var(--bp-space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+    padding-block: var(--bp-space-5);
+    border-bottom: 1px solid var(--bp-color-border);
   }
 
-  .comment-item[data-deleted='true'] {
-    opacity: 0.6;
+  .comment-item[data-deleted='true'] .comment-content {
+    color: var(--bp-color-text-muted);
   }
 
   .comment-meta {
     display: flex;
     align-items: center;
-    gap: var(--bp-space-2);
-    margin-bottom: var(--bp-space-2);
+    gap: var(--bp-space-2) var(--bp-space-3);
     flex-wrap: wrap;
-  }
-
-  .comment-date {
-    font-size: var(--bp-text-xs);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
     color: var(--bp-color-text-muted);
-  }
-
-  .edited-badge {
-    font-size: var(--bp-text-xs);
-    color: var(--bp-color-text-muted);
-    font-style: italic;
   }
 
   .status-badge {
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-family: var(--bp-font-sans);
   }
 
   .comment-content {
-    font-size: var(--bp-text-sm);
-    line-height: var(--bp-leading-normal);
-    margin: 0 0 var(--bp-space-3);
+    font-size: 1rem;
+    line-height: 1.55;
+    margin: 0;
     color: var(--bp-color-text);
+    overflow-wrap: anywhere;
   }
 
   .note-link {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: var(--bp-space-2) var(--bp-space-3);
-    background: var(--bp-color-bg-subtle);
-    border-radius: var(--bp-radius-sm);
+    gap: var(--bp-space-1) var(--bp-space-3);
+    min-height: 44px;
     text-decoration: none;
     color: inherit;
-    font-size: var(--bp-text-sm);
-    transition: background-color var(--bp-duration-fast) var(--bp-ease);
+    font-size: 0.875rem;
   }
 
-  .note-link:hover {
-    background: color-mix(in srgb, var(--bp-color-text) 6%, var(--bp-color-bg-subtle));
+  .note-link:hover .view-note {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .note-link:focus-visible {
@@ -239,7 +241,8 @@ onMount(() => {
   }
 
   .note-title {
-    font-weight: var(--bp-font-weight-medium);
+    min-width: 0;
+    color: var(--bp-color-text-muted);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -249,11 +252,10 @@ onMount(() => {
     color: var(--site-color-accent);
     font-weight: var(--bp-font-weight-medium);
     flex-shrink: 0;
-    margin-left: var(--bp-space-2);
   }
 
   .loading {
-    padding: var(--bp-space-4) 0;
+    padding-block: var(--bp-space-4);
   }
 
   .skeleton-item {

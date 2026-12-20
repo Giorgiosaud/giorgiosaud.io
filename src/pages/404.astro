@@ -1,17 +1,101 @@
 ---
-import Hero from '@components/Hero.astro'
-import { getLang, useTranslations } from '@i18n/utils'
-import _404Image from '@images/404.png'
+import '@be-partner-labs/ds/components/button'
+import SectionHeader from '@components/SectionHeader.astro'
+import StatusHero from '@components/StatusHero.astro'
+import { getPublishedNotes } from '@helpers/collections'
+import { formatNoteDate, noteHref } from '@helpers/notes'
+import { getLang, useTranslatedPath, useTranslations } from '@i18n/utils'
 import Base from '@templates/Base.astro'
 
 const lang = getLang(Astro.currentLocale)
 const t = useTranslations(lang)
+const { translatePath } = useTranslatedPath(lang)
+const es = lang === 'es'
+
+const description = es
+  ? 'La página que buscas no está en el cuaderno. Puede que el código corto esté mal o que la nota se haya movido.'
+  : 'The page you are looking for is not in the notebook. The short code may be wrong, or the note moved.'
+const suggestions = (await getPublishedNotes(lang)).slice(0, 3)
 ---
 
-<Base title="Not Found" pathToTranslate="home">
-  <Hero
-  description={t("notFound.description")}
-  title={t("notFound.title")}
-  imageUrl={_404Image.src}
-  />
+<Base title={es ? 'Página no encontrada' : 'Not Found'} pathToTranslate="home">
+  <StatusHero title={t('notFound.title')} description={description}>
+    <a class="bp-btn bp-btn--lg" href={translatePath('notebook', lang)}>
+      {es ? 'Ir al cuaderno' : 'Go to the notebook'}
+    </a>
+    <a class="bp-btn bp-btn--lg on-dark" href={translatePath('home', lang)}>
+      {es ? 'Volver al inicio' : 'Back home'}
+    </a>
+  </StatusHero>
+  {suggestions.length > 0 && (
+    <section class="suggestions" aria-labelledby="suggestions-title">
+      <SectionHeader title={es ? '¿Quizás alguna de estas?' : 'Maybe one of these?'} id="suggestions-title" />
+      <ul>
+        {suggestions.map(note => (
+          <li>
+            <a href={noteHref(note, lang)}>
+              <span class="meta">
+                <time datetime={note.data.publishDate.toISOString()}>{formatNoteDate(note.data.publishDate, lang)}</time>
+                {note.data.selfHealing && <> · /{note.data.selfHealing}</>}
+              </span>
+              <h3>{note.data.title}</h3>
+              {note.data.description && <p>{note.data.description}</p>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
+
+<style>
+  .suggestions {
+    display: flex;
+    flex-direction: column;
+    padding-block: var(--bp-space-16) var(--bp-space-24);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+  }
+
+  /* Only the suggestion rows: the hero buttons are slotted from this file too */
+  .suggestions a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+    padding-block: var(--bp-space-5);
+    border-bottom: 1px solid var(--bp-color-border);
+    color: var(--bp-color-text);
+    text-decoration: none;
+
+    &:hover h3 {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--bp-focus-ring);
+    }
+  }
+
+  .meta {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--bp-color-text-muted);
+    max-width: 48rem;
+  }
+</style>

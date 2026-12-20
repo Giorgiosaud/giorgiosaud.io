@@ -1,0 +1,17 @@
+---
+import BadgesPage from '@components/Badges/index.astro'
+import Base from '@templates/Base.astro'
+
+export const prerender = true
+
+const es = true
+---
+<Base
+  pathToTranslate="badges"
+  title={es ? 'Insignias' : 'Badges'}
+  description={es
+    ? 'Cursos y rutas de aprendizaje completados, agrupados por emisor y con enlace para verificarlos.'
+    : 'Completed courses and learning paths, grouped by issuer, each with a link to verify it.'}
+>
+  <BadgesPage />
+</Base>

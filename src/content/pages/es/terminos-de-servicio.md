@@ -2,9 +2,8 @@
 title: "Términos de Servicio"
 description: "Términos y condiciones para usar giorgiosaud.io, incluyendo uso aceptable, exenciones de responsabilidad y limitación de responsabilidad."
 pathToTranslate: terms
+heading: "Términos de servicio"
 ---
-
-# Términos de Servicio
 
 **Última actualización: Abril 2026**
 

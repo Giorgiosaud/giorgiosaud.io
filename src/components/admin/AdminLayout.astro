@@ -11,18 +11,8 @@ const { title, currentPage } = Astro.props
 const navItems = [
   {
     id: 'dashboard',
-    label: 'Dashboard',
+    label: 'Overview',
     href: '/admin',
-  },
-  {
-    id: 'notifications',
-    label: 'Notifications',
-    href: '/admin/notifications',
-  },
-  {
-    id: 'share',
-    label: 'Share',
-    href: '/admin/share',
   },
   {
     id: 'comments',
@@ -34,67 +24,107 @@ const navItems = [
     label: 'Users',
     href: '/admin/users',
   },
+  {
+    id: 'notifications',
+    label: 'Notifications',
+    href: '/admin/notifications',
+  },
+  {
+    id: 'share',
+    label: 'Share',
+    href: '/admin/share',
+  },
 ]
 ---
 
 <Base title={`Admin - ${title}`} pathToTranslate="home">
-  <div class="admin-container">
+  <div class="admin">
     <header class="admin-header">
-      <h1>Admin Dashboard</h1>
+      <h1>{title}</h1>
     </header>
 
-    <nav class="admin-nav" aria-label="Admin">
-      {navItems.map(item => (
-        <a
-          href={item.href}
-          class="nav-link"
-          aria-current={currentPage === item.id ? 'page' : undefined}
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
+    <div class="admin-body">
+      <aside class="admin-aside">
+        <nav class="admin-nav" aria-labelledby="admin-nav-label">
+          <span class="nav-label" id="admin-nav-label">Admin</span>
+          {navItems.map(item => (
+            <a
+              href={item.href}
+              class="nav-link"
+              aria-current={currentPage === item.id ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </aside>
 
-    <div class="admin-content">
-      <slot />
+      <div class="admin-content">
+        <slot />
+      </div>
     </div>
   </div>
 </Base>
 
 <style>
-  .admin-container {
-    max-width: 900px;
-    margin: var(--bp-space-8) auto;
-    padding: 0 var(--bp-space-4);
+  .admin {
+    /* DS badges inside admin: 2px corners, no pills (Level 2 token) */
+    --badge-border-radius: var(--bp-radius-md);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-8);
+    padding-block: var(--bp-space-12) var(--bp-space-24);
   }
 
   .admin-header {
-    margin-bottom: var(--bp-space-4);
+    padding-bottom: var(--bp-space-5);
+    border-bottom: 1px solid var(--bp-color-text);
   }
 
   .admin-header h1 {
-    font-size: var(--bp-text-2xl);
-    margin: 0;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 20ch;
+  }
+
+  .admin-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--bp-space-12);
+  }
+
+  .admin-aside {
+    flex: 1 1 13.75rem;
+    min-width: 0;
   }
 
   /* Site nav (links + aria-current): bp-tabs expects role=tab + aria-selected */
   .admin-nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--bp-space-1);
-    margin-bottom: var(--bp-space-8);
-    border-bottom: 1px solid var(--bp-color-border);
+    flex-direction: column;
+    border-left: 1px solid var(--bp-color-border);
+  }
+
+  .nav-label {
+    font-size: 0.875rem;
+    font-weight: var(--bp-font-weight-semibold);
+    padding: 0 0 var(--bp-space-2) var(--bp-space-4);
   }
 
   .nav-link {
-    padding: var(--bp-space-3) var(--bp-space-4);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding-left: var(--bp-space-4);
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: 0.9375rem;
     text-decoration: none;
     color: var(--bp-color-text-muted);
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
-    transition:
-      color var(--bp-duration-fast) var(--bp-ease),
-      border-color var(--bp-duration-fast) var(--bp-ease);
+    transition: color var(--bp-duration-fast) var(--bp-ease);
   }
 
   .nav-link:hover {
@@ -104,16 +134,17 @@ const navItems = [
   .nav-link:focus-visible {
     outline: none;
     box-shadow: var(--bp-focus-ring);
-    border-radius: var(--bp-radius-sm);
   }
 
   .nav-link[aria-current='page'] {
     color: var(--site-color-accent);
-    border-bottom-color: var(--site-color-accent);
+    border-left-color: var(--site-color-accent);
     font-weight: var(--bp-font-weight-semibold);
   }
 
   .admin-content {
+    flex: 999 1 35rem;
+    min-width: 0;
     min-height: 400px;
   }
 </style>
