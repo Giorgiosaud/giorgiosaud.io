@@ -23,9 +23,10 @@ bun run preview
 bun run lint        # lint with auto-fix
 bun run lint:fix    # check and format
 
-# Testing (if vitest is installed)
-vitest                              # run all tests
-vitest tests/components/contactform.test.tsx  # run specific test
+# Testing
+bun run test                        # vitest run (unit tests)
+bunx vitest run tests/unit/helpers  # run a subset
+bun run test:e2e                    # Playwright
 ```
 
 ## Architecture Overview
@@ -149,7 +150,7 @@ In code, access these via `import.meta.env.TAG_MANAGER_ID`, etc. Astro handles t
 - `/notebook/[note]` - Individual note pages with self-healing redirects via `/notebook/[selfheal].astro`
 - `/notebook/[page]` - Paginated note listings
 - `/[slug]` - Static pages from content collections
-- `/team/[member]` - Team member profiles
+- `/team/[slug]` - Team member profiles
 
 **Spanish Routes**:
 
@@ -163,13 +164,9 @@ In code, access these via `import.meta.env.TAG_MANAGER_ID`, etc. Astro handles t
 
 ### Testing
 
-Tests use Vitest with Astro's experimental container API for component testing:
-
-- Test files in `tests/` directory
-- Use `experimental_AstroContainer` to render Astro components
-- Example: `tests/components/contactform.test.tsx`
-
-No `vitest.config.ts` is present; Vitest uses defaults.
+- Unit tests: `tests/unit/**` (Vitest, config in `vitest.config.ts`, node environment by default).
+- E2E: `tests/e2e/` (Playwright).
+- The husky pre-push hook runs `bun run test` and `bun run build`.
 
 ## Deployment (Cloudflare Workers)
 

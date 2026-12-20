@@ -102,7 +102,7 @@ publishDate: "2025-01-01"
 selfHealing: "smthng"
 author: 000001-jorge-saud
 collections:
-  - collections/web-dev
+  - frontend
 tags: ["typescript", "astro"]
 ---
 
@@ -111,7 +111,6 @@ Content goes here...
 
 ## Technologies Collection
 
-Special case - uses JSON data files instead of markdown:
-- Defined in `technologies/config.ts`
-- Uses `type: 'data'` loader
+Special case - one JSON file instead of markdown:
+- Defined in `technologies/config.ts` with `file('src/content/technologies/technologies.json')`
 - Schema: `{ id: string, techs: string[] }`

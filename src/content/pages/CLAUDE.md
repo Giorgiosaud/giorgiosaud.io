@@ -31,88 +31,18 @@ Pages should include:
 
 ```markdown
 ---
-title: "How to Use This Notebook"
-description: "Learn how to navigate and get the most value from this developer notebook, including search, collections, and content organization"
-pathToTranslate: "how-to-use"
+title: "About This Notebook"
+description: "The story behind this developer notebook and what you'll find here"
+pathToTranslate: "about-this"
 ---
 
-# 📖 How to Use This Notebook
+# About This Notebook
 
-> Your guide to navigating and getting the most from this developer resource
-
-Welcome! This notebook is designed to help you find practical solutions and learn from real development experiences. Here's how to make the most of it.
-
----
-
-## 🔍 Finding What You Need
-
-### Browse by Collection
-Content is organized into **collections** (categories) like Design Patterns, Performance, React, etc. Click any collection to see all related notes.
-
-### Search Functionality
-Use the search bar to find specific topics, technologies, or keywords. The search covers titles, descriptions, and content.
-
-### Starred Notes
-Look for the ⭐ icon on notes I've marked as particularly useful or popular. These are great starting points.
-
----
-
-## 📚 Content Types
-
-### Notes
-Blog-style articles covering specific topics, patterns, or solutions. Each note includes:
-- Clear explanations with real code examples
-- Practical use cases
-- Common gotchas to avoid
-
-### Portfolio
-Real projects I've worked on, including challenges faced and solutions implemented. Great for seeing concepts applied in production.
-
-### Team
-Information about contributors to this notebook.
-
----
-
-## 🌍 Language Switching
-
-This notebook is available in English and Spanish. Use the language switcher in the navigation to toggle between languages. All content is available in both languages.
-
----
-
-## 💡 Tips for Learning
-
-**Start with fundamentals**: If you're new to a topic, look for notes tagged with basics or fundamentals.
-
-**Follow the code examples**: All code snippets are tested and meant to be followed along. Try them in your own projects.
-
-**Bookmark useful notes**: Use your browser bookmarks for notes you reference often.
-
-**Share what helps**: If a note solves your problem, share it with others who might benefit.
-
----
-
-## 🚀 Stay Updated
-
-New notes are added regularly covering:
-- Modern web development practices
-- Real-world patterns and solutions
-- Tools and workflows that improve developer experience
-- Lessons learned from production projects
-
-Check the homepage for recently added content.
-
----
-
-## 📬 Get in Touch
-
-Have questions or suggestions? Found something that could be improved? I'd love to hear from you.
-
-[Contact me](/contact) or connect on [GitHub](https://github.com/giorgiosaud)
-
----
-
-Happy learning! 🎉
+Short intro, then one section per topic the page needs.
+Describe only features that exist on the site today.
 ```
+
+If the page needs a new `pathToTranslate`, add the key to `src/global/i18n/routes.ts` first.
 
 ### 2. Spanish Version (`src/content/pages/es/{slug}.md`)
 
