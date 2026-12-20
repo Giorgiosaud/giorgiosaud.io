@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: "Vercel → Cloudflare Workers: el callback de OAuth que la migración no movió"
 description: "Al migrar mi blog de Vercel a Cloudflare Workers todo lo público funcionó, pero al probar el login GitHub rechazó el redirect_uri. Por qué pasa, dónde vive cada variable en Workers y la lista que reviso antes de migrar."
 publishDate: 2026-12-19
