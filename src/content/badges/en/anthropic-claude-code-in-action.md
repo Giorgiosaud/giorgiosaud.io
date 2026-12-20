@@ -4,7 +4,7 @@ imgSrc: "https://cc.sj-cdn.net/instructor/4hdejjwplbrm-anthropic/courses/3n2veyl
 title: "Claude Code in Action"
 description: "Integrate Claude Code into your development workflow."
 cardColor: "#CC785C"
-category: "DEV"
+category: "Dev"
 link: "https://anthropic.skilljar.com/claude-code-in-action"
 date: 2025-04-28
 poweredBy: "Anthropic"
