@@ -1,0 +1,17 @@
+/*
+ * Button modifiers on top of the DS .bp-btn (BPL DS rule E1: never restyle
+ * .bp-* classes; a consumer modifier only sets the Level 2 tokens).
+ *
+ * Shape is a modifier, not a token on :root:
+ *   .bp-btn                 brand default, 2px corners (--bp-radius-md)
+ *   .bp-btn.site-btn--pill  fully rounded (--bp-radius-full)
+ *
+ * The same split applies to the site's own button-like components: the
+ * filter .chip (--site-chip-border-radius, .chip--pill) and the nav links
+ * (--site-nav-link-border-radius).
+ */
+@layer site-base {
+  .site-btn--pill {
+    --btn-border-radius: var(--bp-radius-full);
+  }
+}

@@ -1,16 +1,15 @@
 /*
  * Site token layer on top of BPL DS.
  *
- * Level 1 (--bp-*) comes from @be-partner-labs/ds/core/tokens. This file:
- *   1. defines the site's base tokens (primitives): ONE seed color plus its
- *      a lighter variant via relative hsl(), the same scheme the site used
- *      before the DS migration (--color-main / -dark / -light),
- *   2. maps DS semantics (--bp-primary) onto those base tokens, so light and
- *      dark mode both derive from the seed instead of two unrelated literals,
- *   3. maps the site's self-hosted fonts onto the DS font tokens, and
- *   4. adds a few site semantics the DS doesn't ship (--site-color-accent,
- *      --site-color-glass), always derived from the tokens above.
- * Changing --site-color-main changes the whole palette.
+ * Level 1 (--bp-*) comes from @be-partner-labs/ds/core/tokens. This file maps
+ * the "Midnight & Brass" brand onto it (design system: giorgiosaud.io ·
+ * Midnight & Brass):
+ *   1. one seed fill color (brass) plus a bronze text accent that passes AA,
+ *   2. ivory / midnight neutrals for light and dark mode,
+ *   3. the self-hosted brand fonts (Gloock display, Schibsted Grotesk text,
+ *      IBM Plex Mono metadata),
+ *   4. editorial shape rules: 2px corners and no shadows; sections are
+ *      separated by 1px borders instead.
  * Component tokens never go here (DS rule 4): they stay scoped in each component.
  */
 @import "@be-partner-labs/ds/core/tokens";
@@ -18,77 +17,60 @@
 @layer site-tokens {
   :root {
     /* ── Base tokens (primitives) ── */
-    /* Cyan from the hero's glow: the site's "space" look */
-    --site-color-main: #54b2d4;
-    /* Fallback for browsers without relative color syntax */
+    /* Brass: a fill color (buttons, active chips, CTA band), never text on ivory */
+    --site-color-main: #c8a24a;
     --site-color-light: var(--site-color-main);
 
     /* ── DS semantics mapped to the base tokens ── */
-    --bp-primary: light-dark(var(--site-color-main), var(--site-color-light));
+    --bp-primary: var(--site-color-main);
+    /* Midnight on brass: 7.6:1 in both modes */
+    --bp-primary-fg: #0b1526;
+    --bp-primary-hover: #b48f3a;
 
-    /*
-     * Cool navy neutrals instead of the DS warm ones (cream / brown), so the
-     * surfaces match the space imagery. Dark mode is the deep-space navy of
-     * the hero; light mode is a slightly blue-tinted white.
-     */
-    --bp-color-bg: light-dark(#f5f7fa, #0b1526);
-    --bp-color-bg-subtle: light-dark(#edf1f6, #101c31);
+    /* Ivory paper in light mode, midnight in dark mode */
+    --bp-color-bg: light-dark(#f7f5f0, #0b1526);
+    --bp-color-bg-subtle: light-dark(#eeeae0, #101c31);
     --bp-color-bg-elevated: light-dark(#ffffff, #13213a);
-    --bp-color-text: light-dark(#0f1726, #e8eef7);
-    --bp-color-text-muted: light-dark(#5a6678, #93a1b8);
-    --bp-color-text-inverse: light-dark(#e8eef7, #0f1726);
-    --bp-color-border: light-dark(#dde3ec, #24344d);
+    --bp-color-text: light-dark(#0b1526, #f7f5f0);
+    --bp-color-text-muted: light-dark(#5a6472, #a3acba);
+    --bp-color-text-inverse: light-dark(#f7f5f0, #0b1526);
+    --bp-color-border: light-dark(#e2ddd0, #24344d);
 
-    --bp-font-sans: "Poppins", "Poppins Fallback", system-ui, sans-serif;
-    --bp-font-mono: "Roboto Mono", ui-monospace, monospace;
+    --bp-font-sans:
+      "Schibsted Grotesk", "Schibsted Grotesk Fallback", system-ui, sans-serif;
+    --bp-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    /* Display serif for h1-h3 and pull quotes; Gloock ships one weight (400) */
+    --site-font-display: "Gloock", Georgia, serif;
+
+    /* 2px corners everywhere; --bp-radius-full stays for avatars and dots */
+    --bp-radius: 2px;
+    --bp-radius-sm: 2px;
+    --bp-radius-md: 2px;
+    --bp-radius-lg: 2px;
+    --bp-radius-xl: 2px;
+
+    /* No shadows: surfaces are separated with 1px borders */
+    --bp-shadow-sm: none;
+    --bp-shadow-md: none;
+    --bp-shadow-lg: none;
+    --bp-shadow-xl: none;
+
+    /* Stronger border for controls and the rule under page titles */
+    --site-color-border-strong: light-dark(#cfc7b5, #3b4f6e);
 
     /*
-     * Accent for text/links/borders on page surfaces. The seed is a fill color:
-     * as text on the light background it's ~1.9:1. The light value is darkened
-     * to pass WCAG AA (>= 4.5:1); dark mode already passes as-is.
+     * Accent for text/links/borders on page surfaces. Brass as text on ivory
+     * is ~2.2:1, so light mode uses bronze (5.7:1); brass passes on midnight.
      */
-    --site-color-accent: light-dark(
-      color-mix(in oklab, var(--site-color-main) 50%, black),
-      var(--site-color-light)
-    );
+    --site-color-accent: light-dark(#7a5c17, var(--site-color-main));
 
-    /*
-     * Tint of the primary over the page background. The DS formula
-     * (oklch l + 0.28) pushes light mode to l = 1 with full chroma, which is
-     * out of gamut and gets clipped to a saturated cyan (#b1ffff). Mixing
-     * with the background always stays in gamut.
-     */
-    --bp-primary-subtle: color-mix(
-      in oklab,
-      var(--bp-primary) 18%,
-      var(--bp-color-bg)
-    );
+    /* Tint of the primary over the page background (callouts, selected rows) */
+    --bp-primary-subtle: light-dark(#f3ead3, #1a2438);
 
-    /* DS default (primary at 40%) is ~1.4:1; the accent passes WCAG 3:1 */
+    /* The accent passes WCAG 3:1 against both backgrounds */
     --bp-focus-ring: 0 0 0 3px var(--site-color-accent);
 
-    /* Translucent surface for the floating nav and other glass panels */
-    --site-color-glass: color-mix(
-      in srgb,
-      var(--bp-color-bg-elevated) 78%,
-      transparent
-    );
-  }
-
-  @supports (color: hsl(from red h s l)) {
-    :root {
-      /* Lighter variant of the seed (dark mode): same hue and saturation, only lightness moves */
-      --site-color-light: hsl(from var(--site-color-main) h s calc(l * 1.1));
-    }
-  }
-
-  @supports (color: oklch(from red l c h)) {
-    :root {
-      /* Fixed oklch lightness guarantees AA contrast whatever the seed is */
-      --site-color-accent: light-dark(
-        oklch(from var(--site-color-main) 0.48 c h),
-        var(--site-color-light)
-      );
-    }
+    /* Formerly a translucent "glass" surface; the brand uses solid surfaces */
+    --site-color-glass: var(--bp-color-bg-elevated);
   }
 }

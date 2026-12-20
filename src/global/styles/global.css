@@ -73,7 +73,15 @@
     color: var(--bp-color-text);
   }
 
-  h3,
+  /* Display serif for the top three levels; Gloock has a single weight */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--site-font-display);
+    font-weight: var(--bp-font-weight-regular);
+    line-height: 1.1;
+  }
+
   h4,
   h5,
   h6 {

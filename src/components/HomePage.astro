@@ -27,7 +27,7 @@ const notebookHref = translatePath('notebook', lang)
   <section class="cta full-width">
     <blockquote>
       <p>{t("cta.description")}</p>
-      <a href={notebookHref} class="bp-btn bp-btn--lg cta-btn">{t("cta.action")}</a>
+      <a href={notebookHref} class="bp-btn bp-btn--lg site-btn--pill">{t("cta.action")}</a>
     </blockquote>
   </section>
   <Logos />
@@ -78,8 +78,5 @@ const notebookHref = translatePath('notebook', lang)
       text-wrap: balance;
     }
 
-    .cta-btn {
-      --btn-border-radius: var(--bp-radius-full);
-    }
   </style>
 </Base>

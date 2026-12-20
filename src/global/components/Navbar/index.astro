@@ -77,6 +77,7 @@ const menuItems = [
    *   --site-nav-background   pill background (default: --site-color-glass)
    *   --site-nav-border       pill border (default: 1px solid --bp-color-border)
    *   --site-nav-link-color   link text (default: --bp-color-text-muted)
+   *   --site-nav-link-border-radius  link corners (default: --bp-radius-md)
    */
   .floating-nav {
     display: none;
@@ -92,15 +93,17 @@ const menuItems = [
     --_background: var(--site-nav-background, var(--site-color-glass));
     --_border: var(--site-nav-border, 1px solid var(--bp-color-border));
     --_link-color: var(--site-nav-link-color, var(--bp-color-text-muted));
+    --_link-border-radius: var(
+      --site-nav-link-border-radius,
+      var(--bp-radius-md)
+    );
 
     display: flex;
     align-items: center;
     gap: var(--bp-space-2);
     background: var(--_background);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border: var(--_border);
-    border-radius: var(--bp-radius-full);
+    border-radius: var(--bp-radius-md);
     padding: 0.4rem 0.8rem;
     box-shadow: var(--bp-shadow-lg);
     animation: compress-pill linear both;
@@ -112,7 +115,6 @@ const menuItems = [
     to {
       gap: 0.1rem;
       padding: 0.3rem 0.4rem;
-      backdrop-filter: blur(5px);
     }
   }
 
@@ -154,7 +156,7 @@ const menuItems = [
     animation: compress-link linear both;
     animation-timeline: scroll(root);
     animation-range: 0px 120px;
-    border-radius: var(--bp-radius-full);
+    border-radius: var(--_link-border-radius);
     text-decoration: none;
     white-space: nowrap;
     transition:

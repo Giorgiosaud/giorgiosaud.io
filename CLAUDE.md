@@ -199,8 +199,9 @@ Configured with the `@astrojs/cloudflare` adapter (v15, Cloudflare Vite plugin) 
 
 **Self-hosted Fonts**: Uses fontsource packages instead of Google Fonts for better performance and privacy:
 
-- `@fontsource/poppins` (400, 500, 600, 700 weights)
-- `@fontsource/roboto-mono` (400, 500 weights)
+- `@fontsource/gloock` (400, display serif for h1-h3)
+- `@fontsource/schibsted-grotesk` (400, 500, 600, 700 weights)
+- `@fontsource/ibm-plex-mono` (400, 500 weights)
 - Imported in `src/global/components/Head/index.astro`
 
 **Lazy Loading**: The AI summarizer (Chrome's Summarizer API) lazy-loads the `marked` markdown library only when the user clicks the summarize button, reducing initial page load.
