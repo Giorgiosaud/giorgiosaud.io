@@ -65,7 +65,7 @@
     --site-color-accent: light-dark(#7a5c17, var(--site-color-main));
 
     /* Tint of the primary over the page background (callouts, selected rows) */
-    --bp-primary-subtle: light-dark(#f3ead3, #2b2717);
+    --bp-primary-subtle: light-dark(#f3ead3, #1a2438);
 
     /* The accent passes WCAG 3:1 against both backgrounds */
     --bp-focus-ring: 0 0 0 3px var(--site-color-accent);

@@ -25,16 +25,18 @@ h1 {
 /*
  * Collection filter chip (toggle button). No DS equivalent, so it follows the
  * DS token chain. State is aria-pressed (written by notebook-search.ts).
- * Public API: --site-chip-background, --site-chip-color, --site-chip-border
+ * Public API: --site-chip-background, --site-chip-color, --site-chip-border,
+ * --site-chip-border-radius. Modifier: .chip--pill (fully rounded).
  */
 .chip {
   --_background: var(--site-chip-background, transparent);
   --_color: var(--site-chip-color, var(--bp-color-text));
-  --_border: var(--site-chip-border, 1px solid var(--bp-color-border));
+  --_border: var(--site-chip-border, 1px solid var(--site-color-border-strong));
+  --_border-radius: var(--site-chip-border-radius, var(--bp-radius-md));
 
   padding: var(--bp-space-1) var(--bp-space-3);
   border: var(--_border);
-  border-radius: var(--bp-radius-full);
+  border-radius: var(--_border-radius);
   background: var(--_background);
   color: var(--_color);
   cursor: pointer;
@@ -43,6 +45,10 @@ h1 {
   transition:
     background-color var(--bp-duration-fast) var(--bp-ease),
     border-color var(--bp-duration-fast) var(--bp-ease);
+}
+
+.chip--pill {
+  --_border-radius: var(--site-chip-border-radius, var(--bp-radius-full));
 }
 
 .chip:hover {
@@ -159,9 +165,9 @@ h1 {
   );
   box-shadow:
     3px 3px 0 1px
-    light-dark(hsl(var(--note-hue) 60% 80%), hsl(var(--note-hue) 20% 25%)),
+    light-dark(hsl(var(--note-hue) 60% 80%), hsl(var(--note-hue) 12% 22%)),
     6px 6px 0 2px
-    light-dark(hsl(var(--note-hue) 55% 75%), hsl(var(--note-hue) 20% 20%)),
+    light-dark(hsl(var(--note-hue) 55% 75%), hsl(var(--note-hue) 12% 19%)),
     0 6px 18px rgba(0, 0, 0, 0.13);
 }
 
@@ -169,9 +175,9 @@ h1 {
   transform: rotate(0deg) translateY(-6px);
   box-shadow:
     3px 3px 0 1px
-    light-dark(hsl(var(--note-hue) 60% 80%), hsl(var(--note-hue) 20% 25%)),
+    light-dark(hsl(var(--note-hue) 60% 80%), hsl(var(--note-hue) 12% 22%)),
     6px 6px 0 2px
-    light-dark(hsl(var(--note-hue) 55% 75%), hsl(var(--note-hue) 20% 20%)),
+    light-dark(hsl(var(--note-hue) 55% 75%), hsl(var(--note-hue) 12% 19%)),
     0 12px 24px rgba(0, 0, 0, 0.22);
   z-index: 5;
 }
@@ -221,12 +227,12 @@ h1 {
     repeating-linear-gradient(
       transparent,
       transparent calc(1.6rem - 1px),
-      light-dark(hsl(var(--note-hue) 50% 84%), hsl(var(--note-hue) 30% 28%))
+      light-dark(hsl(var(--note-hue) 50% 84%), hsl(var(--note-hue) 14% 24%))
         calc(1.6rem - 1px),
-      light-dark(hsl(var(--note-hue) 50% 84%), hsl(var(--note-hue) 30% 28%))
+      light-dark(hsl(var(--note-hue) 50% 84%), hsl(var(--note-hue) 14% 24%))
         1.6rem
     ),
-    light-dark(hsl(var(--note-hue) 70% 93%), hsl(var(--note-hue) 25% 18%));
+    light-dark(hsl(var(--note-hue) 70% 93%), hsl(var(--note-hue) 12% 16%));
   background-position: 0 3.2rem;
   color: light-dark(hsl(var(--note-hue) 40% 18%), hsl(var(--note-hue) 15% 88%));
   border-radius: 2px;
@@ -290,7 +296,7 @@ h1 {
   border-radius: 9999px;
   background: light-dark(
     hsl(var(--note-hue) 60% 75%),
-    hsl(var(--note-hue) 30% 35%)
+    hsl(var(--note-hue) 16% 30%)
   );
   /* AA-compliant: very dark on light bg, near-white on dark bg */
   color: light-dark(hsl(var(--note-hue) 40% 12%), hsl(var(--note-hue) 10% 95%));
