@@ -39,6 +39,10 @@ export const routes = {
     es: 'insignias',
     en: 'badges',
   },
+  'learning-path': {
+    es: 'ruta-de-aprendizaje',
+    en: 'learning-path',
+  },
   privacy: {
     es: 'politica-de-privacidad',
     en: 'privacy-policy',

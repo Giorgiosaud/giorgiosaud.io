@@ -1,0 +1,17 @@
+---
+import LearningPath from '@components/LearningPath.astro'
+import Base from '@templates/Base.astro'
+
+export const prerender = true
+
+const es = true
+---
+<Base
+  pathToTranslate="learning-path"
+  title={es ? 'Ruta de aprendizaje' : 'Learning path'}
+  description={es
+    ? 'Lo que voy a estudiar en 2027, con fecha para cada paso y su estado.'
+    : 'What I’m studying in 2027, with a date and a status for every step.'}
+>
+  <LearningPath />
+</Base>
