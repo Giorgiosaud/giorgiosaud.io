@@ -132,6 +132,7 @@ Environment variables are defined in `astro.config.mjs` using Astro's `envField`
 
 - `TURNSTILE_SECRET_KEY` - Cloudflare Turnstile secret key (optional)
 - `RESEND_API_KEY` - Resend email API key (optional)
+- `NOTIFY_SECRET` - Lets the deploy and announce workflows call the push broadcast endpoint (optional)
 
 **Server-side (public)**:
 
@@ -175,7 +176,7 @@ Configured with the `@astrojs/cloudflare` adapter (v15, Cloudflare Vite plugin) 
 - **Deploy (CI)**: publishing a GitHub release runs `.github/workflows/deploy.yml` (merges to `main` only update the Release Drafter draft). Manual runs via `workflow_dispatch`.
 - **Deploy (local)**: `bun run deploy` (build + `cf deploy --prebuilt`) on the personal Cloudflare account. Auth comes from `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` in `.env`.
 - **Domains**: `giorgiosaud.io` and `www.giorgiosaud.io` are Worker custom domains (`worker.domains` in `cloudflare.config.ts`).
-- **Secrets**: declared as `bindings.secret()` in `cloudflare.config.ts`; set values with `bunx wrangler secret put NAME --name giorgiosaud-io` (`cf` has no single-secret command yet). Builds read secret values for prerendering from `.dev.vars` (CI writes placeholders). Non-secret vars are `bindings.text()` in `cloudflare.config.ts`.
+- **Secrets**: declared as `bindings.secret()` in `cloudflare.config.ts`; set values with `bunx wrangler secret put NAME --name giorgiosaud-io` (`cf` has no single-secret command yet). Builds read secret values for prerendering from `.dev.vars` (CI writes placeholders). `NOTIFY_SECRET` lives in two places with the same value: the Worker and the GitHub `Production` environment. Non-secret vars are `bindings.text()` in `cloudflare.config.ts`.
 - **Bindings**: `SESSION` KV namespace (Astro sessions).
 - **Database**: Neon Postgres (`POSTGRES_URL`). Migrations: `bun run db:migrate` (drizzle-kit prefers `DATABASE_URL`, keep both pointing to Neon).
 - **Headers**: static files get security headers from `public/_headers`; SSR responses get them from `src/middleware.ts`.

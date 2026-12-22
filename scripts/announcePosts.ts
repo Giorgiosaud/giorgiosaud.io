@@ -1,7 +1,7 @@
 /**
  * Manual push announcement for one or more notes, new or old.
  *
- * The post-build notifier (scripts/notifyNewPosts.ts) announces a note once, on the
+ * The pre-deploy notifier (scripts/notifyNewPosts.ts) announces a note once, on the
  * deploy that publishes it. This script is for everything else: a note whose
  * automatic announcement failed, a batch of notes published together, or an older
  * note worth sharing again. It sends the same language-aware "new post" push.
