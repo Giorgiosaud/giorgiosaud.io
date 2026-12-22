@@ -1,3 +1,4 @@
+import { NOTIFY_SECRET } from 'astro:env/server'
 import {
   broadcastNotification,
   isPushConfigured,
@@ -23,11 +24,10 @@ function isAdmin(user: User | null): boolean {
 
 // POST /api/push/broadcast.json - Send notification to all subscribers (admin only)
 export const POST: APIRoute = async ({ request, locals }) => {
-  // Allow either admin session OR a server-to-server secret (used by post-build notify script)
-  const notifySecret =
-    import.meta.env.NOTIFY_SECRET || import.meta.env.BETTER_AUTH_SECRET
-  const headerSecret = request.headers.get('x-notify-secret')
-  const isServerCall = notifySecret && headerSecret === notifySecret
+  // Allow either admin session OR a server-to-server secret (used by the notify and announce scripts).
+  // astro:env reads it from the Worker secret at runtime, so the build never needs it.
+  const isServerCall =
+    !!NOTIFY_SECRET && request.headers.get('x-notify-secret') === NOTIFY_SECRET
 
   if (!isServerCall) {
     if (!locals.user) {

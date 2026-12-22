@@ -1,5 +1,5 @@
 /**
- * Post-build script: detect newly published posts and broadcast push notifications.
+ * Pre-deploy script: detect newly published posts and broadcast push notifications.
  *
  * A post is announced at most once. Candidates are EN posts with an ES counterpart
  * (same selfHealing code) that are not in .post-manifest.json. Each candidate is
