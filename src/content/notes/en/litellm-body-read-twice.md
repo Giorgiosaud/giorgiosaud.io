@@ -229,7 +229,7 @@ Credit where it's due: the advisory credits jakored1 for the report.
 
 > **Quick check for today:** in your gateway or middleware, how many times is a request body read between the moment it comes in and the moment it's forwarded? If the answer is more than one, you know which test to write.
 
-## Sources
+## References
 
 - [LiteLLM security advisory, GHSA-6g5v-v6mm-qqfv](https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv)
 - [LiteLLM's current code, `http_parsing_utils.py` (the `is_form_content_type` docstring)](https://github.com/BerriAI/litellm/blob/main/litellm/proxy/common_utils/http_parsing_utils.py)

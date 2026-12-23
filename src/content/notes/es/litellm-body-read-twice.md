@@ -229,7 +229,7 @@ Crédito a quien corresponde: el aviso agradece el reporte a jakored1.
 
 > **Revisión rápida para hoy:** en tu gateway o middleware, ¿cuántas veces se lee el body de un request entre que entra y que se reenvía? Si la respuesta es más de una, ya sabes qué test escribir.
 
-## Fuentes
+## Referencias
 
 - [Aviso de seguridad de LiteLLM, GHSA-6g5v-v6mm-qqfv](https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv)
 - [Código actual de LiteLLM, `http_parsing_utils.py` (el docstring de `is_form_content_type`)](https://github.com/BerriAI/litellm/blob/main/litellm/proxy/common_utils/http_parsing_utils.py)
