@@ -231,27 +231,17 @@ const dateFormat = new Intl.DateTimeFormat('en', {
                 )
               })()}
               <div class="comment-actions">
-                {comment.isApproved ? (
-                  <button
-                    type="button"
-                    class="bp-btn bp-btn--sm bp-btn--secondary"
-                    onclick={`toggleApproval('${comment.id}', false)`}
-                  >
-                    Unapprove
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    class="bp-btn bp-btn--sm"
-                    onclick={`toggleApproval('${comment.id}', true)`}
-                  >
-                    Approve
-                  </button>
-                )}
+                <button
+                  type="button"
+                  class:list={['bp-btn', 'bp-btn--sm', comment.isApproved && 'bp-btn--secondary']}
+                  data-action="toggle-approval"
+                >
+                  {comment.isApproved ? 'Unapprove' : 'Approve'}
+                </button>
                 <button
                   type="button"
                   class="bp-btn bp-btn--sm bp-btn--danger"
-                  onclick={`deleteComment('${comment.id}')`}
+                  data-action="delete"
                 >
                   Delete
                 </button>
@@ -301,7 +291,7 @@ const dateFormat = new Intl.DateTimeFormat('en', {
         <p>Are you sure you want to delete this comment? This action cannot be undone.</p>
       </div>
       <div class="bp-modal__footer">
-        <button type="button" class="bp-btn bp-btn--secondary" onclick="document.getElementById('delete-dialog').close()">
+        <button type="button" class="bp-btn bp-btn--secondary" id="cancel-delete">
           Cancel
         </button>
         <button type="submit" class="bp-btn bp-btn--danger" id="confirm-delete">
@@ -313,7 +303,9 @@ const dateFormat = new Intl.DateTimeFormat('en', {
 </AdminLayout>
 
 <script>
-  let pendingDeleteId: string | null = null
+  import { onRowAction } from '@global-scripts/row-actions'
+
+  let pendingDeleteRow: HTMLElement | null = null
   const deleteDialog = document.getElementById('delete-dialog') as HTMLDialogElement
   const confirmDeleteBtn = document.getElementById('confirm-delete') as HTMLButtonElement
   const successAlert = document.getElementById('result-success') as HTMLDivElement
@@ -328,38 +320,35 @@ const dateFormat = new Intl.DateTimeFormat('en', {
     target.hidden = false
   }
 
-  window.deleteComment = (id: string) => {
-    pendingDeleteId = id
-    deleteDialog.showModal()
-  }
+  document.getElementById('cancel-delete')?.addEventListener('click', () => deleteDialog.close())
 
   confirmDeleteBtn.addEventListener('click', async (e) => {
     e.preventDefault()
-    if (!pendingDeleteId) return
+    if (!pendingDeleteRow) return
 
-    const id = pendingDeleteId
+    const row = pendingDeleteRow
 
     try {
-      const response = await fetch(`/api/admin/comments/${id}.json`, { method: 'DELETE' })
+      const response = await fetch(`/api/admin/comments/${row.dataset.id}.json`, { method: 'DELETE' })
       const data = await response.json()
 
       deleteDialog.close()
       showResult(response.ok, response.ok ? 'Comment deleted' : (data.error || 'Failed to delete'))
 
-      if (response.ok) {
-        document.querySelector(`.comment-item[data-id="${id}"]`)?.remove()
-      }
+      if (response.ok) row.remove()
     } catch {
       deleteDialog.close()
       showResult(false, 'Network error')
     }
 
-    pendingDeleteId = null
+    pendingDeleteRow = null
   })
 
-  window.toggleApproval = async (id: string, approve: boolean) => {
+  async function toggleApproval(row: HTMLElement) {
+    const approve = row.dataset.approved !== 'true'
+
     try {
-      const response = await fetch(`/api/admin/comments/${id}.json`, {
+      const response = await fetch(`/api/admin/comments/${row.dataset.id}.json`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ isApproved: approve }),
@@ -372,21 +361,15 @@ const dateFormat = new Intl.DateTimeFormat('en', {
       )
 
       if (response.ok) {
-        // Update UI
-        const item = document.querySelector(`.comment-item[data-id="${id}"]`) as HTMLElement
-        if (item) {
-          item.dataset.approved = String(approve)
-          const badge = item.querySelector('.status-badge') as HTMLElement
-          // Badge color follows data-approved on the item (CSS)
-          badge.textContent = approve ? 'Approved' : 'Pending'
+        // Badge color follows data-approved on the row (CSS)
+        row.dataset.approved = String(approve)
+        const badge = row.querySelector('.status-badge')
+        if (badge) badge.textContent = approve ? 'Approved' : 'Pending'
 
-          // Swap buttons
-          const actions = item.querySelector('.comment-actions') as HTMLElement
-          const approveBtn = approve
-            ? `<button type="button" class="bp-btn bp-btn--sm bp-btn--secondary" onclick="toggleApproval('${id}', false)">Unapprove</button>`
-            : `<button type="button" class="bp-btn bp-btn--sm" onclick="toggleApproval('${id}', true)">Approve</button>`
-          const deleteBtn = `<button type="button" class="bp-btn bp-btn--sm bp-btn--danger" onclick="deleteComment('${id}')">Delete</button>`
-          actions.innerHTML = approveBtn + deleteBtn
+        const button = row.querySelector('[data-action="toggle-approval"]')
+        if (button) {
+          button.textContent = approve ? 'Unapprove' : 'Approve'
+          button.classList.toggle('bp-btn--secondary', approve)
         }
       }
     } catch {
@@ -394,12 +377,13 @@ const dateFormat = new Intl.DateTimeFormat('en', {
     }
   }
 
-  declare global {
-    interface Window {
-      deleteComment: (id: string) => void
-      toggleApproval: (id: string, approve: boolean) => Promise<void>
-    }
-  }
+  onRowAction(document.querySelector<HTMLElement>('.comment-list'), {
+    'toggle-approval': toggleApproval,
+    delete: row => {
+      pendingDeleteRow = row
+      deleteDialog.showModal()
+    },
+  })
 </script>
 
 <style>
