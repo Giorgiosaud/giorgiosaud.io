@@ -180,6 +180,7 @@ Configured with the `@astrojs/cloudflare` adapter (v15, Cloudflare Vite plugin) 
 - **Bindings**: `SESSION` KV namespace (Astro sessions).
 - **Database**: Neon Postgres (`POSTGRES_URL`). Migrations: `bun run db:migrate` (drizzle-kit prefers `DATABASE_URL`, keep both pointing to Neon).
 - **Headers**: static files get security headers from `public/_headers`; SSR responses get them from `src/middleware.ts`.
+- **CSP**: defined in `src/config/csp.ts` (small enforced policy + full allowlist as Report-Only) and copied by hand to `public/_headers`; `tests/unit/config/csp.test.ts` fails if they differ or if a badge or note loads an image or script from an origin that is not listed. Violations are posted to `/api/csp-report.json` and logged by the Worker as `csp-violation`.
 - **Logs**: `bunx wrangler tail giorgiosaud-io` (Wrangler needs the Worker name, it does not read `cloudflare.config.ts`).
 
 ## Code Quality
