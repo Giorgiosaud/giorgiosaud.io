@@ -187,3 +187,10 @@ No sé qué patrón de subject conviene para la regla de staging de los Previews
 El anuncio no habla de precios.
 
 > **Revisión rápida para hoy:** abre la configuración de tus Workers y cuenta los `bindings.secret()`. ¿Cuáles son de AWS, Google Cloud, Anthropic u OpenAI y podrían ser una capacidad en vez de un secreto?
+
+## Referencias
+
+- [Cloudflare: OIDC Workers bindings (anuncio, 16 dic 2026)](https://blog.cloudflare.com/oidc-workers-bindings/)
+- [Cloudflare Docs: Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/)
+- [Cloudflare Docs: guía de Anthropic](https://developers.cloudflare.com/workers/configuration/federated-credentials/anthropic/)
+- [Cloudflare Docs: referencia de OIDC identity y modelo de seguridad](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/)

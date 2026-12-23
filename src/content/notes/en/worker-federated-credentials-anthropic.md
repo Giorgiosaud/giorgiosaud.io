@@ -187,3 +187,10 @@ I don't know which subject pattern is right for the Previews' staging rule. Each
 The announcement doesn't mention pricing.
 
 > **Quick check for today:** open your Workers' config and count the `bindings.secret()`. Which ones belong to AWS, Google Cloud, Anthropic, or OpenAI and could be a capability instead of a secret?
+
+## References
+
+- [Cloudflare: OIDC Workers bindings (announcement, Dec 16, 2026)](https://blog.cloudflare.com/oidc-workers-bindings/)
+- [Cloudflare Docs: Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/)
+- [Cloudflare Docs: Anthropic guide](https://developers.cloudflare.com/workers/configuration/federated-credentials/anthropic/)
+- [Cloudflare Docs: OIDC identity reference and security model](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/)
