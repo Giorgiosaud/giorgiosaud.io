@@ -48,7 +48,7 @@ That same pitch is the risk. The gateway process has every key within reach. Tha
 
 ## What the advisory says
 
-On December 18, 2026, [GHSA-6g5v-v6mm-qqfv](https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv) was published on the LiteLLM repo:
+On December 18, 2026, GHSA-6g5v-v6mm-qqfv was published on the LiteLLM repo:
 
 - **Severity:** critical, CVSS 9.9. Classified as CWE-436, interpretation conflict.
 - **Affected:** `litellm` below `1.108.33`, `1.109.0` up to before `1.112.9`, `1.113.0` up to before `1.113.7`, and `1.114.0`.
@@ -228,3 +228,8 @@ I tested the nginx rule as a regular expression against several headers, but I d
 Credit where it's due: the advisory credits jakored1 for the report.
 
 > **Quick check for today:** in your gateway or middleware, how many times is a request body read between the moment it comes in and the moment it's forwarded? If the answer is more than one, you know which test to write.
+
+## Sources
+
+- [LiteLLM security advisory, GHSA-6g5v-v6mm-qqfv](https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv)
+- [LiteLLM's current code, `http_parsing_utils.py` (the `is_form_content_type` docstring)](https://github.com/BerriAI/litellm/blob/main/litellm/proxy/common_utils/http_parsing_utils.py)
