@@ -1,4 +1,5 @@
 import { defineMiddleware, sequence } from 'astro:middleware'
+import { cspHeaders } from './config/csp'
 import selfhealMapData from './generated/selfheal-map.json'
 
 const selfHealMap = new Map<string, string>(Object.entries(selfhealMapData))
@@ -153,6 +154,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  ...cspHeaders,
 }
 
 const securityHeadersMiddleware = defineMiddleware(async (_context, next) => {

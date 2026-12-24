@@ -49,5 +49,5 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           DELAY_SECONDS: ${{ inputs.delay_seconds }}
           SITE_URL: https://giorgiosaud.io
-          # Same secret the deploy uses for the post-build notifier
-          NOTIFY_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          # Same secret the deploy uses to notify new posts
+          NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
