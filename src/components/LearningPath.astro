@@ -29,12 +29,16 @@ const labels: Record<StepStatus, string> = es
       overdue: 'Atrasado',
       next: 'Ahora',
       planned: 'Pendiente',
+      open: 'Cuando esté listo',
+      extra: 'Extra',
     }
   : {
       done: 'Done',
       overdue: 'Overdue',
       next: 'Now',
       planned: 'Planned',
+      open: 'When ready',
+      extra: 'Extra',
     }
 
 const fmt = (iso: string) =>
@@ -57,7 +61,6 @@ const providerLabel = (p: string) =>
   es
     ? ({
         Notebook: 'Cuaderno',
-        Community: 'Comunidad',
       }[p] ?? p)
     : p
 ---
@@ -65,8 +68,8 @@ const providerLabel = (p: string) =>
 <PageHero
   title={es ? 'Plan 2027' : '2027 plan'}
   lede={es
-    ? 'Mi plan para crecer como arquitecto de soluciones con IA: cinco fases, una fecha para cada paso y una nota pública al cierre de cada fase. Lo publico para obligarme a cumplirlo: si una fecha pasa, aquí se ve como atrasada.'
-    : 'My plan to grow as a solutions architect for AI: five phases, a date for every step and a public note at the end of each phase. I publish it to hold myself to it: if a date passes, it shows here as overdue.'}
+    ? 'Mi plan para pasar de arquitecto de soluciones a un rol de arquitecto de IA: tres certificaciones de IA, una nota pública al cierre de cada fase y extras si sobra energía. Los trainings tienen fecha y, si una pasa, aquí se ve como atrasada. Los exámenes no: los agendo cuando termino el training.'
+    : 'My plan to move from solutions architect to an AI architect role: three AI certifications, a public note at the end of each phase and extras if there is energy left. Trainings have a date and, if one passes, it shows here as overdue. Exams don’t: I book them when the training is done.'}
 >
   <dl class="stats">
     <div class="stat">
@@ -74,11 +77,15 @@ const providerLabel = (p: string) =>
       <dd>{progress.done}/{progress.total}</dd>
     </div>
     <div class="stat">
+      <dt>{es ? 'Exámenes aprobados' : 'Exams passed'}</dt>
+      <dd>{progress.examsDone}/{progress.exams}</dd>
+    </div>
+    <div class="stat">
       <dt>{es ? 'Horas de estudio' : 'Hours of study'}</dt>
       <dd>{Math.round(progress.hours)}</dd>
     </div>
     <div class="stat">
-      <dt>{es ? 'Fecha límite' : 'Deadline'}</dt>
+      <dt>{es ? 'Último training' : 'Last training'}</dt>
       <dd class="small">{fmt(progress.deadline)}</dd>
     </div>
   </dl>
@@ -87,13 +94,13 @@ const providerLabel = (p: string) =>
 <div class="phases" data-learning-path data-labels={JSON.stringify(labels)}>
   {learningPath.map((phase, i) => (
     <section aria-labelledby={`phase-${phase.id}`}>
-      <SectionHeader id={`phase-${phase.id}`} title={`${i + 1}. ${phase.title[lang]}`} />
+      <SectionHeader id={`phase-${phase.id}`} title={phase.extra ? phase.title[lang] : `${i + 1}. ${phase.title[lang]}`} />
       <p class="goal">{phase.goal[lang]}</p>
       <ol>
         {phase.steps.map(step => {
           const status = statuses.get(step.id) ?? 'planned'
           return (
-            <li class={`step is-${status}`} data-due={step.due} data-done={step.done ?? ''}>
+            <li class={`step is-${status}`} data-due={step.due ?? ''} data-done={step.done ?? ''} data-extra={phase.extra ? 'true' : undefined}>
               <span class="status">{labels[status]}</span>
               <div class="body">
                 <a href={stepUrl(step.url)} rel={step.url.startsWith('http') ? 'noopener' : undefined}>
@@ -102,12 +109,16 @@ const providerLabel = (p: string) =>
                 <p>{step.why[lang]}</p>
               </div>
               <span class="meta">
-                {providerLabel(step.provider)} · {hours(step.hours)}{step.badge ? (es ? ' · insignia' : ' · badge') : ''}
+                {providerLabel(step.provider)} · {step.exam ? (es ? 'examen' : 'exam') : hours(step.hours)}{step.badge ? (es ? ' · insignia' : ' · badge') : ''}
               </span>
               <span class="meta date">
                 {step.done
                   ? `${es ? 'Hecho' : 'Done'} ${fmt(step.done)}`
-                  : `${es ? 'Meta' : 'Due'} ${fmt(step.due)}`}
+                  : step.due
+                    ? `${es ? 'Meta' : 'Due'} ${fmt(step.due)}`
+                    : es
+                      ? 'Sin fecha'
+                      : 'No date'}
               </span>
             </li>
           )
@@ -132,11 +143,15 @@ const providerLabel = (p: string) =>
       const due = step.dataset.due ?? ''
       const status = step.dataset.done
         ? 'done'
-        : due < today
-          ? 'overdue'
-          : nextAssigned
-            ? 'planned'
-            : 'next'
+        : step.dataset.extra
+          ? 'extra'
+          : !due
+            ? 'open'
+            : due < today
+              ? 'overdue'
+              : nextAssigned
+                ? 'planned'
+                : 'next'
       if (status === 'next') nextAssigned = true
       step.className = `step is-${status}`
       const badge = step.querySelector('.status')
@@ -227,6 +242,10 @@ const providerLabel = (p: string) =>
 
   .is-next .status {
     color: var(--site-color-accent);
+  }
+
+  .is-open .status {
+    color: var(--bp-color-text);
   }
 
   .is-overdue .status {
