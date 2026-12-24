@@ -15,18 +15,18 @@ interface Props {
 
 const translations = {
   en: {
-    writeComment: 'Write a comment...',
+    writeComment: 'Write a comment…',
     cancel: 'Cancel',
     post: 'Post',
-    verifying: 'Verifying...',
+    verifying: 'Verifying…',
     verificationFailed: 'Verification failed. Please try again.',
   },
   es: {
-    writeComment: 'Escribe un comentario...',
+    writeComment: 'Escribe un comentario…',
     cancel: 'Cancelar',
     post: 'Publicar',
-    verifying: 'Verificando...',
-    verificationFailed: 'Verificacion fallida. Intenta de nuevo.',
+    verifying: 'Verificando…',
+    verificationFailed: 'La verificación falló. Intenta de nuevo.',
   },
 }
 
@@ -149,7 +149,7 @@ async function handleSubmit(e: Event) {
       >
     {/if}
     <button type="submit" disabled={!canSubmit} class="bp-btn bp-btn--sm">
-      {isSubmitting ? "..." : t.post}
+      {isSubmitting ? "…" : t.post}
     </button>
   </div>
 </form>
