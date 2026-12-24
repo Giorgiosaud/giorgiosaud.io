@@ -37,7 +37,7 @@ if (error === 'User not found') {
 }
 ---
 
-<Base title={profileData ? `@${profileData.user.username}` : 'Profile'} pathToTranslate="home">
+<Base title={profileData ? `@${profileData.user.username}` : 'Profile'} pathToTranslate="home" contentGroup="profile">
   {error ? (
     <div class="error-container">
       <h1>Error</h1>

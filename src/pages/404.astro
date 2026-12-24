@@ -18,7 +18,7 @@ const description = es
 const suggestions = (await getPublishedNotes(lang)).slice(0, 3)
 ---
 
-<Base title={es ? 'Página no encontrada' : 'Not Found'} pathToTranslate="home">
+<Base title={es ? 'Página no encontrada' : 'Not Found'} pathToTranslate="home" contentGroup="404">
   <StatusHero title={t('notFound.title')} description={description}>
     <a class="bp-btn bp-btn--lg" href={translatePath('notebook', lang)}>
       {es ? 'Ir al cuaderno' : 'Go to the notebook'}
@@ -28,7 +28,7 @@ const suggestions = (await getPublishedNotes(lang)).slice(0, 3)
     </a>
   </StatusHero>
   {suggestions.length > 0 && (
-    <section class="suggestions" aria-labelledby="suggestions-title">
+    <section class="suggestions" aria-labelledby="suggestions-title" data-track-section="404_suggestions">
       <SectionHeader title={es ? '¿Quizás alguna de estas?' : 'Maybe one of these?'} id="suggestions-title" />
       <ul>
         {suggestions.map(note => (
