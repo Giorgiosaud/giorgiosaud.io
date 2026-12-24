@@ -35,15 +35,21 @@ jobs:
         # runtime; these placeholders only satisfy the build-time check and are not deployed.
         run: printf 'BETTER_AUTH_SECRET=prerender-placeholder\nTURNSTILE_SECRET_KEY=prerender-placeholder\n' > .dev.vars
       - name: Build
-        run: bun run build
+        # Same as `bun run build` minus notifyNewPosts, which has its own step below:
+        # the build only gets public values
+        run: bun scripts/generateSelfHealMap.ts && bunx astro build
         env:
           BETTER_AUTH_URL: https://giorgiosaud.io
-          SITE_URL: https://giorgiosaud.io
           GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
           TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
           VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
-          # Used by scripts/notifyNewPosts.ts to call the push broadcast endpoint
-          NOTIFY_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+      - name: Notify new posts
+        # Runs before the deploy: a note counts as new while its URL still returns 404
+        run: bun scripts/notifyNewPosts.ts
+        env:
+          SITE_URL: https://giorgiosaud.io
+          # Must match the Worker secret with the same name (checked by the broadcast endpoint)
+          NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
       # The cf CLI needs Node.js 22.18+ (it does not run on Bun)
       - uses: actions/setup-node@v5
         with:

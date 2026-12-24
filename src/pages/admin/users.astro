@@ -38,7 +38,7 @@ const dateFormat = new Intl.DateTimeFormat('en', {
 
     <ul class="user-list">
       {allUsers.map(user => (
-        <li class="user-item" data-id={user.id}>
+        <li class="user-item" data-id={user.id} data-name={user.name}>
           <div class="user-info">
             {user.image && <img src={user.image} alt="" class="user-avatar" />}
             <div class="user-details">
@@ -68,14 +68,14 @@ const dateFormat = new Intl.DateTimeFormat('en', {
           </div>
           <div class="user-actions">
             {subscribedUserIds.has(user.id) && (
-              <button type="button" class="bp-btn bp-btn--sm bp-btn--secondary" onclick={`notifyUser('${user.id}', '${user.name?.replace(/'/g, "\\'")}')`}>
+              <button type="button" class="bp-btn bp-btn--sm bp-btn--secondary" data-action="notify">
                 Notify
               </button>
             )}
             {!user.banned ? (
-              <button type="button" class="bp-btn bp-btn--sm bp-btn--danger" onclick={`banUser('${user.id}')`}>Ban</button>
+              <button type="button" class="bp-btn bp-btn--sm bp-btn--danger" data-action="ban">Ban</button>
             ) : (
-              <button type="button" class="bp-btn bp-btn--sm" onclick={`unbanUser('${user.id}')`}>Unban</button>
+              <button type="button" class="bp-btn bp-btn--sm" data-action="unban">Unban</button>
             )}
           </div>
         </li>
@@ -118,7 +118,7 @@ const dateFormat = new Intl.DateTimeFormat('en', {
       </div>
 
       <div class="bp-modal__footer">
-        <button type="button" class="bp-btn bp-btn--secondary" onclick="closeNotifyModal()">Cancel</button>
+        <button type="button" class="bp-btn bp-btn--secondary" id="notify-cancel">Cancel</button>
         <button type="submit" class="bp-btn">Send Notification</button>
       </div>
     </form>
@@ -158,7 +158,7 @@ const dateFormat = new Intl.DateTimeFormat('en', {
       </div>
 
       <div class="bp-modal__footer">
-        <button type="button" class="bp-btn bp-btn--secondary" onclick="closeBanModal()">Cancel</button>
+        <button type="button" class="bp-btn bp-btn--secondary" id="ban-cancel">Cancel</button>
         <button type="submit" class="bp-btn bp-btn--danger">Ban User</button>
       </div>
     </form>
@@ -166,6 +166,8 @@ const dateFormat = new Intl.DateTimeFormat('en', {
 </AdminLayout>
 
 <script>
+  import { onRowAction } from '@global-scripts/row-actions'
+
   const successAlert = document.getElementById('result-success') as HTMLDivElement
   const errorAlert = document.getElementById('result-error') as HTMLDivElement
 
@@ -187,7 +189,7 @@ const dateFormat = new Intl.DateTimeFormat('en', {
   const notifyBodyInput = document.getElementById('notify-body') as HTMLTextAreaElement
   const notifyUrlInput = document.getElementById('notify-url') as HTMLInputElement
 
-  window.notifyUser = (id: string, name: string) => {
+  function openNotifyModal(id: string, name: string) {
     notifyUserIdInput.value = id
     notifyUserNameSpan.textContent = name
     notifyTitleInput.value = ''
@@ -196,7 +198,7 @@ const dateFormat = new Intl.DateTimeFormat('en', {
     notifyModal.showModal()
   }
 
-  window.closeNotifyModal = () => notifyModal.close()
+  document.getElementById('notify-cancel')?.addEventListener('click', () => notifyModal.close())
 
   notifyForm?.addEventListener('submit', async (e) => {
     e.preventDefault()
@@ -237,7 +239,7 @@ const dateFormat = new Intl.DateTimeFormat('en', {
     if (banDurationSelect.value === 'custom') customDaysInput.focus()
   })
 
-  window.banUser = (id: string) => {
+  function openBanModal(id: string) {
     banUserIdInput.value = id
     banReasonInput.value = ''
     banDurationSelect.value = ''
@@ -246,7 +248,7 @@ const dateFormat = new Intl.DateTimeFormat('en', {
     banModal.showModal()
   }
 
-  window.closeBanModal = () => banModal.close()
+  document.getElementById('ban-cancel')?.addEventListener('click', () => banModal.close())
 
   banForm?.addEventListener('submit', async (e) => {
     e.preventDefault()
@@ -271,7 +273,7 @@ const dateFormat = new Intl.DateTimeFormat('en', {
     await updateUserBan(id, true, reason, banExpires)
   })
 
-  window.unbanUser = async (id: string) => {
+  async function unbanUser(id: string) {
     if (!confirm('Unban this user?')) return
     await updateUserBan(id, false)
   }
@@ -291,15 +293,11 @@ const dateFormat = new Intl.DateTimeFormat('en', {
     }
   }
 
-  declare global {
-    interface Window {
-      notifyUser: (id: string, name: string) => void
-      closeNotifyModal: () => void
-      banUser: (id: string) => void
-      closeBanModal: () => void
-      unbanUser: (id: string) => Promise<void>
-    }
-  }
+  onRowAction(document.querySelector<HTMLElement>('.user-list'), {
+    notify: row => openNotifyModal(row.dataset.id ?? '', row.dataset.name ?? ''),
+    ban: row => openBanModal(row.dataset.id ?? ''),
+    unban: row => unbanUser(row.dataset.id ?? ''),
+  })
 </script>
 
 <style>

@@ -15,6 +15,10 @@ const links = [
     path: translatePath('badges', lang),
   },
   {
+    label: es ? 'Plan 2027' : '2027 plan',
+    path: translatePath('learning-path', lang),
+  },
+  {
     label: es ? 'Agradecimientos' : 'Acknowledgements',
     path: translatePath('acknowledgements', lang),
   },
@@ -49,7 +53,7 @@ const links = [
 ]
 ---
 
-<footer class="site-footer full-width">
+<footer class="site-footer full-width" data-track-section="footer">
   <div class="inner">
     <div class="brand">
       <a class="logo" href={translatePath('home', lang)}>

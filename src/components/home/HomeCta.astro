@@ -7,7 +7,7 @@ const t = useTranslations(lang)
 const { translatePath } = useTranslatedPath(lang)
 ---
 
-<section class="home-cta full-width">
+<section class="home-cta full-width" data-track-section="home_cta">
   <div class="inner">
     <p>{t('cta.description')}</p>
     <a class="bp-btn bp-btn--lg on-brass" href={translatePath('notebook', lang)}>{t('cta.action')}</a>

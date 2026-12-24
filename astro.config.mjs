@@ -232,6 +232,14 @@ export default defineConfig({
         default: 'Giorgio Notebook',
       }),
 
+      // Lets the deploy and announce workflows call /api/push/broadcast.json.
+      // Optional: without it the endpoint only accepts admin sessions
+      NOTIFY_SECRET: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+
       // Web Push (VAPID keys - generate with: npx web-push generate-vapid-keys)
       VAPID_PUBLIC_KEY: envField.string({
         context: 'client',

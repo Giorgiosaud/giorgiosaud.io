@@ -105,9 +105,10 @@ const relatedNotes = getRelatedNotes(page, allNotes)
   </div>
   <RelatedNotes notes={relatedNotes} lang="en" sourceNoteId={selfHealing} />
 </NoteTemplate>
-<script define:vars={{ selfHealing, title }}>
+<script define:vars={{ selfHealing, title, category: page.data.category }}>
   window.__noteId = selfHealing
   window.__noteTitle = title
+  window.__noteCategory = category
 </script>
 <script>
   import { trackEvent } from '@helpers/datalayer'
@@ -115,7 +116,7 @@ const relatedNotes = getRelatedNotes(page, allNotes)
   const selfHealing = window.__noteId
   const title = window.__noteTitle
 
-  trackEvent({ event: 'note_view', note_id: selfHealing, note_title: title, category: '', lang: 'en' })
+  trackEvent({ event: 'note_view', note_id: selfHealing, note_title: title, category: window.__noteCategory ?? '', lang: 'en' })
 
   window.__trackShare = (noteId, method, lang) => {
     trackEvent({ event: 'share_click', note_id: noteId, method, lang })
