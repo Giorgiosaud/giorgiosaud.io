@@ -2,7 +2,7 @@
 draft: false
 title: "A Worker That Calls Claude Without Ever Seeing the API Key"
 description: "Cloudflare shipped federated_credentials bindings in open beta: the Worker calls the Claude API and the credential never enters its memory. How I'd set it up, the decisions I'd make in the federation rule, and what an open beta with no local signer costs today."
-publishDate: 2026-12-21
+publishDate: 2026-12-28
 cover: ../../../assets/images/worker-federated-credentials-anthropic.webp
 coverAlt: "A glass-box Worker passes a request through a slot in a locked door; the key floats on the other side of the door, out of the Worker's reach"
 selfHealing: wrkrth

@@ -2,7 +2,7 @@
 draft: false
 title: "Un Worker que llama a Claude sin ver nunca la API key"
 description: "Cloudflare sacó en open beta los bindings federated_credentials: el Worker llama a la API de Claude y la credencial nunca entra a su memoria. Cómo lo configuraría, qué decisiones tomaría en la federation rule y qué cuesta hoy un open beta sin signer local."
-publishDate: 2026-12-21
+publishDate: 2026-12-28
 cover: ../../../assets/images/worker-federated-credentials-anthropic.webp
 coverAlt: "Un Worker con forma de caja de cristal pasa una petición por una ranura hacia una puerta con candado; la llave flota del otro lado de la puerta, fuera del alcance del Worker"
 selfHealing: wrkrth
