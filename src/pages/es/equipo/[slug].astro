@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 
 const { member } = Astro.props
 ---
-<Base pathToTranslate={'home'}
+<Base pathToTranslate={'home'} contentGroup="team"
   description={member.data.resume}
   title={member.data.title}>
   <TeamPage member={member} />

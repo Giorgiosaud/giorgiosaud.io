@@ -39,6 +39,7 @@ const translations = {
     save: 'Save',
     edited: 'edited',
     confirmDelete: 'Delete this comment?',
+    anonymous: 'Anonymous',
   },
   es: {
     reply: 'Responder',
@@ -47,7 +48,8 @@ const translations = {
     cancel: 'Cancelar',
     save: 'Guardar',
     edited: 'editado',
-    confirmDelete: 'Eliminar este comentario?',
+    confirmDelete: '¿Eliminar este comentario?',
+    anonymous: 'Anónimo',
   },
 }
 
@@ -143,7 +145,7 @@ function handleReplySubmit(newComment: Comment) {
         >{(comment.authorName || "U")[0].toUpperCase()}</span
       >
     {/if}
-    <span class="author">{comment.authorName || "Anonymous"}</span>
+    <span class="author">{comment.authorName || t.anonymous}</span>
     <time class="time" datetime={comment.createdAt}>
       {formatDate(comment.createdAt)}
     </time>

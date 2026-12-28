@@ -17,9 +17,11 @@ const showDraftBadge = isDraftInDevMode(note.data)
         <div class="title" title={note.data.title}>
             <h2>{note.data.title}</h2>
         </div>
-        <figure>
-            <Image class="img" src={note.data.cover} alt={note.data.coverAlt} />
-        </figure>
+        {note.data.cover && (
+            <figure>
+                <Image class="img" src={note.data.cover} alt={note.data.coverAlt ?? ''} />
+            </figure>
+        )}
         <div class="description" title={note.data.description}>
             <p>{note.data.description}</p>
         </div>

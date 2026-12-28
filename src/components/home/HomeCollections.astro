@@ -36,7 +36,7 @@ const items = collections
   .sort((a, b) => a.title.localeCompare(b.title, lang))
 ---
 
-<section class="collections" aria-labelledby="collections-title">
+<section class="collections" aria-labelledby="collections-title" data-track-section="home_collections">
   <SectionHeader id="collections-title" title={lang === 'es' ? 'Colecciones' : 'Collections'} />
   <ul>
     {items.map(({ slug, title, count }) => (

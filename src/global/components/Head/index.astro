@@ -67,6 +67,7 @@ const canonicalUrl = new URL(
   <!-- GA4: consent defaults must be set before gtag.js loads -->
   <script>
     import { GA4_MEASUREMENT_ID } from "astro:env/client";
+    import { initSectionTracking, SITE_DESIGN } from "@helpers/datalayer";
     window.dataLayer = window.dataLayer || [];
     function gtag(..._args: unknown[]) { window.dataLayer.push(arguments); }
     window.gtag = gtag;
@@ -79,7 +80,15 @@ const canonicalUrl = new URL(
       wait_for_update: 500,
     });
     gtag('js', new Date());
-    gtag('config', GA4_MEASUREMENT_ID ?? '', { anonymize_ip: true, send_page_view: true });
+    // content_group is a built-in GA4 dimension (page type); site_design marks
+    // the design generation so before/after a redesign can be compared
+    gtag('config', GA4_MEASUREMENT_ID ?? '', {
+      anonymize_ip: true,
+      send_page_view: true,
+      content_group: document.documentElement.dataset.contentGroup ?? 'other',
+      site_design: SITE_DESIGN,
+    });
+    initSectionTracking();
   </script>
   <script async src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.GA4_MEASUREMENT_ID ?? ''}`}></script>
   <!-- End GA4 -->
