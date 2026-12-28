@@ -10,7 +10,7 @@ const { translatePath } = useTranslatedPath(lang)
 const es = lang === 'es'
 ---
 
-<Base title="Offline" pathToTranslate="home">
+<Base title="Offline" pathToTranslate="home" contentGroup="offline">
   <StatusHero title={t('offline.title')} description={t('offline.description')}>
     <button class="bp-btn bp-btn--lg" type="button" data-reload>
       {es ? 'Intentar de nuevo' : 'Try again'}

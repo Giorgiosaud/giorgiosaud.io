@@ -20,6 +20,8 @@ export interface Props {
   description?: string
   pathToTranslate: RouteNames
   pathToTranslateNote?: string
+  /** GA4 content group (page type); defaults to the route key */
+  contentGroup?: string
 }
 const {
   title,
@@ -27,11 +29,12 @@ const {
   lang = getLang(Astro.currentLocale),
   pathToTranslate = 'home',
   pathToTranslateNote,
+  contentGroup = pathToTranslate,
 } = Astro.props
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-content-group={contentGroup}>
   <Head
     title={title}
     description={description}

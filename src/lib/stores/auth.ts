@@ -1,3 +1,4 @@
+import { trackEvent } from '@helpers/datalayer'
 import { passkey, signIn, signOut, signUp } from '@lib/auth-client'
 import type { Session, User } from 'better-auth/types'
 import { atom, computed } from 'nanostores'
@@ -57,6 +58,10 @@ export async function initAuthState() {
 export async function loginWithEmail(email: string, password: string) {
   authErrorStore.set(null)
   isLoadingStore.set(true)
+  trackEvent({
+    event: 'login_start',
+    method: 'email',
+  })
   try {
     const result = await signIn.email({
       email,
@@ -70,6 +75,10 @@ export async function loginWithEmail(email: string, password: string) {
       return false
     }
     await initAuthState()
+    trackEvent({
+      event: 'login',
+      method: 'email',
+    })
     return true
   } catch (error) {
     console.error('Login error:', error)
@@ -106,6 +115,10 @@ export async function signUpWithEmail(
       return false
     }
     await initAuthState()
+    trackEvent({
+      event: 'sign_up',
+      method: 'email',
+    })
     return true
   } catch (error) {
     console.error('Signup error:', error)
@@ -125,12 +138,20 @@ export async function loginWithPasskey() {
   authErrorStore.set(null)
   isLoadingStore.set(true)
   try {
+    trackEvent({
+      event: 'login_start',
+      method: 'passkey',
+    })
     // Use signIn.passkey() - the correct method per Better Auth docs
     const result = await signIn.passkey({
       fetchOptions: {
         credentials: 'include',
         onSuccess: async () => {
           await initAuthState()
+          trackEvent({
+            event: 'login',
+            method: 'passkey',
+          })
           isLoadingStore.set(false)
         },
         onError: context => {
@@ -181,6 +202,11 @@ type OAuthProvider = 'github' | 'google' | 'facebook'
 function loginWithOAuthRedirect(provider: OAuthProvider) {
   authErrorStore.set(null)
   oauthLoadingStore.set(provider)
+  // The provider redirects away, so only the start is measurable here
+  trackEvent({
+    event: 'login_start',
+    method: provider,
+  })
   // Redirect to OAuth provider, return to current page after auth
   signIn.social({
     provider,
