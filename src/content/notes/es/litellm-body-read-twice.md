@@ -2,7 +2,7 @@
 draft: false
 title: "Dos parsers, un body: el bug de LiteLLM que dejaba salir las keys del proxy"
 description: "Un Content-Type de formulario escrito en mayúsculas y minúsculas hacía que la autenticación de LiteLLM viera un body vacío y el handler viera JSON. Qué dice el aviso, cómo reproduje el patrón en 30 líneas de Starlette, el test que lo atrapa y por qué un gateway de agentes no debería tener las keys de los proveedores a mano."
-publishDate: 2026-12-21
+publishDate: 2026-12-28
 cover: ../../../assets/images/litellm-body-read-twice.webp
 coverAlt: "Un sobre de request que pasa por dos lupas distintas: la primera lo ve vacío y la segunda ve adentro una llave que se escapa hacia afuera del gateway"
 selfHealing: twprsr

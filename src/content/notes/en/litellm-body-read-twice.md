@@ -2,7 +2,7 @@
 draft: false
 title: "Two parsers, one body: the LiteLLM bug that let the proxy's keys walk out"
 description: "A form Content-Type written in mixed case made LiteLLM's auth see an empty body while the route handler saw JSON. What the advisory says, how I reproduced the pattern in 30 lines of Starlette, the test that catches it, and why an agent gateway shouldn't keep provider keys within reach."
-publishDate: 2026-12-21
+publishDate: 2026-12-28
 cover: ../../../assets/images/litellm-body-read-twice.webp
 coverAlt: "A request envelope passing under two different magnifying glasses: the first sees it empty, the second sees a key inside slipping out of the gateway"
 selfHealing: twprsr
