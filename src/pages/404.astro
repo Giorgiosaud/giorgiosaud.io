@@ -29,7 +29,7 @@ const suggestions = (await getPublishedNotes(lang)).slice(0, 3)
   </StatusHero>
   {suggestions.length > 0 && (
     <section class="suggestions" aria-labelledby="suggestions-title" data-track-section="404_suggestions">
-      <SectionHeader title={es ? 'Opciones que puedo ofrecerte' : 'Options I can offer you'} id="suggestions-title" />
+      <SectionHeader title={es ? 'Mi modelo solo fue entrenado con estos posts ;)' : 'My model was only trained on these posts ;)'} id="suggestions-title" />
       <ul>
         {suggestions.map(note => (
           <li>
