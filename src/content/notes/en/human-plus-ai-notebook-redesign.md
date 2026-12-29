@@ -3,6 +3,8 @@ draft: false
 title: "Human + AI: What Changed After the Redesign, and Who Did What"
 description: "A week after Midnight and Brass, the notebook kept changing: no serifs, a gold glint, short codes you can type, a 404 that talks like a model and handwritten notes to self. This is the log of those changes, which ones came from my eye and which from the AI, and why a good base is what makes the pair work."
 publishDate: 2026-12-28
+cover: ../../../assets/images/human-plus-ai-notebook-redesign.webp
+coverAlt: "A notebook page made by two: a brass pencil circles a button freehand while a cyan code panel places a row inside an exact frame"
 selfHealing: hmnpls
 lang: en
 category: Development

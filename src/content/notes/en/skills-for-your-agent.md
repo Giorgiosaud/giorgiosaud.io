@@ -3,6 +3,8 @@ draft: false
 title: "Every Implementation Note Now Has a Skill for Your Agent (and You Can Read It First)"
 description: "The implementation notes in this notebook now ship a SKILL.md. One button copies a four-line prompt for your agent, an eye opens the skill so you can read it first, and the skill itself asks your agent to tell you when it's outdated. Why the prompt carries a link instead of the whole skill, and how it's built."
 publishDate: 2026-12-28
+cover: ../../../assets/images/skills-for-your-agent.webp
+coverAlt: "A note with a four-line prompt connected by a link to a file of steps for the agent, with a brass eye on top to read it first"
 selfHealing: skllnk
 lang: en
 category: Development

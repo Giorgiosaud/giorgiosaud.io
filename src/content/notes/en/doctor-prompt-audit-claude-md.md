@@ -3,6 +3,8 @@ draft: false
 title: "I Ran /doctor prompt-audit on My CLAUDE.md Files: No Shouting, Plenty of Stale Facts"
 description: "How to use Claude Code's /doctor prompt-audit to review the CLAUDE.md files, memory rules and skills your agent loads, what it checks, what it won't touch, and what it found in this notebook: not old-model prompting, but docs that drifted away from the code."
 publishDate: 2026-12-28
+cover: ../../../assets/images/doctor-prompt-audit-claude-md.webp
+coverAlt: "A document with five highlighted lines facing a cyan code panel; a brass magnifying glass shows that those lines no longer match the code"
 selfHealing: dctrpr
 lang: en
 category: Development

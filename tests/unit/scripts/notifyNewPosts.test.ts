@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { type PostMeta, planNotifications } from '../../../scripts/notifyNewPosts'
+import {
+  type PostMeta,
+  planNotifications,
+  waitUntilLive,
+} from '../../../scripts/notifyNewPosts'
 
 const SITE = 'https://www.giorgiosaud.io'
 
@@ -85,5 +89,27 @@ describe('planNotifications', () => {
     )
     expect(decisions.map(d => d.action)).toEqual(['skip', 'skip'])
     expect(decisions[1]).toMatchObject({ reason: 'live check failed: ECONNRESET' })
+  })
+})
+
+describe('waitUntilLive', () => {
+  const noWait = async () => {}
+  const url = `${SITE}/notebook/abcdfg/`
+
+  it('returns true as soon as the post answers 200', async () => {
+    const statuses = [404, 404, 200]
+    const fetchImpl = vi.fn(
+      async () => new Response(null, { status: statuses.shift() ?? 500 }),
+    ) as unknown as typeof fetch
+    expect(await waitUntilLive(url, { fetchImpl, wait: noWait })).toBe(true)
+    expect(fetchImpl).toHaveBeenCalledTimes(3)
+  })
+
+  it('gives up after the last attempt, retrying through network errors', async () => {
+    const fetchImpl = vi.fn(async () => {
+      throw new Error('offline')
+    }) as unknown as typeof fetch
+    expect(await waitUntilLive(url, { attempts: 3, fetchImpl, wait: noWait })).toBe(false)
+    expect(fetchImpl).toHaveBeenCalledTimes(3)
   })
 })
