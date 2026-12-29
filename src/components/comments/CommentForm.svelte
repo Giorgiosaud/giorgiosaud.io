@@ -110,7 +110,7 @@ async function handleSubmit(e: Event) {
     bind:value={content}
     placeholder={t.writeComment}
     aria-label={t.writeComment}
-    class="bp-input"
+    class="bp-input site-input--lined"
     rows="3"
     maxlength="5000"
     disabled={isSubmitting}
@@ -148,7 +148,7 @@ async function handleSubmit(e: Event) {
         >{t.cancel}</button
       >
     {/if}
-    <button type="submit" disabled={!canSubmit} class="bp-btn bp-btn--sm">
+    <button type="submit" disabled={!canSubmit} class="bp-btn bp-btn--sm site-btn--glint">
       {isSubmitting ? "…" : t.post}
     </button>
   </div>

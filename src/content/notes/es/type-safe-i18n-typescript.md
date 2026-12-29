@@ -6,7 +6,9 @@ description: "Aprende a construir un sistema de internacionalización type-safe 
 publishDate: 2026-01-02
 cover: ../../../assets/images/type-safe-i18n-typescript.png
 coverAlt: Ilustración de i18n Type-Safe
-selfHealing: typsf1
+selfHealing: typsfn
+legacySelfHealing:
+  - "typsf1"
 lang: es
 category: Development
 author: 000001-jorge-saud

@@ -7,7 +7,7 @@ cover: ../../../assets/images/claude-api-load-indicator.png
 coverAlt: Terminal showing Claude API load indicator
 selfHealing: bldngc
 lang: en
-category: devops
+category: DevOps
 author: 000001-jorge-saud
 collections:
   - architecture

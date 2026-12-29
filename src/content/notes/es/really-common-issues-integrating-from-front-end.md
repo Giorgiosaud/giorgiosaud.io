@@ -2,11 +2,13 @@
 fmContentType: Notas
 draft: false
 title: "El header CSP: qué es y qué puede restringir"
-selfHealing: "000001"
+selfHealing: thcsph
+legacySelfHealing:
+  - "000001"
 description: Descubre cómo implementar Content Security Policy (CSP) para proteger tu sitio web de ataques XSS e inyección de datos.
 starred: true
 publishDate: 2021-05-12T15:39:00.000Z
-category: integration
+category: Integration
 collections:
   - integration
   - common-issues

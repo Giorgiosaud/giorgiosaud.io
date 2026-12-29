@@ -1,11 +1,13 @@
 ---
 draft: false
-selfHealing: GSWBRL
+selfHealing: ngrdcl
+legacySelfHealing:
+  - "GSWBRL"
 title: "One Grid Class for Responsive Layouts, No Media Queries"
 resume: "Effortless Grids: A Simpler Way to Build Responsive Layouts based on Kevin Powell"
 description: Create stunning responsive layouts effortlessly with a single grid class. Simplify your design process and enhance your site's flexibility!
 publishDate: 2025-08-04T22:00:00.000Z
-category: development
+category: Development
 author: 000001-jorge-saud
 collections:
   - migration

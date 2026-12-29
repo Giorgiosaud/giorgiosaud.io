@@ -1,7 +1,9 @@
 ---
 draft: false
 title: "Ways to Load CSS: Inline, Internal and the link Tag"
-selfHealing: "000004"
+selfHealing: wystld
+legacySelfHealing:
+  - "000004"
 description: Discover effective tag link recommendations to optimize CSS performance and enhance your website's loading speed.
 publishDate: 2023-05-08T15:39:00.000Z
 category: Tutorials

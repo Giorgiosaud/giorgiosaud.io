@@ -4,10 +4,12 @@ title: Lo que espero de MCP en el nuevo mundo de la IA
 description: MCP is set to revolutionize AI by enabling secure, personalized interactions with apps, making technology smarter and more useful for everyone.
 cover: ../../../assets/images/mcps-role-in-the-future-of-ai-technology.png
 coverAlt: El futuro cercano de la IA con MCP
-selfHealing: MCPNRF
+selfHealing: whtxpc
+legacySelfHealing:
+  - "MCPNRF"
 slug: rol-de-mcp-en-el-futuro-cercano
 publishDate: 2025-09-14T03:00:00.000Z
-category: AI
+category: IA
 author: 000001-jorge-saud
 collections:
    - ai

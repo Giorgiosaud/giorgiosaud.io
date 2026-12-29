@@ -37,8 +37,8 @@ const menuItems = [
 ---
 
 <nav class="site-nav" aria-label="Site header" data-track-section="nav">
-  <a class="logo" href={translatePath('home', lang)}>
-    Giorgiosaud<span class="logo-accent">.io</span>
+  <a class="logo site-glint" href={translatePath('home', lang)}>
+    <span class="glint-text">Giorgiosaud</span><span class="logo-accent glint-text">.io</span>
   </a>
 
   <div class="links">
@@ -102,10 +102,6 @@ const menuItems = [
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-
-    .logo-accent {
-      color: var(--site-color-accent-on-dark);
-    }
   }
 
   .links {

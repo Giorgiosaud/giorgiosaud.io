@@ -5,7 +5,9 @@ description: "Un bug crítico en el JSON.parse de Node 26 deja la memoria corrup
 publishDate: 2026-12-18
 cover: ../../../assets/images/node-26-json-parse-try-catch.webp
 coverAlt: "Un par de llaves agrietadas atrapadas en una red de seguridad, mientras una gota se filtra por la red y corrompe algunos bloques de memoria debajo"
-selfHealing: nd26nd
+selfHealing: ndjsnp
+legacySelfHealing:
+  - "nd26nd"
 lang: es
 category: Security
 author: 000001-jorge-saud

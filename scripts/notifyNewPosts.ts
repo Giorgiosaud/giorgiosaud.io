@@ -29,6 +29,8 @@ export interface PostMeta {
   slug: string
   title: string
   excerpt?: string
+  /** The note had another selfHealing code before (already published) */
+  renamed?: boolean
 }
 
 export type Decision =
@@ -63,7 +65,12 @@ export async function collectPosts(pattern: string): Promise<PostMeta[]> {
       file
         .replace(/.*\//, '')
         .replace(/\.mdx?$/, '')
-    posts.push({ slug, title: fm.title || slug, excerpt: fm.description })
+    posts.push({
+      slug,
+      title: fm.title || slug,
+      excerpt: fm.description,
+      renamed: 'legacySelfHealing' in fm,
+    })
   }
   return posts
 }
@@ -81,6 +88,16 @@ export async function planNotifications(
 
   for (const en of enPosts) {
     if (notified.has(en.slug)) continue
+
+    // A code rename is not a new post: it was announced under its old code
+    if (en.renamed) {
+      decisions.push({
+        action: 'record',
+        slug: en.slug,
+        reason: 'renamed selfHealing code',
+      })
+      continue
+    }
 
     const es = esBySlug.get(en.slug)
     if (!es) {

@@ -1,11 +1,13 @@
 ---
 draft: false
-selfHealing: "000011"
+selfHealing: smplfd
+legacySelfHealing:
+  - "000011"
 starred: true
 title: Simplified Explanation of the Singleton Design Pattern
 description: Discover the Singleton Design Pattern with simplified explanations and practical examples for effective application configuration and state management.
 publishDate: 2023-11-14T14:39:00.000Z
-category: development
+category: Development
 author: 000001-jorge-saud
 collections:
   - architecture

@@ -72,6 +72,7 @@
     color: var(--bp-color-text);
     border-block: 1px solid var(--bp-color-border);
     font-family: var(--site-font-display);
+    font-weight: var(--site-font-display-weight);
     font-size: 1.75rem;
     line-height: 1.25;
   }

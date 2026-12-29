@@ -1,10 +1,12 @@
 ---
 draft: false
 title: "Venezuela 2026: El 'Clean Install' del Hardware Nacional"
-selfHealing: VPRNF2
+selfHealing: vnzcln
+legacySelfHealing:
+  - "VPRNF2"
 description: Estrategia de orquestación de recursos, dolarización y el nuevo algoritmo social para la reconstrucción industrial de Venezuela.
 publishDate: 2026-01-12T17:30:00.000Z
-category: strategy
+category: Strategy
 author: 000001-jorge-saud
 collections:
     - strategy

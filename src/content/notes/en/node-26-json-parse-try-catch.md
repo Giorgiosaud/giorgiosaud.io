@@ -5,7 +5,9 @@ description: "A critical bug in Node 26's JSON.parse leaves memory corrupted aft
 publishDate: 2026-12-18
 cover: ../../../assets/images/node-26-json-parse-try-catch.webp
 coverAlt: "A cracked pair of curly braces caught in a safety net, while a drip leaks through the net and corrupts some of the memory blocks below"
-selfHealing: nd26nd
+selfHealing: ndjsnp
+legacySelfHealing:
+  - "nd26nd"
 lang: en
 category: Security
 author: 000001-jorge-saud

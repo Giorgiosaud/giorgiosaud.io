@@ -1,23 +1,51 @@
 ---
+import { getPublishedNotes } from '@helpers/collections'
+import { formatNoteDate, noteHref } from '@helpers/notes'
 import { getLang, useTranslatedPath, useTranslations } from '@i18n/utils'
 import '@be-partner-labs/ds/components/button'
 
 const lang = getLang(Astro.currentLocale)
 const t = useTranslations(lang)
 const { translatePath } = useTranslatedPath(lang)
+
+// The motto, backed by proof: the latest entry in the notebook
+const [latest] = await getPublishedNotes(lang)
+const es = lang === 'es'
+const label = es ? 'Nota para mí' : 'Note to self'
+const latestLabel = es ? 'Lo último que aprendí' : 'Latest thing I learned'
 ---
 
 <section class="home-cta full-width" data-track-section="home_cta">
   <div class="inner">
-    <p>{t('cta.description')}</p>
-    <a class="bp-btn bp-btn--lg on-brass" href={translatePath('notebook', lang)}>{t('cta.action')}</a>
+    <figure class="motto">
+      <figcaption>{label}</figcaption>
+      <blockquote><p>{t('cta.description')}</p></blockquote>
+    </figure>
+    <div class="proof">
+      {latest && (
+        <a class="latest" href={noteHref(latest, lang)}>
+          <span class="latest-label">
+            {latestLabel} · <time datetime={latest.data.publishDate.toISOString()}>{formatNoteDate(latest.data.publishDate, lang)}</time>
+          </span>
+          <span class="latest-title">{latest.data.title}</span>
+        </a>
+      )}
+      <a class="bp-btn on-brass" href={translatePath('notebook', lang)}>{t('cta.action')}</a>
+    </div>
   </div>
 </section>
 
 <style>
-  /* Closing brass band: the one place the brand color is a large field */
+  /* Closing brass band: the one place the brand color is a large field.
+     Faint ruled lines make it the notebook page the hero grid starts. */
   .home-cta {
-    background: var(--bp-primary);
+    --_rule: color-mix(in srgb, var(--bp-primary-fg) 9%, transparent);
+    background-color: var(--bp-primary);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(2.5rem - 1px),
+      var(--_rule) calc(2.5rem - 1px) 2.5rem
+    );
     color: var(--bp-primary-fg);
     padding-block: var(--bp-space-16);
   }
@@ -28,14 +56,83 @@ const { translatePath } = useTranslatedPath(lang)
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-end;
-    gap: var(--bp-space-8);
+    gap: var(--bp-space-10) var(--bp-space-8);
   }
 
-  p {
+  .motto {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-4);
+  }
+
+  figcaption,
+  .latest-label {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+  }
+
+  figcaption {
+    padding-bottom: var(--bp-space-3);
+    border-bottom: 1px solid var(--bp-primary-fg);
+    max-width: 24rem;
+  }
+
+  blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  blockquote p {
     font-family: var(--site-font-display);
+    font-weight: var(--site-font-display-weight);
     font-size: clamp(2.25rem, 4.4vw, 3.5rem);
     line-height: 1.05;
     max-width: 16ch;
+    margin: 0;
+
+    &::before {
+      content: '“';
+    }
+
+    &::after {
+      content: '”';
+    }
+  }
+
+  .proof {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bp-space-5);
+    max-width: 26rem;
+  }
+
+  .latest {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+    padding-left: var(--bp-space-4);
+    border-left: 1px solid var(--bp-primary-fg);
+    color: var(--bp-primary-fg);
+    text-decoration: none;
+
+    &:hover .latest-title {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--bp-primary-fg);
+    }
+  }
+
+  .latest-title {
+    font-weight: var(--bp-font-weight-semibold);
+    font-size: 1.0625rem;
+    line-height: 1.35;
   }
 
   /* Midnight button on brass: Level 2 tokens only (DS rule E1) */

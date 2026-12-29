@@ -32,7 +32,7 @@ const { title, description, showButtons = true } = Astro.props
     {showButtons &&(
       <div class="hero__buttons">
         <a
-        class="bp-btn bp-btn--lg"
+        class="bp-btn site-btn--glint"
         href={translatePath("notebook", lang)}
         >
         <Icon name="Note" />
@@ -42,7 +42,7 @@ const { title, description, showButtons = true } = Astro.props
       href="https://github.com/giorgiosaud"
       rel="noopener"
       target="_blank"
-      class="bp-btn bp-btn--lg bp-btn--secondary"
+      class="bp-btn bp-btn--secondary"
       ><Icon name="GitHub" />
       <span>{t("hero.githubProfileButton")}</span>
     </a>

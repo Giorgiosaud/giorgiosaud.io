@@ -14,6 +14,8 @@ export const noteSchema = ({ image }: { image: () => z.ZodType }) =>
     description: z.string().optional(),
     starred: z.boolean().optional(),
     selfHealing: z.string().regex(SELF_HEALING_REGEX).length(6),
+    /** Codes this note used before; they keep redirecting and keep its comments */
+    legacySelfHealing: z.array(z.string()).optional(),
     cover: image().optional(),
     coverAlt: z.string().optional(),
     image: z

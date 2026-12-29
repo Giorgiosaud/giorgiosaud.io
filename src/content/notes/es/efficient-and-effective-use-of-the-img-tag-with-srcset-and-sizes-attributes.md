@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: "000002"
+selfHealing: srcstn
+legacySelfHealing:
+  - "000002"
 title: "srcset y sizes: deja de servir imágenes 2x a pantallas 1x"
 description: Aprende a usar la etiqueta <img> con srcset y sizes para optimizar imágenes y mejorar el rendimiento en dispositivos variados.
 publishDate: 2023-05-08T15:39:00.000Z

@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: GSWBRL
+selfHealing: ngrdcl
+legacySelfHealing:
+  - "GSWBRL"
 title: "Una sola clase de grid para layouts responsivos, sin media queries"
 description: Cómo construir layouts flexibles y bonitos usando una sola clase utilitaria de CSS grid—sin frameworks.
 publishDate: 2025-08-04T22:00:00.000Z

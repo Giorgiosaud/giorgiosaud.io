@@ -4,7 +4,9 @@ description: Learn about the new Summary API, which enables browsers to generate
 publishDate: 2025-09-25T13:15:32.449Z
 cover: ../../../assets/images/summary_api.png
 coverAlt: Summary API illustration
-selfHealing: SMMPPN
+selfHealing: thnwsm
+legacySelfHealing:
+  - "SMMPPN"
 draft: false
 lang: en
 slug: introduccion-a-api-summary

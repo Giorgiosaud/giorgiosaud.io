@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: "000006"
+selfHealing: pgntrn
+legacySelfHealing:
+  - "000006"
 title: Paginator in astro do it like a pro
 description: Master pagination in Astro with our pro guide, optimizing your blog for speed and efficiency while enhancing user experience.
 publishDate: 2024-05-21T13:45:00.000Z

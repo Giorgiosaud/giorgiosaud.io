@@ -4,7 +4,7 @@ title: "Re-plataformando Venezuela: La Perspectiva de un Arquitecto de Solucione
 selfHealing: rpltfr
 description: "Priorizando la automatización en las industrias clave de Venezuela—Petróleo, Minería y Turismo—durante la nueva era de inversión."
 publishDate: 2026-01-10T08:00:00.000Z
-category: strategy
+category: Strategy
 author: 000001-jorge-saud
 collections:
   - architecture

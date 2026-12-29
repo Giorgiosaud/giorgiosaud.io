@@ -65,18 +65,18 @@ const initialError = errorCode
   >
     <div class="bp-field field-name">
       <label class="bp-field__label" for="contact-name">{tx('contact.name.placeholder')}</label>
-      <input class="bp-input" id="contact-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder=" " />
+      <input class="bp-input site-input--line" id="contact-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder=" " />
     </div>
 
     <div class="bp-field field-email">
       <label class="bp-field__label" for="contact-email">{tx('contact.email.placeholder')}</label>
-      <input class="bp-input" id="contact-email" name="email" type="email" autocomplete="email" required placeholder=" " />
+      <input class="bp-input site-input--line" id="contact-email" name="email" type="email" autocomplete="email" required placeholder=" " />
     </div>
 
     <div class="bp-field field-message">
       <label class="bp-field__label" for="contact-message">{tx('contact.message.placeholder')}</label>
       <textarea
-        class="bp-input message-input"
+        class="bp-input site-input--lined message-input"
         id="contact-message"
         name="message"
         rows="7"
@@ -102,7 +102,7 @@ const initialError = errorCode
       <div class="cf-turnstile field-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="auto" data-language={lang}></div>
     )}
 
-    <button class="bp-btn submit" type="submit" data-contact-submit>{tx('contact.submit')}</button>
+    <button class="bp-btn site-btn--glint submit" type="submit" data-contact-submit>{tx('contact.submit')}</button>
   </form>
 </div>
 

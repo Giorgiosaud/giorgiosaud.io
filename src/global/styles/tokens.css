@@ -6,7 +6,7 @@
  * Midnight & Brass):
  *   1. one seed fill color (brass) plus a bronze text accent that passes AA,
  *   2. ivory / midnight neutrals for light and dark mode,
- *   3. the self-hosted brand fonts (Gloock display, Schibsted Grotesk text,
+ *   3. the self-hosted brand fonts (Bricolage Grotesque display, Schibsted Grotesk text,
  *      IBM Plex Mono metadata),
  *   4. editorial shape rules: 2px corners and no shadows; sections are
  *      separated by 1px borders instead.
@@ -26,6 +26,8 @@
     /* Midnight on brass: 7.6:1 in both modes */
     --bp-primary-fg: #0b1526;
     --bp-primary-hover: #b48f3a;
+    /* Pale gold highlight for the hover glint (logo, primary CTAs) */
+    --site-color-glint: #fff1c4;
 
     /* Ivory paper in light mode, midnight in dark mode */
     --bp-color-bg: light-dark(#f7f5f0, #0b1526);
@@ -39,8 +41,13 @@
     --bp-font-sans:
       "Schibsted Grotesk", "Schibsted Grotesk Fallback", system-ui, sans-serif;
     --bp-font-mono: "IBM Plex Mono", ui-monospace, monospace;
-    /* Display serif for h1-h3 and pull quotes; Gloock ships one weight (400) */
-    --site-font-display: "Gloock", Georgia, serif;
+    /* Display sans for h1-h3 and pull quotes; only the 600 weight is loaded */
+    --site-font-display:
+      "Bricolage Grotesque", "Schibsted Grotesk", system-ui, sans-serif;
+    --site-font-display-weight: 600;
+
+    /* Inputs: 40px tall at 1rem instead of the DS 48px+ (DS Level 2 tokens) */
+    --input-padding: var(--bp-space-2) var(--bp-space-3);
 
     /* 2px corners everywhere; --bp-radius-full stays for avatars and dots */
     --bp-radius: 2px;

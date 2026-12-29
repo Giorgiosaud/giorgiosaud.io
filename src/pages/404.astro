@@ -20,10 +20,10 @@ const suggestions = (await getPublishedNotes(lang)).slice(0, 3)
 
 <Base title={es ? 'Página no encontrada' : 'Not Found'} pathToTranslate="home" contentGroup="404">
   <StatusHero title={t('notFound.title')} description={description}>
-    <a class="bp-btn bp-btn--lg" href={translatePath('notebook', lang)}>
+    <a class="bp-btn site-btn--glint" href={translatePath('notebook', lang)}>
       {es ? 'Ir al cuaderno' : 'Go to the notebook'}
     </a>
-    <a class="bp-btn bp-btn--lg on-dark" href={translatePath('home', lang)}>
+    <a class="bp-btn on-dark" href={translatePath('home', lang)}>
       {es ? 'Volver al inicio' : 'Back home'}
     </a>
   </StatusHero>

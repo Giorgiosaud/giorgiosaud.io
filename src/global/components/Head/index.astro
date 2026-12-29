@@ -4,7 +4,7 @@ import Favicons from './Favicons.astro'
 import PWA from './PWA.astro'
 
 // Self-hosted fonts via fontsource (faster, no external requests)
-import '@fontsource/gloock/400.css'
+import '@fontsource/bricolage-grotesque/600.css'
 import '@fontsource/schibsted-grotesk/400.css'
 import '@fontsource/schibsted-grotesk/500.css'
 import '@fontsource/schibsted-grotesk/600.css'
@@ -13,7 +13,7 @@ import '@fontsource/ibm-plex-mono/400.css'
 import '@fontsource/ibm-plex-mono/500.css'
 
 // Import font files for preloading (breaks critical request chain)
-import gloock400 from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url'
+import bricolage600 from '@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-600-normal.woff2?url'
 import schibsted400 from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2?url'
 import schibsted600 from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2?url'
 
@@ -57,7 +57,7 @@ const canonicalUrl = new URL(
   <style is:inline>@layer bp-tokens, site-tokens, bp-reset, site-base, bp-grid, bp-components, bp-utilities;</style>
   <link rel="canonical" href={canonicalUrl} />
   <!-- Preload critical fonts to break request chain -->
-  <link rel="preload" href={gloock400} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href={bricolage600} as="font" type="font/woff2" crossorigin="anonymous" />
   <link rel="preload" href={schibsted400} as="font" type="font/woff2" crossorigin="anonymous" />
   <link rel="preload" href={schibsted600} as="font" type="font/woff2" crossorigin="anonymous" />
 

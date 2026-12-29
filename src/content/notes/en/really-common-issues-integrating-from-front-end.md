@@ -1,10 +1,12 @@
 ---
 draft: false
 title: "The CSP Header: What It Is and What It Can Restrict"
-selfHealing: "000001"
+selfHealing: thcsph
+legacySelfHealing:
+  - "000001"
 description: Learn how to implement Content Security Policy (CSP) to enhance your website's security against XSS attacks and data injection.
 publishDate: 2021-05-12T15:39:00.000Z
-category: integration
+category: Integration
 author: 000001-jorge-saud
 collections:
   - integration

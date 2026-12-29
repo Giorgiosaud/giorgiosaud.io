@@ -8,7 +8,7 @@ starred: false
 cover: ../../../assets/images/better-auth-drizzle-neon-astro.png
 coverAlt: Authentication flow with Drizzle and Neon database on a dark background
 lang: en
-category: development
+category: Development
 author: 000001-jorge-saud
 collections:
   - backend

@@ -1,11 +1,13 @@
 ---
 draft: false
-selfHealing: LYRCSS
+selfHealing: hwslyr
+legacySelfHealing:
+  - "LYRCSS"
 starred: true
 title: "Cómo uso @layer en CSS para organizar los estilos de mi proyecto"
 description: Descubre cómo la regla @layer de CSS ayuda a estructurar y priorizar estilos de forma moderna y mantenible.
 publishDate: 2025-07-28T16:00:00.000Z
-category: migración
+category: Migración
 author: 000001-jorge-saud
 collections:
   - frontend
