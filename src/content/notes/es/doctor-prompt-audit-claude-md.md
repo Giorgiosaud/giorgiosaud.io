@@ -3,6 +3,8 @@ draft: false
 title: "Corrí /doctor prompt-audit en mis CLAUDE.md: cero gritos, varios datos viejos"
 description: "Cómo usar /doctor prompt-audit de Claude Code para revisar los CLAUDE.md, las reglas de memoria y los skills que carga tu agente, qué revisa, qué no toca y qué encontró en este cuaderno: no prompts de modelos antiguos, sino documentación que se quedó atrás del código."
 publishDate: 2026-12-28
+cover: ../../../assets/images/doctor-prompt-audit-claude-md.webp
+coverAlt: "Un documento con cinco líneas resaltadas frente a un panel de código cyan; una lupa latón muestra que esas líneas ya no coinciden con el código"
 selfHealing: dctrpr
 lang: es
 category: Development

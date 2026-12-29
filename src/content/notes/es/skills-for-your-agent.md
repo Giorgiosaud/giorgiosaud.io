@@ -3,6 +3,8 @@ draft: false
 title: "Cada nota de implementación ahora trae un skill para tu agente (y puedes leerlo antes)"
 description: "Las notas de implementación de este cuaderno ahora traen un SKILL.md. Un botón copia un prompt de cuatro líneas para tu agente, un ojito abre el skill para que lo leas antes, y el skill le pide a tu agente avisarte cuando esté desactualizado. Por qué el prompt lleva un link y no el skill completo, y cómo está hecho."
 publishDate: 2026-12-28
+cover: ../../../assets/images/skills-for-your-agent.webp
+coverAlt: "Una nota con un prompt de cuatro líneas que se conecta por un link a un archivo de pasos para el agente, con un ojo latón encima para leerlo antes"
 selfHealing: skllnk
 lang: es
 category: Development

@@ -3,6 +3,8 @@ draft: false
 title: "Humano + IA: qué cambió después del rediseño, y quién hizo qué"
 description: "Una semana después de Midnight and Brass el cuaderno siguió cambiando: sin serifas, un brillo dorado, códigos cortos que puedes escribir, un 404 que habla como un modelo y notas para mí escritas a mano. Este es el registro de esos cambios, cuáles salieron de mi ojo y cuáles de la IA, y por qué una buena base es lo que hace que la dupla funcione."
 publishDate: 2026-12-28
+cover: ../../../assets/images/human-plus-ai-notebook-redesign.webp
+coverAlt: "Una página de cuaderno hecha a dos manos: un lápiz latón encierra un botón en un círculo a mano alzada mientras un panel de código cyan ubica una fila con un marco exacto"
 selfHealing: hmnpls
 lang: es
 category: Development
