@@ -98,6 +98,6 @@ You can do the same with headers to keep them anchored during transitions:
 
 ## Browser support
 
-As of early 2026 this is in Chrome, Edge, Firefox, and Safari. For older browsers, the `@view-transition` rule is simply ignored — users get normal instant navigation, which is what they always had. Progressive enhancement for free.
+As of early 2026, cross-document view transitions (the `@view-transition` rule used here) work in Chrome, Edge and Safari. Firefox supports same-document view transitions, but cross-document support is still partial, so there you get a normal navigation. For older browsers, the `@view-transition` rule is simply ignored — users get normal instant navigation, which is what they always had. Progressive enhancement for free.
 
 Worth keeping in mind: each `view-transition-name` must be unique on the page or the browser won't know what to animate.

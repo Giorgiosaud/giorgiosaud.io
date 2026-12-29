@@ -124,6 +124,6 @@ Y si quieres slides direccionales:
 
 ## Soporte actual
 
-A principios de 2026, Chrome, Edge, Firefox y Safari ya soportan View Transitions. Y si algún navegador viejo no lo entiende, simplemente ignora el `@view-transition` — sin errores, sin nada roto.
+A principios de 2026, las view transitions entre documentos (la regla `@view-transition` que usamos aquí) funcionan en Chrome, Edge y Safari. Firefox soporta las de un mismo documento, pero entre páginas su soporte todavía es parcial, así que ahí ves una navegación normal. Y si algún navegador viejo no lo entiende, simplemente ignora el `@view-transition` — sin errores, sin nada roto.
 
 Navegas entre páginas en este sitio y ya lo estás viendo en acción. Vale la pena tenerlo en cuenta para cualquier sitio multipágina.

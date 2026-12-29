@@ -1,0 +1,168 @@
+---
+/**
+ * "This note has a skill" box at the top of an implementation note.
+ * Use skill: copies a short prompt (shown in full here) that links to the
+ * SKILL.md, so the reader sees every line they hand to their agent.
+ * View skill: opens the raw SKILL.md, for whoever wants to read it first.
+ */
+import { buildSkillPrompt, skillPath } from '@helpers/skills'
+
+interface Props {
+  code: string
+  lang: 'en' | 'es'
+}
+
+const { code, lang } = Astro.props
+const es = lang === 'es'
+const prompt = buildSkillPrompt(code, lang)
+const t = es
+  ? {
+      label: 'Skill para tu agente',
+      text: 'Esta nota tiene una versión para agentes de IA. El botón copia este prompt: tu agente lee el skill, te dice qué le aporta a tu proyecto y espera tu OK.',
+      use: 'Usar skill',
+      view: 'Ver skill',
+      copied: 'Copiado. Pégalo en tu agente.',
+      note: '',
+    }
+  : {
+      label: 'Skill for your agent',
+      text: 'This note has a version for AI agents. The button copies this prompt: your agent reads the skill, tells you what it brings to your project and waits for your OK.',
+      use: 'Use skill',
+      view: 'View skill',
+      copied: 'Copied. Paste it in your agent.',
+      note: '',
+    }
+---
+
+<aside class="skill-box" aria-label={t.label} data-skill-box data-code={code} data-lang={lang}>
+  <p class="label">{t.label}</p>
+  <p class="text">{t.text}{t.note && <> {t.note}</>}</p>
+  <pre class="prompt"><code>{prompt}</code></pre>
+  <div class="actions">
+    <button type="button" class="bp-btn skill-use" data-skill-copy={prompt} data-copied={t.copied}>
+      {t.use}
+    </button>
+    <a class="skill-view" href={skillPath(code, lang)} target="_blank" rel="noopener" data-skill-view>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      {t.view}
+    </a>
+    <p class="status" role="status" aria-live="polite" data-skill-status></p>
+  </div>
+</aside>
+
+<script>
+  import { trackEvent } from '@helpers/datalayer'
+
+  function initSkillBoxes() {
+    document.querySelectorAll<HTMLElement>('[data-skill-box]').forEach(box => {
+      if (box.dataset.ready) return
+      box.dataset.ready = 'true'
+      const note_id = box.dataset.code ?? ''
+      const lang = box.dataset.lang === 'es' ? 'es' : 'en'
+      const button = box.querySelector<HTMLButtonElement>('[data-skill-copy]')
+      const status = box.querySelector<HTMLElement>('[data-skill-status]')
+      let timer: number | undefined
+
+      button?.addEventListener('click', async () => {
+        if (!navigator.clipboard) return
+        await navigator.clipboard.writeText(button.dataset.skillCopy ?? '')
+        if (status) {
+          status.textContent = button.dataset.copied ?? ''
+          window.clearTimeout(timer)
+          timer = window.setTimeout(() => {
+            status.textContent = ''
+          }, 2500)
+        }
+        trackEvent({ event: 'skill_action', note_id, action: 'copy_prompt', lang })
+      })
+
+      box.querySelector('[data-skill-view]')?.addEventListener('click', () => {
+        trackEvent({ event: 'skill_action', note_id, action: 'view', lang })
+      })
+    })
+  }
+
+  initSkillBoxes()
+  document.addEventListener('astro:page-load', initSkillBoxes)
+</script>
+
+<style>
+  .skill-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-3);
+    margin-block: 0 var(--bp-space-10);
+    padding: var(--bp-space-5) 0 var(--bp-space-5) var(--bp-space-5);
+    border-left: 2px solid var(--site-color-accent);
+    border-block: 1px solid var(--bp-color-border);
+  }
+
+  .label {
+    font-family: var(--bp-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--bp-color-text-muted);
+    margin: 0;
+    padding: 0;
+  }
+
+  .text {
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: 42rem;
+  }
+
+  .prompt {
+    margin: 0;
+    padding: var(--bp-space-3) var(--bp-space-4);
+    background: var(--bp-color-bg-subtle);
+    border: 1px solid var(--bp-color-border);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bp-space-3) var(--bp-space-5);
+  }
+
+  .skill-view {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bp-space-2);
+    min-height: 44px;
+    color: var(--site-color-accent);
+    font-weight: var(--bp-font-weight-semibold);
+    text-decoration: none;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--bp-focus-ring);
+    }
+  }
+
+  .status {
+    margin: 0;
+    padding: 0;
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    color: var(--bp-color-text-muted);
+  }
+</style>

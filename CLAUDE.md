@@ -228,3 +228,10 @@ Located in `scripts/generateSelfHealingCode.ts`.
 - Never add them to the file until the owner approves each one; the owner usually rewrites them in their own words, and that version is the one that ships.
 - Voice: short, personal, with a dev metaphor when it fits (rollback, bug, demo, prompt). Themes: gratitude to life, family, health, continuous improvement, never forgetting where we come from, staying human next to AI.
 - Avoid generic motivational-poster phrasing; if a line could be on a mug, it is not one of these.
+
+## Skills (agent versions of implementation notes)
+
+- One file per note and language: `src/skills/{en,es}/<selfHealing>.md`, SKILL.md format (frontmatter `name` in kebab-case, same in both languages, and a one-line `description` with "Use when ..." triggers). Both languages are required (a test checks it).
+- Served at `/notebook/<code>/SKILL.md` and `/es/cuaderno/<code>/SKILL.md`; the route appends the "Keeping this skill current" footer, so don't write it in the file. Helpers in `src/helpers/skills.ts`.
+- The note page shows the skill box (`SkillBox.astro`) when a skill exists for that code and language. The copied prompt stays short and links the skill on purpose: long pastes become an unread "Pasted text" attachment.
+- When a new implementation note ships, propose its skill in the same PR. Only facts from the note; no invented APIs or flags.

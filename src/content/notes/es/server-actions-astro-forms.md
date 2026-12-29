@@ -51,6 +51,10 @@ import { z } from "astro:schema";
 
 const EmailService = new EMAIL_SERVICE(EMAIL_SERVICE_API_KEY);
 
+// Nunca metas input del usuario en el HTML tal cual
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c);
+
 export const sendEmail = defineAction({
   accept: "form",
 
@@ -66,9 +70,9 @@ export const sendEmail = defineAction({
       to: [EMAIL_SERVICE_TO_EMAIL],
       subject: `Email de ${input.name}`,
       html: `
-        <h1>Nuevo mensaje de ${input.name}</h1>
-        <p><strong>Email:</strong> ${input.email}</p>
-        <p><strong>Mensaje:</strong> ${input.message}</p>
+        <h1>Nuevo mensaje de ${escapeHtml(input.name)}</h1>
+        <p><strong>Email:</strong> ${escapeHtml(input.email)}</p>
+        <p><strong>Mensaje:</strong> ${escapeHtml(input.message)}</p>
       `,
     });
 
@@ -227,7 +231,9 @@ input: z.object({
   name: z.string(),
   email: z.string().email(),
   message: z.string().min(10).max(500),
-  botcheck: z.string().max(0).optional(), // Debe estar vacío
+  // Los usuarios reales lo dejan vacío. No uses .max(0): un campo lleno
+  // fallaría la validación y le avisaría al bot que lo pillaron
+  botcheck: z.string().optional(),
 }),
 
 handler: async (input) => {

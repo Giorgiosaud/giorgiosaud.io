@@ -8,6 +8,7 @@ import NoteToc from '@components/NoteToc.astro'
 import RelatedNotes from '@components/RelatedNotes.astro'
 import ScrollTracker from '@components/ScrollTracker.svelte'
 import ShareSection from '@components/ShareSection.astro'
+import SkillBox from '@components/SkillBox.astro'
 import {
   getPublishedNotes,
   getRoutableNotes,
@@ -15,6 +16,7 @@ import {
 } from '@helpers/collections'
 import { noteCollectionSlugs } from '@helpers/notes'
 import { getRelatedNotes } from '@helpers/relatedNotes'
+import { hasSkill } from '@helpers/skills'
 import NoteTemplate from '@templates/Note.astro'
 import '@global-styles/md.css'
 import '@global-styles/note-page.css'
@@ -90,6 +92,7 @@ const relatedNotes = getRelatedNotes(page, allNotes)
   )}
   <div class="note-body">
     <article id="content" class="note-prose">
+      {hasSkill(selfHealing, 'es') && <SkillBox code={selfHealing} lang="es" />}
       <Content />
     </article>
     <aside class="note-aside" aria-label="Sobre esta nota">
