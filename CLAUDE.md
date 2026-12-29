@@ -57,7 +57,7 @@ The content is organized using Astro Content Collections with strict TypeScript 
    - `getPublishedNotes(lang)` - Returns published notes sorted by date, shows drafts in dev mode
    - `isDraftInDevMode(data)` - Checks if a post should show DRAFT badge
 
-4. **Self-healing URLs**: Notes use a required `selfHealing` field (6 characters, no vowels/dashes, regex defined in `@config/constants`). Generate codes with CLI: `bun run generate:selfheal "Post Title"`.
+4. **Self-healing URLs**: Notes use a required `selfHealing` field: 6 lowercase consonants (`SELF_HEALING_REGEX` in `@config/constants`; no digits, they break the slug-code links). Generate codes with CLI: `bun run generate:selfheal "Post Title"`.
 
 5. **Type-safe references**: Content collections use Astro's `reference()` for relationships:
    - Notes reference `author: reference('team')`
@@ -201,9 +201,10 @@ Configured with the `@astrojs/cloudflare` adapter (v15, Cloudflare Vite plugin) 
 
 **Self-hosted Fonts**: Uses fontsource packages instead of Google Fonts for better performance and privacy:
 
-- `@fontsource/gloock` (400, display serif for h1-h3)
+- `@fontsource/bricolage-grotesque` (600, display for h1-h3)
 - `@fontsource/schibsted-grotesk` (400, 500, 600, 700 weights)
 - `@fontsource/ibm-plex-mono` (400, 500 weights)
+- `@fontsource/caveat` (handwritten "Note to self" lines, imported in `src/components/NoteToSelf.astro`)
 - Imported in `src/global/components/Head/index.astro`
 
 **Lazy Loading**: The AI summarizer (Chrome's Summarizer API) lazy-loads the `marked` markdown library only when the user clicks the summarize button, reducing initial page load.

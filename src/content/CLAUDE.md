@@ -23,8 +23,9 @@ Import shared schemas in collection configs to maintain DRY principles.
 3. Create `config.ts` with both collection definitions:
 
 ```typescript
-import { defineCollection, z } from 'astro:content'
+import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
+import { z } from 'astro/zod'
 
 const schema = z.object({
   title: z.string(),
@@ -65,8 +66,8 @@ export const collections = {
 The notes/notas collection has special features:
 
 ### Self-Healing URLs
-- Required field: `selfHealing: z.string().regex(/^[^aeiouAEIOU-]{6}$/).length(6)`
-- Must be exactly 6 characters with no vowels or dashes
+- Required field: `selfHealing: z.string().regex(SELF_HEALING_REGEX).length(6)` (regex in `src/config/constants.ts`)
+- Exactly 6 lowercase consonants: no vowels, digits or dashes
 - Used by `src/helpers/selfHeal.ts` to redirect old URLs to current note slugs
 - Example: `selfHealing: "rhythm"` or `selfHealing: "frgmnt"`
 
