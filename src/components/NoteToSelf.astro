@@ -38,8 +38,17 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
     if (all.length === 0) return
     const lines: string[] = JSON.parse(all[0].dataset.noteToSelf ?? '[]')
     if (lines.length === 0) return
-    const line = lines[Math.floor(Math.random() * lines.length)]
-    all.forEach(el => {
+    // Never repeat a line on the same page: skip fixed ones (the home band
+    // motto) and give each instance (hero, footer) a different line
+    const fixed = Array.from(
+      document.querySelectorAll('[data-note-fixed]'),
+      el => el.textContent?.replace(/[“”"]/g, '').trim() ?? '',
+    )
+    const pool = lines
+      .filter(l => !fixed.includes(l))
+      .sort(() => Math.random() - 0.5)
+    all.forEach((el, i) => {
+      const line = pool[i % pool.length] ?? lines[0]
       const p = el.querySelector('.marker')
       if (!p) return
       p.classList.remove('is-split', 'is-drawn')
