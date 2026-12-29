@@ -42,7 +42,10 @@ server-side handlers. The note refers to Astro 5 for `astro:env/server`.
    ```
 
    `accept: "form"` takes the FormData of an HTML form, and `input` is
-   validated before the handler runs.
+   validated before the handler runs. If the handler builds email HTML from
+   the input, escape it first (`&`, `<`, `>`, `"`, `'`): never interpolate user
+   input into HTML as is. Don't put `.max(0)` on `botcheck`: a filled field
+   would fail validation and tell the bot it was caught.
 3. **Map errors.** Throw `ActionError` with a user-friendly message:
    `BAD_REQUEST` for invalid content, `TOO_MANY_REQUESTS` for rate limits,
    `INTERNAL_SERVER_ERROR` as the fallback. Wrap the call in `try/catch`,

@@ -19,7 +19,8 @@ subscriptions in Postgres with Drizzle.
    The public key goes to the browser; the private key stays on the server.
 2. **Env schema.** In `astro.config.mjs`, declare with `envField.string`, all
    `optional: true`:
-   - `VAPID_PUBLIC_KEY`: `context: 'client'`, `access: 'public'`
+   - `VAPID_PUBLIC_KEY`: `context: 'client'`, `access: 'public'` (server code
+     imports it from `astro:env/client` too, not from `astro:env/server`)
    - `VAPID_PRIVATE_KEY`: `context: 'server'`, `access: 'secret'`
    - `VAPID_SUBJECT`: `context: 'server'`, `access: 'public'`, a `mailto:` value
 3. **Vercel env vars.** Add the public and private keys to the project environment.

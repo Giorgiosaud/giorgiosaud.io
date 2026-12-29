@@ -72,7 +72,7 @@ selfHealing: bttrth
 |-------------|---------|---------|
 | Pure code (standalone) | `/notebook/bttrth` | Prerendered static page |
 | Embedded code (end of slug) | `/notebook/any-slug-bttrth` | Middleware + Vercel routing |
-| Embedded code (middle of slug) | `/notebook/any-bttrth-slug` | Middleware (regex) |
+| Embedded code (middle of slug) | `/notebook/any-bttrth-slug` | Middleware + Vercel routing |
 
 ---
 
@@ -276,8 +276,8 @@ const configPath = join(root, '.vercel/output/config.json')
 const config = JSON.parse(await readFile(configPath, 'utf-8'))
 
 const selfhealRoutes = [
-  { src: '^/notebook/[^/]+-[b-df-hj-np-tv-z]{6}/?$', dest: '_render' },
-  { src: '^/es/cuaderno/[^/]+-[b-df-hj-np-tv-z]{6}/?$', dest: '_render' },
+  { src: '^/notebook/[^/]*-[b-df-hj-np-tv-z]{6}(?:-[^/]*)?/?$', dest: '_render' },
+  { src: '^/es/cuaderno/[^/]*-[b-df-hj-np-tv-z]{6}(?:-[^/]*)?/?$', dest: '_render' },
 ]
 
 const catchAllIndex = config.routes.findIndex(

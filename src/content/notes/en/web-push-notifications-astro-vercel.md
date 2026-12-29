@@ -205,7 +205,9 @@ self.addEventListener('notificationclick', event => {
 ```typescript
 // src/pages/api/push/broadcast.json.ts
 import webpush from 'web-push'
-import { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT } from 'astro:env/server'
+// The public key is declared with context: 'client', so it comes from astro:env/client
+import { VAPID_PUBLIC_KEY } from 'astro:env/client'
+import { VAPID_PRIVATE_KEY, VAPID_SUBJECT } from 'astro:env/server'
 
 webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY)
 

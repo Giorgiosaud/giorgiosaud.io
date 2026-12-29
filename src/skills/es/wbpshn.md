@@ -19,7 +19,8 @@ suscripciones en Postgres con Drizzle.
    La clave pública va al navegador; la privada se queda en el servidor.
 2. **Env schema.** En `astro.config.mjs`, declara con `envField.string`, todas con
    `optional: true`:
-   - `VAPID_PUBLIC_KEY`: `context: 'client'`, `access: 'public'`
+   - `VAPID_PUBLIC_KEY`: `context: 'client'`, `access: 'public'` (el código del
+     servidor también la importa desde `astro:env/client`, no desde `astro:env/server`)
    - `VAPID_PRIVATE_KEY`: `context: 'server'`, `access: 'secret'`
    - `VAPID_SUBJECT`: `context: 'server'`, `access: 'public'`, un valor `mailto:`
 3. **Env vars en Vercel.** Agrega las claves pública y privada al entorno del proyecto.

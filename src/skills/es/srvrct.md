@@ -42,7 +42,10 @@ otros handlers del servidor. La nota menciona Astro 5 para `astro:env/server`.
    ```
 
    `accept: "form"` recibe el FormData de un formulario HTML, y `input` se valida
-   antes de que corra el handler.
+   antes de que corra el handler. Si el handler arma el HTML de un email con el
+   input, escápalo primero (`&`, `<`, `>`, `"`, `'`): nunca interpoles input del
+   usuario en HTML tal cual. No le pongas `.max(0)` a `botcheck`: un campo lleno
+   fallaría la validación y le avisaría al bot que lo pillaron.
 3. **Mapea los errores.** Lanza `ActionError` con un mensaje amigable:
    `BAD_REQUEST` para contenido inválido, `TOO_MANY_REQUESTS` para rate limits,
    `INTERNAL_SERVER_ERROR` como fallback. Envuelve la llamada en `try/catch`,

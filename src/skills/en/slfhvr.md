@@ -42,8 +42,8 @@ and the Right Approach". The note targets Astro 5 with the Vercel adapter.
    **before** the catch-all that has `status: 404`:
 
    ```typescript
-   { src: '^/notebook/[^/]+-[b-df-hj-np-tv-z]{6}/?$', dest: '_render' }
-   { src: '^/es/cuaderno/[^/]+-[b-df-hj-np-tv-z]{6}/?$', dest: '_render' }
+   { src: '^/notebook/[^/]*-[b-df-hj-np-tv-z]{6}(?:-[^/]*)?/?$', dest: '_render' }
+   { src: '^/es/cuaderno/[^/]*-[b-df-hj-np-tv-z]{6}(?:-[^/]*)?/?$', dest: '_render' }
    ```
 
 7. **Final build order.** Generate map, then `astro build`, then patch routes.
@@ -59,9 +59,9 @@ and the Right Approach". The note targets Astro 5 with the Vercel adapter.
   function it throws.
 - **`vercel.json` routes are not read** by the Astro Vercel adapter.
 - **`note.id` can include the file extension.** Strip it before building a URL.
-- **The patched routes only match a code at the end of the slug.** The note also
-  lists a code in the middle of the slug as handled by the middleware regex, so
-  test that case on a deployed build if you need it.
+- **Cover both embedded cases in the patched routes.** A code at the end and in
+  the middle of the slug both have no static file; the pattern above matches
+  both. Test each on a deployed build.
 
 ## Verify
 

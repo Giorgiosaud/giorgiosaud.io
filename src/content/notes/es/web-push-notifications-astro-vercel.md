@@ -128,6 +128,10 @@ self.addEventListener('notificationclick', event => {
 ### Paso 5: Enviar un broadcast desde el servidor
 
 ```typescript
+// La clave pública está declarada con context: 'client', así que viene de astro:env/client
+import { VAPID_PUBLIC_KEY } from 'astro:env/client'
+import { VAPID_PRIVATE_KEY, VAPID_SUBJECT } from 'astro:env/server'
+
 webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY)
 
 for (const sub of activeSubscriptions) {

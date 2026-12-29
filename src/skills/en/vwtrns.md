@@ -82,10 +82,10 @@ Based on the note "Smooth Page Transitions with One CSS Rule: View Transitions".
   otherwise the browser does not know what to animate. Watch for lists where
   every card would get the same name.
 - **Names that do not match.** Morphing needs the same name on both pages.
-- **Assuming every browser animates.** The note says Chrome, Edge, Firefox and
-  Safari support it as of early 2026, and older browsers ignore the rule. Check
-  current support for cross-document transitions (navigation between pages) on
-  MDN or Can I Use before promising it in a given browser.
+- **Assuming every browser animates.** As of early 2026, cross-document
+  transitions work in Chrome, Edge and Safari; Firefox supports same-document
+  ones but cross-document only partially, and older browsers ignore the rule.
+  Check MDN or Can I Use before promising it in a given browser.
 
 ## Verify
 

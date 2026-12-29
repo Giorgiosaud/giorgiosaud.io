@@ -54,4 +54,12 @@ export const NOTES_TO_SELF: ReadonlyArray<{
     en: 'One last prompt will never beat a goodnight kiss.',
     es: 'Un último prompt nunca será mejor que un besito de buenas noches.',
   },
+  {
+    en: "Don't sign anything you haven't read, not even the skills you copy.",
+    es: 'No firmes nada que no hayas leído, ni siquiera los skills que copias.',
+  },
+  {
+    en: 'Less is more: if you already know it, why write it on your sticky note, and why tell your AI?',
+    es: 'Menos es más: si ya lo sabes, ¿para qué lo anotas en tu post-it y para qué decírselo a tu IA?',
+  },
 ]

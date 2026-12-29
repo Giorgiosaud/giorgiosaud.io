@@ -57,6 +57,10 @@ import { z } from "astro:schema";
 
 const resend = new Resend(RESEND_API_KEY);
 
+// Never put user input into HTML as is
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c);
+
 export const sendEmail = defineAction({
   accept: "form",
 
@@ -72,9 +76,9 @@ export const sendEmail = defineAction({
       to: [RESEND_TO_EMAIL],
       subject: `Email from ${input.name}`,
       html: `
-        <h1>New message from ${input.name}</h1>
-        <p><strong>Email:</strong> ${input.email}</p>
-        <p><strong>Message:</strong> ${input.message}</p>
+        <h1>New message from ${escapeHtml(input.name)}</h1>
+        <p><strong>Email:</strong> ${escapeHtml(input.email)}</p>
+        <p><strong>Message:</strong> ${escapeHtml(input.message)}</p>
       `,
     });
 
@@ -233,7 +237,9 @@ input: z.object({
   name: z.string(),
   email: z.string().email(),
   message: z.string().min(10).max(500),
-  botcheck: z.string().max(0).optional(), // Must be empty
+  // Real users leave it empty. Don't use .max(0): a filled field would fail
+  // validation and tell the bot it was caught
+  botcheck: z.string().optional(),
 }),
 
 handler: async (input) => {

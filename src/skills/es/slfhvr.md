@@ -44,8 +44,8 @@ and the Right Approach". La nota usa Astro 5 con el adapter de Vercel.
    rutas **antes** del catch-all con `status: 404`:
 
    ```typescript
-   { src: '^/notebook/[^/]+-[b-df-hj-np-tv-z]{6}/?$', dest: '_render' }
-   { src: '^/es/cuaderno/[^/]+-[b-df-hj-np-tv-z]{6}/?$', dest: '_render' }
+   { src: '^/notebook/[^/]*-[b-df-hj-np-tv-z]{6}(?:-[^/]*)?/?$', dest: '_render' }
+   { src: '^/es/cuaderno/[^/]*-[b-df-hj-np-tv-z]{6}(?:-[^/]*)?/?$', dest: '_render' }
    ```
 
 7. **Orden final del build.** Genera el mapa, luego `astro build`, luego parchea
@@ -63,9 +63,9 @@ and the Right Approach". La nota usa Astro 5 con el adapter de Vercel.
 - **El adapter de Astro no lee las rutas de `vercel.json`.**
 - **`note.id` puede incluir la extensión del archivo.** Quítala antes de armar
   la URL.
-- **Las rutas parcheadas solo cubren un código al final del slug.** La nota
-  también lista el código en medio del slug como resuelto por la regex del
-  middleware, así que prueba ese caso en un deploy si lo necesitas.
+- **Cubre los dos casos incrustados en las rutas parcheadas.** Un código al
+  final y uno en medio del slug no tienen archivo estático; el patrón de arriba
+  cubre ambos. Prueba cada uno en un deploy.
 
 ## Verificar
 

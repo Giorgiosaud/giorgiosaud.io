@@ -82,10 +82,11 @@ Basado en la nota "Transiciones entre páginas con una regla CSS: View Transitio
   página, o el browser no sabrá qué animar. Ojo con listados donde cada card
   quedaría con el mismo nombre.
 - **Nombres que no coinciden.** El morphing necesita el mismo nombre en ambas páginas.
-- **Asumir que todos los browsers animan.** La nota dice que Chrome, Edge,
-  Firefox y Safari lo soportan a comienzos de 2026, y que los browsers antiguos
-  ignoran la regla. Revisa en MDN o Can I Use el soporte actual de transiciones
-  cross-document (navegación entre páginas) antes de prometerlo en un browser.
+- **Asumir que todos los browsers animan.** A comienzos de 2026 las
+  transiciones cross-document funcionan en Chrome, Edge y Safari; Firefox
+  soporta las de un mismo documento pero las cross-document solo en parte, y
+  los browsers antiguos ignoran la regla. Revisa MDN o Can I Use antes de
+  prometerlo en un browser.
 
 ## Verificar
 
