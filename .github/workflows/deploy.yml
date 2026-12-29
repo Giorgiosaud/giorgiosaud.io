@@ -11,6 +11,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      deploy_poc:
+        description: Also deploy the connector PoC Workers, even if poc/private-connector did not change
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-production
@@ -68,12 +73,42 @@ jobs:
           # Must match the Worker secret with the same name (checked by the broadcast endpoint)
           NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
 
+  # Did poc/private-connector change since the previous release tag? The PoC Workers only
+  # redeploy then (or on a manual run with deploy_poc), not on every site release.
+  poc-changes:
+    name: Connector PoC changed?
+    runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: diff
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "changed=$FORCE" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          previous=$(git describe --tags --abbrev=0 "HEAD^" 2>/dev/null || true)
+          if [ -z "$previous" ] || ! git diff --quiet "$previous" HEAD -- poc/private-connector; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Previous tag: ${previous:-none}"
+        env:
+          EVENT: ${{ github.event_name }}
+          FORCE: ${{ inputs.deploy_poc }}
+
   # Workers of the private connector PoC (poc/private-connector), used by the demo inside
   # its note. A separate job on purpose: the site deploys the same if this one fails.
   # First time only: after this job creates the Workers, set the two poc-web secrets and the
   # POC_CONNECTOR_SUBJECT variable, then run it again (see poc/private-connector/README.md).
   poc-connector:
     name: Deploy connector PoC
+    needs: poc-changes
+    if: needs.poc-changes.outputs.changed == 'true'
     runs-on: ubuntu-24.04
     environment:
       name: Production
