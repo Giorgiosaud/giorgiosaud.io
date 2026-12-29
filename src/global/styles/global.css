@@ -58,6 +58,13 @@
     mix-blend-mode: normal;
   }
 
+  /* Typed selfHealing code: the gold code glides into the note's breadcrumb
+     and the title into its h1 (selfheal-keys.ts sets the names) */
+  ::view-transition-group(selfheal-code) {
+    animation-duration: 600ms;
+    animation-timing-function: var(--bp-ease);
+  }
+
   .astro-code {
     padding: var(--bp-space-4);
     margin-block: 1lh;
@@ -247,6 +254,64 @@
 
   .is-on .selfheal-magic__title {
     opacity: 1;
+  }
+
+  /* Armed prompt (tap Shift): six slots that fill as the code is typed */
+  .selfheal-prompt {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--bp-space-8) + env(safe-area-inset-bottom));
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: var(--bp-space-4);
+    padding: var(--bp-space-3) var(--bp-space-4);
+    background: var(--site-color-ground-dark);
+    color: var(--site-color-on-dark);
+    border: 1px solid var(--site-color-accent-on-dark);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    opacity: 0;
+    transform: translate(-50%, 0.5rem);
+    transition:
+      opacity 180ms var(--bp-ease),
+      transform 180ms var(--bp-ease);
+
+    &.is-on {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  .selfheal-prompt__label,
+  .selfheal-prompt__hint {
+    color: var(--site-color-on-dark-muted);
+    white-space: nowrap;
+  }
+
+  .selfheal-prompt__slots {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .selfheal-prompt__slot {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 2rem;
+    border-bottom: 1px solid var(--site-color-line-on-dark-strong);
+    font-size: 1.125rem;
+    color: var(--site-color-main);
+
+    &.is-filled {
+      border-bottom-color: var(--site-color-accent-on-dark);
+    }
+  }
+
+  @media (width < 40rem) {
+    .selfheal-prompt__hint {
+      display: none;
+    }
   }
 
   /* Wrong code: muted letters, a quick horizontal shake, then it fades out */
