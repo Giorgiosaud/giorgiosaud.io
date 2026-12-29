@@ -200,3 +200,23 @@
 .pagination {
   padding-top: var(--bp-space-4);
 }
+
+/* Title and lede on the left; the note to self beside them on desktop,
+   under the lede on mobile */
+.notebook-hero .head {
+  display: grid;
+  gap: var(--bp-space-8);
+
+  @media (width >= 64rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    align-items: end;
+    gap: var(--bp-space-12);
+  }
+}
+
+.notebook-hero .title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bp-space-4);
+  min-width: 0;
+}
