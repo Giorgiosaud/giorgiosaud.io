@@ -57,8 +57,6 @@ The note tested it locally with a simulated issuer and a simulated Turnstile.
   consistent. If a duplicate costs money, keep the used ones in a Durable Object.
 - **Saying "zero secrets".** The Turnstile secret and the cookie key stay in the
   public door.
-- **Leaving a required subscription key in APIM.** The connector goes back to storing
-  a secret. Turn it off only with `validate-jwt` already in place.
 
 ## Verify
 
@@ -74,5 +72,4 @@ The note tested it locally with a simulated issuer and a simulated Turnstile.
 - Deploying Workers, adding routes or changing who can deploy the connector: whoever
   can deploy it can pull the token out.
 - Creating or rotating secrets.
-- Turning off the subscription key or changing APIM policies.
 - Using this pattern with data that belongs to a person.

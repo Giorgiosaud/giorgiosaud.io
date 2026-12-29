@@ -58,8 +58,6 @@ en beta: revisa la documentación actual de Cloudflare antes de fiarte de los de
   Durable Object.
 - **Decir "cero secretos".** El secret de Turnstile y la clave de la cookie quedan
   en la puerta pública.
-- **Dejar una subscription key obligatoria en APIM.** El conector vuelve a guardar
-  un secreto. Desactívala solo con `validate-jwt` ya puesto.
 
 ## Verificar
 
@@ -75,5 +73,4 @@ en beta: revisa la documentación actual de Cloudflare antes de fiarte de los de
 - Desplegar Workers, agregar rutas o cambiar los permisos de deploy del conector:
   quien puede desplegarlo puede sacar el token.
 - Crear o rotar secretos.
-- Desactivar la subscription key o cambiar políticas en APIM.
 - Usar este patrón con datos de una persona.
