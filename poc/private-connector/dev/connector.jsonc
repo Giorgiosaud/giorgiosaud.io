@@ -1,0 +1,9 @@
+{
+  "name": "poc-connector",
+  "main": "../connector/index.ts",
+  "compatibility_date": "2026-10-01",
+  "services": [
+    { "binding": "API_TOKEN", "service": "poc-dev-tools", "entrypoint": "OidcSigner" },
+    { "binding": "API", "service": "poc-dev-tools", "entrypoint": "ApiProxy" }
+  ]
+}

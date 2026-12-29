@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../node_modules/wrangler/config-schema.json",
+  "name": "poc-connector",
+  "main": "index.ts",
+  "compatibility_date": "2026-10-01",
+  // Private: no route, no workers.dev, no preview URLs
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "oidc_tokens": [
+    { "binding": "API_TOKEN", "audience": "https://poc-api.giorgiosaud.io" }
+  ],
+  "services": [{ "binding": "API", "service": "poc-api" }]
+}
