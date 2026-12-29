@@ -195,11 +195,23 @@ Order matters: first the API, then the connector and the door last. The connecto
 
 ## What I didn't verify
 
-- The tests ran locally, with a simulated issuer and a simulated Turnstile. Cloudflare's real signature can only be seen with the Workers deployed. Wrangler 4.177 has a `remote` option that signs real tokens from local through the deployed Worker, and I didn't try it.
+- Cloudflare's real signature I did see in production: with `wrangler tail poc-api`, each click arrives with its `Authorization` header (Wrangler shows it as `REDACTED`) and gets a 200. The bad cases (expired token, another Worker, unsigned) still run only locally, with a simulated issuer and a simulated Turnstile.
 - `oidc_tokens` is in beta and the announcement doesn't mention pricing.
 - The connector does see the JWT. Whoever can deploy that Worker could pull it out, so that permission is worth as much as the credential.
 
 > **Quick check for today:** open your site, do its most important action and search for `Bearer` and `eyJ` in Network. If something shows up, does it belong to the visitor or to you?
+
+## In plain words
+
+Think of a building with a front desk.
+
+- **The browser is the visitor.** It reaches the front desk (`poc-web`), goes through the check (Turnstile) and gets a visitor badge that lasts ten minutes (the cookie). With that badge it can only ask the front desk for things.
+- **The front desk has no keys.** It passes the request to someone inside (`poc-connector`) over an internal line that never reaches the street (the service binding).
+- **The one inside asks Cloudflare for a five-minute key** (`oidc_tokens`): a signed JWT that says "I'm poc-connector". No key is stored anywhere; it's requested on every call.
+- **The storeroom (`poc-api`) checks the key:** signed by Cloudflare, not expired, and issued to the connector. If anything doesn't match, it stays closed.
+- **Only the answer goes back to the visitor**, copied field by field. The key never leaves the building.
+
+If tomorrow the API is a different one, a client's or on another cloud, the idea stays the same: that API has to trust the keys Cloudflare signs for your connector. The only thing that changes is who checks them.
 
 ## References
 

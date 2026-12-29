@@ -195,11 +195,23 @@ El orden importa: primero la API, después el conector y al final la puerta. El 
 
 ## Lo que no verifiqué
 
-- Las pruebas corrieron en local, con un issuer y un Turnstile simulados. La firma real de Cloudflare solo se puede ver con los Workers desplegados. Wrangler 4.177 trae una opción `remote` que firma tokens reales desde local a través del Worker ya desplegado, y no la probé.
+- La firma real de Cloudflare sí la vi en producción: con `wrangler tail poc-api`, cada clic llega con su header `Authorization` (Wrangler lo muestra como `REDACTED`) y responde 200. Los casos malos (token vencido, de otro Worker, sin firma) siguen probados solo en local, con un issuer y un Turnstile simulados.
 - `oidc_tokens` está en beta y el anuncio no habla de precios.
 - El conector sí ve el JWT. Quien pueda hacer deploy de ese Worker podría sacarlo, así que ese permiso vale lo mismo que la credencial.
 
 > **Revisión rápida para hoy:** abre tu sitio, haz la acción más importante y busca `Bearer` y `eyJ` en Network. Si aparece algo, ¿es del visitante o es tuyo?
+
+## En palabras simples
+
+Piensa en un edificio con recepción.
+
+- **El navegador es el visitante.** Llega a la recepción (`poc-web`), pasa el control (Turnstile) y le dan una credencial de visita que dura diez minutos (la cookie). Con esa credencial solo puede pedir cosas en recepción.
+- **La recepción no tiene llaves.** Le encarga el pedido a alguien de adentro (`poc-connector`) por una línea interna que no sale a la calle (el service binding).
+- **El de adentro le pide a Cloudflare una llave de cinco minutos** (`oidc_tokens`): un JWT firmado que dice "soy poc-connector". No hay ninguna clave guardada; la llave se pide en cada llamada.
+- **La bodega (`poc-api`) revisa la llave:** que la firme Cloudflare, que no esté vencida y que sea del conector. Si algo no calza, no abre.
+- **Al visitante solo le vuelve la respuesta**, copiada campo por campo. La llave nunca sale del edificio.
+
+Si mañana la API es otra, de un cliente o de otra nube, la idea no cambia: esa API tiene que confiar en las llaves que Cloudflare firma para tu conector. Lo único que cambia es quién las revisa.
 
 ## Referencias
 
