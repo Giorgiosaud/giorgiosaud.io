@@ -5,6 +5,7 @@ import { TURNSTILE_SITE_KEY } from 'astro:env/client'
 import { CommentsSection } from '@components/comments'
 import NoteHero from '@components/NoteHero.astro'
 import NoteToc from '@components/NoteToc.astro'
+import NoteToSelf from '@components/NoteToSelf.astro'
 import RelatedNotes from '@components/RelatedNotes.astro'
 import ScrollTracker from '@components/ScrollTracker.svelte'
 import ShareSection from '@components/ShareSection.astro'
@@ -92,9 +93,11 @@ const relatedNotes = getRelatedNotes(page, allNotes)
     <article id="content" class="note-prose">
       <Content />
     </article>
+    <NoteToSelf showOn="mobile" />
     <aside class="note-aside" aria-label="About this note">
       <NoteToc headings={headings} lang="en" />
       <ShareSection variant="link" lang="en" selfHealing={selfHealing} />
+      <NoteToSelf showOn="desktop" />
     </aside>
   </div>
   <div class="comments-wrapper">

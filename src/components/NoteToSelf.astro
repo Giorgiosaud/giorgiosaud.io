@@ -1,0 +1,102 @@
+---
+/**
+ * A small "Note to self" aside: a mono label, a brass rule and one line from
+ * NOTES_TO_SELF. Rendered with the first line (no-JS fallback); a tiny script
+ * picks one at random per visit and uses the same one for every instance on
+ * the page. Variants: "margin" (note sidebar / end of a note on mobile) and
+ * "footer" (one quiet line on every page).
+ */
+import { NOTES_TO_SELF } from '@helpers/notes-to-self'
+import { getLang } from '@i18n/utils'
+
+interface Props {
+  variant?: 'margin' | 'footer'
+  /** Show it on one side of the 64rem breakpoint only */
+  showOn?: 'desktop' | 'mobile'
+}
+
+const { variant = 'margin', showOn } = Astro.props
+const lang = getLang(Astro.currentLocale)
+const lines = NOTES_TO_SELF.map(line => line[lang])
+const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
+---
+
+<aside
+  class:list={['note-to-self', `note-to-self--${variant}`, showOn && `only-${showOn}`]}
+  aria-label={label}
+  data-note-to-self={JSON.stringify(lines)}
+>
+  <span class="label">{label}</span>
+  <p class="line">{lines[0]}</p>
+</aside>
+
+<script>
+  function pickNoteToSelf() {
+    const all = document.querySelectorAll<HTMLElement>('[data-note-to-self]')
+    if (all.length === 0) return
+    const lines: string[] = JSON.parse(all[0].dataset.noteToSelf ?? '[]')
+    if (lines.length === 0) return
+    const line = lines[Math.floor(Math.random() * lines.length)]
+    all.forEach(el => {
+      const p = el.querySelector('.line')
+      if (p) p.textContent = line
+    })
+  }
+
+  pickNoteToSelf()
+  document.addEventListener('astro:page-load', pickNoteToSelf)
+</script>
+
+<style>
+  .note-to-self {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+    padding-left: var(--bp-space-4);
+    border-left: 1px solid var(--site-color-accent);
+  }
+
+  .label {
+    font-family: var(--bp-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--bp-color-text-muted);
+  }
+
+  .line {
+    margin: 0;
+    font-family: var(--site-font-display);
+    font-weight: var(--site-font-display-weight);
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    color: var(--bp-color-text);
+    text-wrap: pretty;
+  }
+
+  @media (width < 64rem) {
+    .only-desktop {
+      display: none;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .only-mobile {
+      display: none;
+    }
+  }
+
+  /* Footer: one quiet line on the midnight band */
+  .note-to-self--footer {
+    border-left-color: var(--site-color-accent-on-dark);
+    max-width: 28rem;
+
+    .label {
+      color: var(--site-color-on-dark-muted);
+    }
+
+    .line {
+      font-size: 0.9375rem;
+      color: var(--site-color-on-dark);
+    }
+  }
+</style>
