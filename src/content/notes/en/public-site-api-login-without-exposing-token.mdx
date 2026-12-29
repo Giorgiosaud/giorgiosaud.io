@@ -40,12 +40,15 @@ twitterCopy: |
 ---
 
 import ConnectorDemo from '@components/ConnectorDemo.astro'
+import ConnectorFlow from '@components/ConnectorFlow.astro'
 
 Dear notebook haha, nah, let's get to the point: today I want to write about how a public page can get data from an API that needs a login without the credential going through the browser.
 
 The idea comes from my previous note, [a Worker that calls Claude without ever seeing the API key](/notebook/worker-federated-credentials-anthropic). There, the Worker doesn't have the key: it has a binding that knows how to call Claude, and Cloudflare adds the credential outside the code. I was left with a question: can you do the same with an APIM-style login (Azure API Management)?
 
 From there I moved to something more generic, a connector for any API that validates a JWT. And every answer brought another question: how do I make sure it doesn't answer from anywhere else, how do I ask for a session if the site is public, and what happens if someone copies the request to Postman. This note follows that order, with a PoC that runs on this same site.
+
+<ConnectorFlow lang="en" />
 
 <ConnectorDemo lang="en" />
 
