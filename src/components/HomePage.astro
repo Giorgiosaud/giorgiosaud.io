@@ -13,17 +13,9 @@ interface Props {
 
 const { lang } = Astro.props
 const notes = await getPublishedNotes(lang)
-// Starred notes lead the hero list; the latest four fill the main section
-const latest = notes.slice(0, 4)
-const starred = notes.filter(note => note.data.starred)
-const recent = (
-  starred.length >= 3
-    ? starred
-    : [
-        ...starred,
-        ...notes.filter(n => !n.data.starred),
-      ]
-).slice(0, 3)
+// The three newest notes lead the hero; the next four fill the main section, so none repeats
+const recent = notes.slice(0, 3)
+const latest = notes.slice(3, 7)
 ---
 
 <Base pathToTranslate="home">

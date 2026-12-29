@@ -11,6 +11,9 @@
       "title": "Carousel de Últimas Notas"
     }
   },
+  "more": {
+    "title": "Más notas"
+  },
   "collections": {
     "title": "Colecciones"
   },
