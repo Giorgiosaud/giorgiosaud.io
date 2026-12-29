@@ -249,6 +249,51 @@
     opacity: 1;
   }
 
+  /* Wrong code: muted letters, a quick horizontal shake, then it fades out */
+  .selfheal-magic--miss .selfheal-magic__char {
+    background-image: none;
+    color: var(--site-color-on-dark-muted);
+    opacity: 1;
+    transform: none;
+  }
+
+  .selfheal-magic--miss.is-on .selfheal-magic__char {
+    animation: none;
+  }
+
+  .selfheal-magic--miss.is-on .selfheal-magic__code {
+    animation: selfheal-shake 420ms var(--bp-ease) 120ms both;
+  }
+
+  .selfheal-magic--miss .selfheal-magic__title {
+    font-family: var(--bp-font-mono);
+    font-weight: var(--bp-font-weight-regular);
+    font-size: 0.9375rem;
+    color: var(--site-color-on-dark-muted);
+    transition-delay: 200ms;
+  }
+
+  @keyframes selfheal-shake {
+    0%,
+    100% {
+      transform: none;
+    }
+    20%,
+    60% {
+      transform: translateX(-0.12em);
+    }
+    40%,
+    80% {
+      transform: translateX(0.12em);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .selfheal-magic--miss.is-on .selfheal-magic__code {
+      animation: none;
+    }
+  }
+
   @keyframes selfheal-land {
     to {
       opacity: 1;
