@@ -23,6 +23,8 @@ export interface NotificationPayload {
   body: string
   icon?: string
   tag?: string
+  /** Keep the notification on screen until the user closes it (admin messages only) */
+  requireInteraction?: boolean
   data?: {
     url?: string
     type?: string
