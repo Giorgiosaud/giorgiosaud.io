@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import { getPublishedNotes } from '@helpers/collections'
 import { formatNoteDate, noteHref } from '@helpers/notes'
 import { getLang, useTranslatedPath, useTranslations } from '@i18n/utils'
 import '@be-partner-labs/ds/components/button'
@@ -12,11 +13,23 @@ const { recent } = Astro.props
 const lang = getLang(Astro.currentLocale)
 const t = useTranslations(lang)
 const { translatePath } = useTranslatedPath(lang)
+
+// Notebook page header: live entry count and date of the latest entry
+const published = await getPublishedNotes(lang)
+const latest = published[0]?.data.publishDate
+const entries = String(published.length).padStart(3, '0')
+const pageHead =
+  lang === 'es'
+    ? `${entries} entradas${latest ? ` · última entrada ${formatNoteDate(latest, lang)}` : ''}`
+    : `${entries} entries${latest ? ` · last entry ${formatNoteDate(latest, lang)}` : ''}`
 ---
 
 <section class="home-hero full-width" aria-labelledby="home-title" data-track-section="home_hero">
   <div class="inner">
-    <h1 id="home-title">{t('hero.title')}</h1>
+    <div class="page">
+      <p class="page-head">{pageHead}</p>
+      <h1 id="home-title">{t('hero.title')}</h1>
+    </div>
     <div class="split">
       <div class="intro">
         <p class="lede">{t('hero.description')}</p>
@@ -43,10 +56,57 @@ const { translatePath } = useTranslatedPath(lang)
 </section>
 
 <style>
+  /* Engineering-notebook paper: a faint 1px grid that fades out downward */
   .home-hero {
+    --_grid: color-mix(in srgb, var(--site-color-line-on-dark) 55%, transparent);
+    position: relative;
+    isolation: isolate;
     background: var(--site-color-ground-dark);
     color: var(--site-color-on-dark);
     padding-block: var(--bp-space-12) var(--bp-space-16);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(var(--_grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--_grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: center top;
+      mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 85%);
+      pointer-events: none;
+    }
+  }
+
+  /* The title block is the page: header line on top, brass margin on the left */
+  .page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-4);
+
+    @media (width >= 64rem) {
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        left: calc(-1 * var(--bp-space-6));
+        width: 1px;
+        background: var(--site-color-accent-on-dark);
+      }
+    }
+  }
+
+  .page-head {
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: var(--site-color-on-dark-muted);
+    padding-bottom: var(--bp-space-3);
+    border-bottom: 1px solid var(--site-color-line-on-dark);
+    max-width: 32rem;
   }
 
   /* .full-width keeps its children on the content column (DS grid) */
