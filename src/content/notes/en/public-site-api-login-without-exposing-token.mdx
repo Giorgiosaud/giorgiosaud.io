@@ -23,7 +23,7 @@ tags:
 linkedinCopy: |
   Dear notebook haha, nah, let's get to the point: today I want to write about how my public site gets data from an API that needs a login without a single token showing up in Network.
 
-  It comes from my previous note, where a Worker called Claude without seeing the API key. I was left with a question: can you do the same with an APIM-style login?
+  It comes from my previous note, where a Worker called Claude without seeing the API key. I was left with a question: can you do the same with any API that needs a login?
 
   I built a PoC with three Workers. The public one opens an anonymous session with Turnstile. The connector has no URL, gets the JWT and calls the API. The API still validates the signature on every request.
 
@@ -44,9 +44,9 @@ import ConnectorFlow from '@components/ConnectorFlow.astro'
 
 Dear notebook haha, nah, let's get to the point: today I want to write about how a public page can get data from an API that needs a login without the credential going through the browser.
 
-The idea comes from my previous note, [a Worker that calls Claude without ever seeing the API key](/notebook/worker-federated-credentials-anthropic). There, the Worker doesn't have the key: it has a binding that knows how to call Claude, and Cloudflare adds the credential outside the code. I was left with a question: can you do the same with an APIM-style login (Azure API Management)?
+The idea comes from my previous note, [a Worker that calls Claude without ever seeing the API key](/notebook/worker-federated-credentials-anthropic). There, the Worker doesn't have the key: it has a binding that knows how to call Claude, and Cloudflare adds the credential outside the code. I was left with a question: can you do the same with any API that needs a login?
 
-From there I moved to something more generic, a connector for any API that validates a JWT. And every answer brought another question: how do I make sure it doesn't answer from anywhere else, how do I ask for a session if the site is public, and what happens if someone copies the request to Postman. This note follows that order, with a PoC that runs on this same site.
+So I built a connector for any API that validates a JWT. And every answer brought another question: how do I make sure it doesn't answer from anywhere else, how do I ask for a session if the site is public, and what happens if someone copies the request to Postman. This note follows that order, with a PoC that runs on this same site.
 
 <ConnectorFlow lang="en" />
 
@@ -187,64 +187,44 @@ A token doesn't only leak on the happy path. I made the fake API misbehave and l
 
 The fourth one is the redirect, and there I measured something I wasn't sure about. With an October 2026 `compatibility_date`, the Workers `fetch` drops `Authorization` when a redirect changes host. With a June 2025 date, the token reached the other server intact. If you have an old Worker calling an external API, `redirect: 'manual'` covers you in both cases.
 
-## Back to APIM
-
-With the pattern in place, APIM is a matter of who validates. There are two paths:
-
-- **APIM validates Cloudflare's JWT directly**, with `validate-jwt`.
-- **The connector exchanges that JWT for an Entra token**, and APIM validates Entra's.
-
-I'd start with the first: one piece less and no app registration to maintain. The policy would look like this:
-
-```xml
-<validate-jwt header-name="Authorization" require-scheme="Bearer">
-  <openid-config url="https://oidc.cloudflare.com/accounts/ACCOUNT_ID/.well-known/openid-configuration" />
-  <audiences>
-    <audience>https://api.example.com</audience>
-  </audiences>
-  <issuers>
-    <issuer>https://oidc.cloudflare.com/accounts/ACCOUNT_ID</issuer>
-  </issuers>
-  <required-claims>
-    <claim name="sub" match="all">
-      <value>worker:WORKER_ID</value>
-    </claim>
-    <claim name="execution" match="all">
-      <value>deployed</value>
-    </claim>
-  </required-claims>
-</validate-jwt>
-```
-
-The second makes sense if there are other Azure services behind it that only accept Entra tokens, or if your company requires every identity to go through there. In that case set `alg: "RS256"` on the binding, because it's the only algorithm Entra supports for the exchange.
-
-Watch out for the APIM subscription key. If the API requires it, the connector goes back to storing a secret. You can turn it off on that API, but only with `validate-jwt` already in place: with neither of them, the API is open.
-
 ## Deploying it without risking the blog
 
 The PoC doesn't touch this site's Worker. It's three separate Workers, and the public one has a route (`giorgiosaud.io/api/poc/*`) that runs before the blog. To the browser it's the same origin, so there is no CORS to configure. If I had added a service binding to the blog's Worker, its deploy would depend on the PoC, and I didn't want that for a demo.
 
 Order matters: first the API, then the connector and the door last. The connector's `sub` only exists after its first deploy, so the API starts with none configured and rejects everything. I'd rather have it fail closed while I finish.
 
-## What I didn't verify
+## What I checked in production
 
-- The tests ran locally, with a simulated issuer and a simulated Turnstile. Cloudflare's real signature can only be seen with the Workers deployed. Wrangler 4.177 has a `remote` option that signs real tokens from local through the deployed Worker, and I didn't try it.
-- I didn't test the APIM policy or the Entra exchange. They come from Microsoft's documentation.
+- **Cloudflare's real signature.** With `wrangler tail poc-api`, each click arrives with its `Authorization` header (Wrangler shows it as `REDACTED`) and gets a 200.
+- **A clean Network tab.** The requests to `/api/poc/` have no `Bearer` and no `eyJ`. The only `eyJ` I found was inside `gtag.js`: base64 data in Google's script, not a token.
+- **The copied request.** The curl I copied from Network, with the cookie, got a 200, just like the Postman section says.
+
+And three things worth knowing:
+
+- I tested the seven bad tokens locally, with a simulated issuer. In production there's no way to ask Cloudflare for an expired token or one from another Worker.
 - `oidc_tokens` is in beta and the announcement doesn't mention pricing.
 - The connector does see the JWT. Whoever can deploy that Worker could pull it out, so that permission is worth as much as the credential.
 
-> **Quick check for today:** open your site, do its most important action and search for `Bearer` and `eyJ` in Network. If something shows up, does it belong to the visitor or to you?
+> **Quick check for today:** open your site, do its most important action and search for `Bearer` and `eyJ` in Network. If it shows up inside a third-party script, like `gtag.js`, that's the script's data. If it shows up in a request to your API, does it belong to the visitor or to you?
+
+## In plain words
+
+Think of a building with a front desk.
+
+- **The browser is the visitor.** It reaches the front desk (`poc-web`), goes through the check (Turnstile) and gets a visitor badge that lasts ten minutes (the cookie). With that badge it can only ask the front desk for things.
+- **The front desk has no keys.** It passes the request to someone inside (`poc-connector`) over an internal line that never reaches the street (the service binding).
+- **The one inside asks Cloudflare for a five-minute key** (`oidc_tokens`): a signed JWT that says "I'm poc-connector". No key is stored anywhere; it's requested on every call.
+- **The storeroom (`poc-api`) checks the key:** signed by Cloudflare, not expired, and issued to the connector. If anything doesn't match, it stays closed.
+- **Only the answer goes back to the visitor**, copied field by field. The key never leaves the building.
+
+If tomorrow the API is a different one, a client's or on another cloud, the idea stays the same: that API has to trust the keys Cloudflare signs for your connector. The only thing that changes is who checks them.
 
 ## References
 
 - [Cloudflare: OIDC Workers bindings (announcement)](https://blog.cloudflare.com/oidc-workers-bindings/)
 - [Cloudflare Docs: OIDC tokens](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/)
-- [Cloudflare Docs: custom provider gateways](https://developers.cloudflare.com/workers/configuration/federated-credentials/custom-provider-gateways/)
 - [Cloudflare Docs: service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/)
 - [Cloudflare Docs: Turnstile server-side validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)
 - [Cloudflare Docs: rate limiting in Workers](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
-- [Microsoft Learn: validate-jwt policy](https://learn.microsoft.com/en-us/azure/api-management/validate-jwt-policy)
-- [Microsoft Learn: subscriptions in API Management](https://learn.microsoft.com/en-us/azure/api-management/api-management-subscriptions)
-- [Microsoft Learn: workload identity federation considerations](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-considerations)
 - [OWASP: CSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 - [PoC code](https://github.com/Giorgiosaud/giorgiosaud.io/tree/main/poc/private-connector)
