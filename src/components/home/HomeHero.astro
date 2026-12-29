@@ -58,10 +58,13 @@ const { translatePath } = useTranslatedPath(lang)
 
   h1 {
     color: var(--site-color-on-dark);
-    font-size: clamp(3rem, 6vw, 5.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.01em;
-    max-width: 13ch;
+    /* Spans the whole content column on desktop: two balanced lines, no
+       empty right half now that the hero has no illustration */
+    font-size: clamp(3rem, 8.5vw, 7.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    max-width: 18ch;
+    text-wrap: balance;
   }
 
   .split {
