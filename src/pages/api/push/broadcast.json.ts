@@ -122,6 +122,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         body: messageBody,
         icon: '/favicon.svg',
         tag: `broadcast-${Date.now()}`,
+        requireInteraction: true,
         data: {
           url: url || '/',
           type: 'broadcast',
