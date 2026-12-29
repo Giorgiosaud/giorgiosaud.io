@@ -56,12 +56,12 @@ const links = [
 
 <footer class="site-footer full-width" data-track-section="footer">
   <div class="inner">
+    <NoteToSelf variant="footer" />
     <div class="brand">
       <a class="logo site-glint" href={translatePath('home', lang)}>
         <span class="glint-text">Giorgiosaud</span><span class="logo-accent glint-text">.io</span>
       </a>
       <p>Copyleft © {new Date().getFullYear()} Giorgiosaud.io. {es ? 'Ningún derecho reservado.' : 'No rights reserved.'}</p>
-      <NoteToSelf variant="footer" />
     </div>
     <nav class="links" aria-label={es ? 'Pie de página' : 'Footer'}>
       {links.map(({ label, path }) => <a href={path}>{label}</a>)}
