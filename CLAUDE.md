@@ -219,3 +219,12 @@ bun run generate:selfheal --alts "Title"      # Generate alternatives
 ```
 
 Located in `scripts/generateSelfHealingCode.ts`.
+
+## Notes to self (keep proposing them)
+
+`src/helpers/notes-to-self.ts` holds short "Note to self" lines shown around the site (footer on every page, the margin of each note, mid-note on mobile) in a handwritten font on a highlighter stroke. The owner wants these in their life and loves passing them on to others, so:
+
+- In future PRs (especially content PRs and new posts), propose 2-3 new lines in EN and ES in the PR description, under a "Notes to self (proposed)" heading.
+- Never add them to the file until the owner approves each one; the owner usually rewrites them in their own words, and that version is the one that ships.
+- Voice: short, personal, with a dev metaphor when it fits (rollback, bug, demo, prompt). Themes: gratitude to life, family, health, continuous improvement, never forgetting where we come from, staying human next to AI.
+- Avoid generic motivational-poster phrasing; if a line could be on a mug, it is not one of these.

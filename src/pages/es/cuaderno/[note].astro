@@ -93,7 +93,7 @@ const relatedNotes = getRelatedNotes(page, allNotes)
     <article id="content" class="note-prose">
       <Content />
     </article>
-    <NoteToSelf showOn="mobile" />
+    <NoteToSelf showOn="mobile" middleOf="#content" />
     <aside class="note-aside" aria-label="Sobre esta nota">
       <NoteToc headings={headings} lang="es" />
       <ShareSection variant="link" lang="es" selfHealing={selfHealing} />

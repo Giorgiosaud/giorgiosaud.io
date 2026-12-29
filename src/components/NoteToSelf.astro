@@ -15,9 +15,12 @@ interface Props {
   variant?: 'margin' | 'footer'
   /** Show it on one side of the 64rem breakpoint only */
   showOn?: 'desktop' | 'mobile'
+  /** Selector of an article: the note moves to its middle (before the h2
+   * closest to the halfway point), so it is read mid-note, not at the end */
+  middleOf?: string
 }
 
-const { variant = 'margin', showOn } = Astro.props
+const { variant = 'margin', showOn, middleOf } = Astro.props
 const lang = getLang(Astro.currentLocale)
 const lines = NOTES_TO_SELF.map(line => line[lang])
 const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
@@ -27,6 +30,7 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
   class:list={['note-to-self', `note-to-self--${variant}`, showOn && `only-${showOn}`]}
   aria-label={label}
   data-note-to-self={JSON.stringify(lines)}
+  data-middle-of={middleOf}
 >
   <span class="label">{label}</span>
   <p class="line"><span class="marker">{lines[0]}</span></p>
@@ -67,9 +71,34 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
     })
   }
 
+  // Move notes with data-middle-of into the middle of that article
+  function placeInMiddle() {
+    document
+      .querySelectorAll<HTMLElement>('.note-to-self[data-middle-of]')
+      .forEach(note => {
+        const article = document.querySelector(note.dataset.middleOf ?? '')
+        if (!article || article.contains(note)) return
+        const blocks = Array.from(article.children)
+        if (blocks.length < 6) return
+        const half = blocks.length / 2
+        const headings = blocks.filter(el => el.tagName === 'H2')
+        // Before the h2 nearest the middle; else before the middle block
+        const anchor =
+          headings.sort(
+            (a, b) =>
+              Math.abs(blocks.indexOf(a) - half) -
+              Math.abs(blocks.indexOf(b) - half),
+          )[0] ?? blocks[Math.floor(half)]
+        note.classList.add('is-inline')
+        article.insertBefore(note, anchor)
+      })
+  }
+
+  placeInMiddle()
   pickNoteToSelf()
   drawMarkers()
   document.addEventListener('astro:page-load', () => {
+    placeInMiddle()
     pickNoteToSelf()
     drawMarkers()
   })
@@ -144,6 +173,11 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
       background-size: 100% 100%;
       color: #0b1526;
     }
+  }
+
+  /* Inside the article: breathing room like a pull quote */
+  .is-inline {
+    margin-block: var(--bp-space-10);
   }
 
   @media (width < 64rem) {
