@@ -53,18 +53,24 @@ self.addEventListener('notificationclick', event => {
   const url = new URL(event.notification.data?.url || '/', self.location.origin).href
 
   event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clientList => {
+    (async () => {
+      const clientList = await clients.matchAll({ type: 'window', includeUncontrolled: true })
       // Prefer a tab already on the exact URL (ignoring hash)
       const targetPath = new URL(url).pathname
       const match = clientList.find(c => new URL(c.url).pathname === targetPath)
 
       if (match) {
-        // Navigate to the full URL (including hash) then focus
-        return match.navigate(url).then(c => c?.focus())
+        try {
+          // navigate() rejects for tabs this worker doesn't control; fall back below
+          const navigated = await match.navigate(url)
+          await (navigated || match).focus()
+          return
+        } catch {
+          // Open a new tab instead of doing nothing
+        }
       }
 
-      // No matching tab — open a new one
-      return clients.openWindow(url)
-    }),
+      await clients.openWindow(url)
+    })(),
   )
 })
