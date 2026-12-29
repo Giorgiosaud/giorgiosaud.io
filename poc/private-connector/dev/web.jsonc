@@ -1,0 +1,19 @@
+{
+  "name": "poc-web",
+  "main": "../web/index.ts",
+  "compatibility_date": "2026-10-01",
+  "services": [
+    { "binding": "CONNECTOR", "service": "poc-connector", "entrypoint": "Inventory" }
+  ],
+  "ratelimits": [
+    { "name": "SESSION_STARTS", "namespace_id": "7301", "simple": { "limit": 20, "period": 60 } },
+    { "name": "SESSION_CALLS", "namespace_id": "7302", "simple": { "limit": 30, "period": 60 } }
+  ],
+  "vars": {
+    "SITE_HOSTNAME": "localhost",
+    "SITEVERIFY_URL": "http://localhost:8790/siteverify",
+    // Local values only, the real ones are Worker secrets
+    "TURNSTILE_SECRET_KEY": "local-turnstile-secret",
+    "SESSION_KEY": "local-session-key"
+  }
+}

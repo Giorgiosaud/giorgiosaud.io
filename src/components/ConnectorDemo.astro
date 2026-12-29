@@ -1,0 +1,247 @@
+---
+/**
+ * Live demo of poc/private-connector: calls /api/poc/* (its own Worker, on a
+ * route in front of this site) so the reader can look for the credential in the
+ * Network tab. Nothing loads until the first click.
+ */
+import { TURNSTILE_SITE_KEY } from 'astro:env/client'
+
+interface Props {
+  lang: 'en' | 'es'
+}
+
+const { lang } = Astro.props
+const t =
+  lang === 'es'
+    ? {
+        label: 'Demo en vivo, con datos inventados',
+        text: 'Abre las DevTools en la pestaña Network y filtra por “api/poc”. Vas a ver tu cookie y el token de Turnstile, que son tuyos. El JWT de la API no aparece.',
+        stock: 'Ver stock',
+        quote: 'Pedir cotización',
+        replay: 'Repetir la misma cotización',
+        output: 'Respuesta del Worker',
+        idle: 'Aquí aparece la respuesta.',
+        messages: {
+          checking: 'Turnstile está verificando…',
+          challenge: 'Turnstile no pudo verificar este navegador.',
+          off: 'La demo no está respondiendo ahora. El código de la nota es el mismo.',
+        },
+      }
+    : {
+        label: 'Live demo, with made-up data',
+        text: 'Open DevTools on the Network tab and filter by “api/poc”. You will see your cookie and the Turnstile token, which are yours. The JWT of the API is not there.',
+        stock: 'Check stock',
+        quote: 'Get a quote',
+        replay: 'Send the same quote again',
+        output: 'Response from the Worker',
+        idle: 'The response shows up here.',
+        messages: {
+          checking: 'Turnstile is checking…',
+          challenge: 'Turnstile could not verify this browser.',
+          off: 'The demo is not answering right now. The code in the note is the same.',
+        },
+      }
+---
+
+<section
+  class="connector-demo"
+  aria-label={t.label}
+  data-connector-demo
+  data-sitekey={TURNSTILE_SITE_KEY}
+  data-messages={JSON.stringify(t.messages)}
+>
+  <p class="label">{t.label}</p>
+  <p class="text">{t.text}</p>
+  <div class="actions">
+    <button type="button" class="bp-btn" data-demo-action="stock">{t.stock}</button>
+    <button type="button" class="bp-btn" data-demo-action="quote">{t.quote}</button>
+    <button type="button" class="bp-btn" data-demo-action="replay" disabled>{t.replay}</button>
+  </div>
+  <div data-demo-turnstile></div>
+  <pre class="output" role="status" aria-label={t.output}><code data-demo-output>{t.idle}</code></pre>
+</section>
+
+<script>
+  type Messages = Record<'checking' | 'challenge' | 'off', string>
+  type TurnstileApi = {
+    render: (
+      container: HTMLElement,
+      options: {
+        sitekey: string
+        action: string
+        callback: (token: string) => void
+        'error-callback': () => void
+      },
+    ) => string
+    remove: (widgetId: string) => void
+  }
+
+  const SCRIPT =
+    'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+  const getTurnstile = () =>
+    (window as unknown as { turnstile?: TurnstileApi }).turnstile
+
+  /** The comment form may have loaded the script already */
+  async function loadTurnstile(): Promise<TurnstileApi> {
+    if (!getTurnstile()) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = SCRIPT
+        script.onload = resolve
+        script.onerror = reject
+        document.head.appendChild(script)
+      })
+    }
+    const api = getTurnstile()
+    if (!api) throw new Error('challenge')
+    return api
+  }
+
+  function initDemo(demo: HTMLElement) {
+    if (demo.dataset.ready) return
+    demo.dataset.ready = 'true'
+
+    const messages = JSON.parse(demo.dataset.messages ?? '{}') as Messages
+    const output = demo.querySelector<HTMLElement>('[data-demo-output]')
+    const box = demo.querySelector<HTMLElement>('[data-demo-turnstile]')
+    const buttons = [
+      ...demo.querySelectorAll<HTMLButtonElement>('[data-demo-action]'),
+    ]
+    const replay = buttons.find(({ dataset }) => dataset.demoAction === 'replay')
+    let hasSession = false
+    let lastQuote = ''
+
+    const show = (text: string) => {
+      if (output) output.textContent = text
+    }
+
+    /** A new token for one action. Each one is good for a single request. */
+    async function getToken(action: string): Promise<string> {
+      show(messages.checking)
+      const turnstile = await loadTurnstile().catch(() => null)
+      if (!turnstile || !box) throw new Error('challenge')
+      const holder = box.appendChild(document.createElement('div'))
+      let widget = ''
+      try {
+        return await new Promise<string>((resolve, reject) => {
+          widget = turnstile.render(holder, {
+            sitekey: demo.dataset.sitekey ?? '',
+            action,
+            callback: resolve,
+            'error-callback': () => reject(new Error('challenge')),
+          })
+        })
+      } finally {
+        if (widget) turnstile.remove(widget)
+        holder.remove()
+      }
+    }
+
+    async function call(path: string, body?: string): Promise<number> {
+      const response = await fetch(`/api/poc${path}`, {
+        method: body ? 'POST' : 'GET',
+        headers: body ? { 'content-type': 'application/json' } : {},
+        body,
+      })
+      // Without the PoC Workers the site answers its HTML 404 here
+      if (!response.headers.get('content-type')?.includes('json'))
+        throw new Error('off')
+      const text = JSON.stringify(await response.json(), null, 2)
+      show(`${response.status} ${path}\n${text}`)
+      return response.status
+    }
+
+    async function withSession(run: () => Promise<number>) {
+      if (!hasSession || (await run()) === 401) {
+        const token = await getToken('poc-session')
+        hasSession = (await call('/session', JSON.stringify({ token }))) === 200
+        if (hasSession) await run()
+      }
+    }
+
+    const actions: Record<string, () => Promise<unknown>> = {
+      stock: () => withSession(() => call('/stock/CAFE-01')),
+      quote: () =>
+        withSession(async () => {
+          const token = await getToken('poc-quote')
+          lastQuote = JSON.stringify({ sku: 'CAFE-01', quantity: 2, token })
+          return call('/quote', lastQuote)
+        }),
+      replay: () => call('/quote', lastQuote),
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', async () => {
+        for (const each of buttons) each.disabled = true
+        try {
+          await actions[button.dataset.demoAction ?? '']?.()
+        } catch (error) {
+          const challenge =
+            error instanceof Error && error.message === 'challenge'
+          show(challenge ? messages.challenge : messages.off)
+        }
+        for (const each of buttons) each.disabled = each === replay && !lastQuote
+      })
+    }
+  }
+
+  const initDemos = () =>
+    document
+      .querySelectorAll<HTMLElement>('[data-connector-demo]')
+      .forEach(initDemo)
+
+  initDemos()
+  document.addEventListener('astro:page-load', initDemos)
+</script>
+
+<style>
+  .connector-demo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-3);
+    margin-block: var(--bp-space-8);
+    padding: var(--bp-space-5) 0 var(--bp-space-5) var(--bp-space-5);
+    border-left: 2px solid var(--site-color-accent);
+    border-block: 1px solid var(--bp-color-border);
+  }
+
+  .label {
+    margin: 0;
+    padding: 0;
+    font-family: var(--bp-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--bp-color-text-muted);
+  }
+
+  .text {
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: 42rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bp-space-3);
+  }
+
+  .actions .bp-btn {
+    min-height: 44px;
+  }
+
+  .output {
+    margin: 0;
+    padding: var(--bp-space-3) var(--bp-space-4);
+    min-height: 7.5rem;
+    background: var(--bp-color-bg-subtle);
+    border: 1px solid var(--bp-color-border);
+    font-family: var(--bp-font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>

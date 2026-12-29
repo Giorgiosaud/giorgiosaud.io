@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../node_modules/wrangler/config-schema.json",
+  "name": "poc-api",
+  "main": "index.ts",
+  "compatibility_date": "2026-10-01",
+  // Private: only a Worker with a service binding can reach it
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // ISSUER and CONNECTOR_SUBJECT come from the deploy (--var). Without them it rejects everything.
+  "vars": {
+    "AUDIENCE": "https://poc-api.giorgiosaud.io",
+    "ISSUER": "",
+    "CONNECTOR_SUBJECT": ""
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "poc-api",
+  "main": "../api/index.ts",
+  "compatibility_date": "2026-10-01",
+  "vars": {
+    "AUDIENCE": "https://poc-api.giorgiosaud.io",
+    "ISSUER": "http://localhost:8790",
+    "CONNECTOR_SUBJECT": "worker:local-connector"
+  }
+}
