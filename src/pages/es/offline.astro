@@ -1,5 +1,6 @@
 ---
 import '@be-partner-labs/ds/components/button'
+import SavedPages from '@components/SavedPages.astro'
 import StatusHero from '@components/StatusHero.astro'
 import { getLang, useTranslatedPath, useTranslations } from '@i18n/utils'
 import Base from '@templates/Base.astro'
@@ -19,6 +20,7 @@ const es = lang === 'es'
       {es ? 'Volver al inicio' : 'Back home'}
     </a>
   </StatusHero>
+  <SavedPages lang={es ? 'es' : 'en'} />
 </Base>
 
 <!-- Inline so "Try again" works even when the page's bundled JS can't load -->
