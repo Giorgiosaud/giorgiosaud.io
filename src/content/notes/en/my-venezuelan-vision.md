@@ -4,7 +4,7 @@ title: "Re-platforming Venezuela: A Solution Architect's Perspective"
 selfHealing: rpltfr
 description: "Prioritizing automation processes in Venezuela's core industries—Oil, Mining, and Tourism—during the new age of investment."
 publishDate: 2026-01-10T08:00:00.000Z
-category: strategy
+category: Strategy
 author: 000001-jorge-saud
 collections:
   - architecture

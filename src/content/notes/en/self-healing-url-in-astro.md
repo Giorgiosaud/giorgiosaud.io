@@ -4,7 +4,7 @@ selfHealing: "000010"
 title: "Self-Healing URLs in Astro: Renaming Posts Without Breaking Links"
 description: "In this post, I will talk about how to develop a functionality of self-healing URL in Astro project with a simple approach "
 publishDate: 2024-07-19T15:39:00.000Z
-category: architecture
+category: Architecture
 author: 000001-jorge-saud
 collections:
   - astro

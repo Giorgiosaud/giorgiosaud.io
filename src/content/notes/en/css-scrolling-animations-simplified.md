@@ -5,7 +5,7 @@ starred: true
 title: "animation-timeline and animation-range: Scroll Animations Simplified"
 description: Master CSS scrolling animations with our simplified guide, focusing on native solutions using animation-timeline and animation-range.
 publishDate: 2025-02-10T18:15:00.000Z
-category: development
+category: Development
 author: 000001-jorge-saud
 collections:
   - frontend

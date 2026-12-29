@@ -4,7 +4,7 @@ selfHealing: CQX001
 starred: true
 title: "container and @container: How I Use Container Queries"
 description: Here I will explain how I used the @container query in my redesign of notebook
-category: development
+category: Development
 author: 000001-jorge-saud
 collections:
   - frontend

@@ -5,7 +5,7 @@ starred: true
 title: "Cómo estoy usando las nuevas propiedades globales de CSS en mi sitio"
 description: Descubre cómo usar propiedades globales de CSS para mejorar tu sitio web con soporte de temas y transiciones suaves entre páginas.
 publishDate: 2025-07-17T15:42:00.000Z
-category: migración
+category: Migración
 author: 000001-jorge-saud
 collections:
     - frontend

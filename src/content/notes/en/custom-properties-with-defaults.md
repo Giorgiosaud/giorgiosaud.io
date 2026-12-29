@@ -5,7 +5,7 @@ starred: false
 title: "Custom Properties with Defaults: Pseudo-Private vs @property"
 description: Learn how to handle default values in CSS variables using the classic "pseudo-private" technique and the modern @property rule.
 publishDate: 2026-01-01T12:00:00.000Z
-category: development
+category: Development
 author: 000001-jorge-saud
 collections:
   - frontend

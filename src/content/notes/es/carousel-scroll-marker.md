@@ -4,7 +4,7 @@ selfHealing: 0JSCRS
 title: "Lo que se viene: carruseles sin JS, ya casi aquí en Chrome"
 description: Cómo construir carruseles interactivos usando solo HTML y CSS, gracias a las nuevas propiedades scroll-marker y scroll-marker-group.
 publishDate: 2025-07-30T16:00:00.000Z
-category: development
+category: Development
 author: 000001-jorge-saud
 collections:
   - frontend

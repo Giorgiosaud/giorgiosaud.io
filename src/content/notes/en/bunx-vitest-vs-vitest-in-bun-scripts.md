@@ -6,7 +6,7 @@ publishDate: 2026-04-28
 cover: ../../../assets/images/bunx-vitest-vs-vitest.avif
 coverAlt: Terminal showing vitest command not found error under bun
 selfHealing: bnxvts
-category: devops
+category: DevOps
 author: 000001-jorge-saud
 collections:
   - frontend

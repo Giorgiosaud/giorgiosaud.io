@@ -7,7 +7,7 @@ image:
   src: from-legacy-bloat-to-native-brilliance-our-website-migration-journey_fuemvo
   alt: From legacy to Native Brilliance
 publishDate: 2025-07-13
-category: frontend
+category: Frontend
 author: 000001-jorge-saud
 collections:
   - frontend

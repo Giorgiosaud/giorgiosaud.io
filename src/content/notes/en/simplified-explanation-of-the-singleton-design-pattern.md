@@ -8,7 +8,7 @@ image:
   src: singleton_hbupze
   alt: Recicle Singleton image
 publishDate: 2023-11-14T14:39:00.000Z
-category: development
+category: Development
 author: 000001-jorge-saud
 collections:
   - architecture

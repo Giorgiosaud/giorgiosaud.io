@@ -6,7 +6,7 @@ publishDate: 2026-04-28
 cover: ../../../assets/images/mock-astro-content-vitest.png
 coverAlt: Output de Vitest testeando un helper de content collections en Astro
 selfHealing: hwtmck
-category: testing
+category: Testing
 author: 000001-jorge-saud
 collections:
   - frontend

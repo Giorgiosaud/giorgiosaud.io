@@ -5,7 +5,7 @@ selfHealing: "000016"
 title: "animation-timeline y animation-range: animaciones de scroll simplificadas"
 description: Descubre cómo simplificar las animaciones de scroll en CSS con técnicas efectivas y sin complicaciones. ¡Optimiza tu diseño web hoy!
 publishDate: 2025-02-10T18:15:00.000Z
-category: development
+category: Development
 starred: true
 author: 000001-jorge-saud
 collections:

@@ -4,7 +4,7 @@ title: "Venezuela: Re-arquitecturando una Nación para la Inversión"
 selfHealing: VPRNFG
 description: Una perspectiva de Solution Architect sobre las prioridades técnicas e industriales necesarias para el reposicionamiento global de Venezuela en 2026.
 publishDate: 2026-01-11T09:00:00.000Z
-category: strategy
+category: Strategy
 author: 000001-jorge-saud
 collections:
   - strategy

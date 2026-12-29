@@ -4,7 +4,7 @@ title: "The Planned Digital City: Puerto Ordaz as a Beta Test for Venezuela's Re
 selfHealing: "000009"
 description: Why the recovery of Venezuela's industrial core requires a digital-first architecture for identity, transparency, and infrastructure responsibility.
 publishDate: 2026-01-10T14:30:00.000Z
-category: architecture
+category: Architecture
 author: 000001-jorge-saud
 collections:
   - strategy

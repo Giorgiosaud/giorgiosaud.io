@@ -4,7 +4,7 @@ selfHealing: FLBTNB
 title: "Cómo migré mi sitio de código legado a estándares web nativos"
 description: Descubre cómo transformé mi aplicación web de código legado a innovaciones nativas, mejorando rendimiento y accesibilidad en el proceso.
 publishDate: 2025-07-13
-category: frontend
+category: Frontend
 author: 000001-jorge-saud
 collections:
   - frontend

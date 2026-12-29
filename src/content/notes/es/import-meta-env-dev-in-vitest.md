@@ -6,7 +6,7 @@ publishDate: 2026-04-28
 cover: ../../../assets/images/import-meta-env-dev-vitest.png
 coverAlt: Test de Vitest fallando por el problema con DEV env var
 selfHealing: mprtmt
-category: testing
+category: Testing
 author: 000001-jorge-saud
 collections:
   - frontend

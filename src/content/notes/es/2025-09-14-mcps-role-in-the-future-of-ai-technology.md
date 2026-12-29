@@ -7,7 +7,7 @@ coverAlt: El futuro cercano de la IA con MCP
 selfHealing: MCPNRF
 slug: rol-de-mcp-en-el-futuro-cercano
 publishDate: 2025-09-14T03:00:00.000Z
-category: AI
+category: IA
 author: 000001-jorge-saud
 collections:
    - ai

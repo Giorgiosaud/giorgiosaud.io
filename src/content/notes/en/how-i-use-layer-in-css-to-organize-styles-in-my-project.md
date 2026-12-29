@@ -5,7 +5,7 @@ starred: true
 title: How I Use `@layer` in CSS to Organize Styles in My Project
 description: Discover how the @layer rule in CSS helps structure and prioritize styles in a modern and maintainable way.
 publishDate: 2025-07-28T16:00:00.000Z
-category: migration
+category: Migration
 author: 000001-jorge-saud
 collections:
   - frontend

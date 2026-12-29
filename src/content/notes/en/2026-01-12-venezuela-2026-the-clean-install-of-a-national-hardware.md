@@ -4,7 +4,7 @@ title: "Venezuela 2026: The 'Clean Install' of a National Hardware"
 selfHealing: VPRNF2
 description: Resource orchestration strategy, dollarization, and the new social algorithm for Venezuela's industrial reconstruction.
 publishDate: 2026-01-12T17:30:00.000Z
-category: strategy
+category: Strategy
 author: 000001-jorge-saud
 collections:
     - strategy

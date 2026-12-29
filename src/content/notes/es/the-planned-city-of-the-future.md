@@ -4,7 +4,7 @@ title: "La Ciudad Digital Planificada: Puerto Ordaz como Beta Test para la Recup
 selfHealing: "000009"
 description: Por qué la recuperación del núcleo industrial de Venezuela requiere una arquitectura digital-first para identidad, transparencia y responsabilidad de infraestructura.
 publishDate: 2026-01-10T14:30:00.000Z
-category: architecture
+category: Architecture
 author: 000001-jorge-saud
 collections:
   - strategy

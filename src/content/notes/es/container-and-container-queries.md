@@ -5,7 +5,7 @@ starred: true
 title: "container y @container: cómo uso las container queries"
 description: Aquí explico cómo utilicé la consulta @container en el rediseño de mi notebook
 publishDate: 2025-07-22T19:15:00.000Z
-category: development
+category: Development
 author: 000001-jorge-saud
 collections:
   - frontend
