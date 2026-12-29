@@ -56,8 +56,8 @@ const links = [
 <footer class="site-footer full-width" data-track-section="footer">
   <div class="inner">
     <div class="brand">
-      <a class="logo" href={translatePath('home', lang)}>
-        Giorgiosaud<span class="logo-accent">.io</span>
+      <a class="logo site-glint" href={translatePath('home', lang)}>
+        <span class="glint-text">Giorgiosaud</span><span class="logo-accent glint-text">.io</span>
       </a>
       <p>Copyleft © {new Date().getFullYear()} Giorgiosaud.io. {es ? 'Ningún derecho reservado.' : 'No rights reserved.'}</p>
     </div>
@@ -102,10 +102,6 @@ const links = [
     font-weight: var(--bp-font-weight-medium);
     color: var(--site-color-on-dark);
     text-decoration: none;
-
-    .logo-accent {
-      color: var(--site-color-accent-on-dark);
-    }
   }
 
   .links {

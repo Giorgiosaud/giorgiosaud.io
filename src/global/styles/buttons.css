@@ -51,4 +51,52 @@
       animation: none;
     }
   }
+
+  /*
+   * Text glint: .site-glint on a link, .glint-text on each span to sweep.
+   * --glint-base is the resting color of a span (defaults to on-dark).
+   * Used by the header and footer wordmarks.
+   */
+  .site-glint .glint-text {
+    background-image: linear-gradient(
+      100deg,
+      var(--glint-base, var(--site-color-on-dark)) 40%,
+      var(--site-color-glint) 50%,
+      var(--glint-base, var(--site-color-on-dark)) 60%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .site-glint .logo-accent {
+    --glint-base: var(--site-color-accent-on-dark);
+  }
+
+  .site-glint:hover .glint-text,
+  .site-glint:focus-visible .glint-text {
+    animation: site-text-glint 1100ms var(--bp-ease) both;
+  }
+
+  @keyframes site-text-glint {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-glint:hover .glint-text,
+    .site-glint:focus-visible .glint-text {
+      animation: none;
+    }
+    .site-glint:hover .logo-accent,
+    .site-glint:focus-visible .logo-accent {
+      --glint-base: var(--site-color-glint);
+    }
+  }
 }

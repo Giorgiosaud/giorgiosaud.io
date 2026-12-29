@@ -37,8 +37,8 @@ const menuItems = [
 ---
 
 <nav class="site-nav" aria-label="Site header" data-track-section="nav">
-  <a class="logo" href={translatePath('home', lang)}>
-    <span class="logo-text">Giorgiosaud</span><span class="logo-accent">.io</span>
+  <a class="logo site-glint" href={translatePath('home', lang)}>
+    <span class="glint-text">Giorgiosaud</span><span class="logo-accent glint-text">.io</span>
   </a>
 
   <div class="links">
@@ -102,59 +102,6 @@ const menuItems = [
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-
-    .logo-accent {
-      color: var(--site-color-accent-on-dark);
-    }
-
-    /* Gold glint: one pale-gold sweep across the wordmark on hover */
-    .logo-text,
-    .logo-accent {
-      --_base: var(--site-color-on-dark);
-      background-image: linear-gradient(
-        100deg,
-        var(--_base) 40%,
-        var(--site-color-glint) 50%,
-        var(--_base) 60%
-      );
-      background-size: 300% 100%;
-      background-position: 100% 0;
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .logo-accent {
-      --_base: var(--site-color-accent-on-dark);
-    }
-
-    &:hover .logo-text,
-    &:hover .logo-accent,
-    &:focus-visible .logo-text,
-    &:focus-visible .logo-accent {
-      animation: logo-glint 1100ms var(--bp-ease) both;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      &:hover .logo-accent,
-      &:focus-visible .logo-accent {
-        animation: none;
-        --_base: var(--site-color-glint);
-      }
-      &:hover .logo-text,
-      &:focus-visible .logo-text {
-        animation: none;
-      }
-    }
-  }
-
-  @keyframes logo-glint {
-    from {
-      background-position: 100% 0;
-    }
-    to {
-      background-position: 0 0;
-    }
   }
 
   .links {
