@@ -40,12 +40,12 @@
 
 /* Search field on the midnight band: Level 2 tokens only (DS rule E1) */
 .search-on-dark {
-  --input-background: var(--site-color-raised-on-dark);
   --input-color: var(--site-color-on-dark);
-  --input-border: 1px solid var(--site-color-line-on-dark-strong);
-  --input-padding: 0 var(--bp-space-4);
+  --input-line: var(--site-color-line-on-dark-strong);
+  --input-accent: var(--site-color-accent-on-dark);
 
-  min-height: 52px;
+  font-size: 1.125rem;
+  min-height: 44px;
 }
 
 .search-on-dark::placeholder {

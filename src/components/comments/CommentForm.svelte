@@ -110,7 +110,7 @@ async function handleSubmit(e: Event) {
     bind:value={content}
     placeholder={t.writeComment}
     aria-label={t.writeComment}
-    class="bp-input"
+    class="bp-input site-input--lined"
     rows="3"
     maxlength="5000"
     disabled={isSubmitting}

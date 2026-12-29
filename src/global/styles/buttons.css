@@ -99,4 +99,92 @@
       --glint-base: var(--site-color-glint);
     }
   }
+
+  /*
+   * Notebook-line input: .bp-input.site-input--line drops the box for a
+   * 1px ruled line; on focus a 2px accent line draws in from the left (it is
+   * the focus indicator, so the DS ring is turned off for it).
+   * --input-line / --input-accent recolor it on dark bands.
+   */
+  .site-input--line,
+  .site-input--lined {
+    --site-input-line: color-mix(
+      in srgb,
+      var(--bp-color-text-muted) 45%,
+      transparent
+    );
+  }
+
+  .site-input--line {
+    --input-background: transparent;
+    --input-border: 0;
+    --input-border-radius: 0;
+    --input-padding: var(--bp-space-2) 0;
+    background-image:
+      linear-gradient(
+        var(--input-accent, var(--site-color-accent)),
+        var(--input-accent, var(--site-color-accent))
+      ),
+      linear-gradient(
+        var(--input-line, var(--site-input-line)),
+        var(--input-line, var(--site-input-line))
+      );
+    background-size:
+      0% 2px,
+      100% 1px;
+    background-position:
+      left bottom,
+      left bottom;
+    background-repeat: no-repeat;
+
+    &:focus-visible {
+      --bp-focus-ring: 0 0 #0000;
+      animation: site-input-line 320ms var(--bp-ease) forwards;
+    }
+  }
+
+  /*
+   * Ruled textarea: notebook lines every line-height that scroll with the
+   * text (background-attachment: local), a 1px rule on top and bottom.
+   */
+  .site-input--lined {
+    --input-background: transparent;
+    --input-border: 0;
+    --input-border-radius: 0;
+    --input-padding: 0;
+    --_lh: 1.75rem;
+    line-height: var(--_lh);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--_lh) - 1px),
+      var(--input-line, var(--site-input-line)) calc(var(--_lh) - 1px)
+        var(--_lh)
+    );
+    background-attachment: local;
+    border-top: 1px solid var(--input-line, var(--site-input-line));
+
+    &:focus-visible {
+      --bp-focus-ring: 0 0 #0000;
+      border-top-color: var(--input-accent, var(--site-color-accent));
+    }
+  }
+
+  @keyframes site-input-line {
+    from {
+      background-size:
+        0% 2px,
+        100% 1px;
+    }
+    to {
+      background-size:
+        100% 2px,
+        100% 1px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-input--line:focus-visible {
+      animation-duration: 1ms;
+    }
+  }
 }

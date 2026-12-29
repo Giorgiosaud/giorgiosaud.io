@@ -376,7 +376,7 @@ function goBack() {
                 id={`${uid}-email`}
                 type="email"
                 bind:value={email}
-                class="bp-input"
+                class="bp-input site-input--line"
                 required
                 placeholder=" "
                 autocomplete="email"
@@ -389,7 +389,7 @@ function goBack() {
                 id={`${uid}-current-password`}
                 type="password"
                 bind:value={password}
-                class="bp-input"
+                class="bp-input site-input--line"
                 required
                 placeholder=" "
                 autocomplete="current-password"
@@ -455,7 +455,7 @@ function goBack() {
                 id={`${uid}-name`}
                 type="text"
                 bind:value={name}
-                class="bp-input"
+                class="bp-input site-input--line"
                 required
                 placeholder=" "
                 autocomplete="name"
@@ -468,7 +468,7 @@ function goBack() {
                 id={`${uid}-email`}
                 type="email"
                 bind:value={email}
-                class="bp-input"
+                class="bp-input site-input--line"
                 required
                 placeholder=" "
                 autocomplete="email"
@@ -481,7 +481,7 @@ function goBack() {
                 id={`${uid}-new-password`}
                 type="password"
                 bind:value={password}
-                class="bp-input"
+                class="bp-input site-input--line"
                 required
                 placeholder=" "
                 autocomplete="new-password"
