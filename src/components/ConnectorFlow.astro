@@ -1,0 +1,344 @@
+---
+/**
+ * Animated flow of the connector PoC (note mypblc). Plain SVG + SMIL: no script, no extra
+ * dependency, nothing for the CSP to allow. Motion stops with prefers-reduced-motion and
+ * the static labels still tell the whole story.
+ */
+interface Props {
+  lang?: 'en' | 'es'
+}
+
+const { lang = 'en' } = Astro.props
+
+const copy = {
+  en: {
+    title: 'Request flow of the connector PoC',
+    desc: 'The browser sends its session cookie and a Turnstile token to poc-web, the only public Worker. poc-web calls poc-connector through a service binding. poc-connector gets a JWT and calls poc-api, which validates it. The data goes back the same way, and the JWT never reaches the browser.',
+    caption:
+      'One click on the demo. The browser only carries its cookie and a Turnstile token; the JWT exists only between poc-connector and poc-api.',
+    public: 'public · reachable from the internet',
+    private: 'private · no public URL',
+    nodes: [
+      [
+        'Browser',
+        'your page and DevTools',
+      ],
+      [
+        'poc-web',
+        'giorgiosaud.io/api/poc/*',
+      ],
+      [
+        'poc-connector',
+        'oidc_tokens → getToken()',
+      ],
+      [
+        'poc-api',
+        'validates the JWT every time',
+      ],
+    ],
+    hops: [
+      [
+        '↓ cookie + Turnstile token',
+        '↑ { sku, available }',
+      ],
+      [
+        '↓ stock(sku) over RPC',
+        '↑ only the known fields',
+      ],
+      [
+        '↓ Bearer JWT',
+        '↑ { available: 12 }',
+      ],
+    ],
+    note: 'the JWT stops here',
+  },
+  es: {
+    title: 'Flujo de una petición en la PoC del conector',
+    desc: 'El navegador envía su cookie de sesión y un token de Turnstile a poc-web, el único Worker público. poc-web llama a poc-connector por un service binding. poc-connector obtiene un JWT y llama a poc-api, que lo valida. Los datos vuelven por el mismo camino y el JWT nunca llega al navegador.',
+    caption:
+      'Un clic en la demo. El navegador solo lleva su cookie y un token de Turnstile; el JWT existe solo entre poc-connector y poc-api.',
+    public: 'público · accesible desde internet',
+    private: 'privado · sin URL pública',
+    nodes: [
+      [
+        'Navegador',
+        'tu página y las DevTools',
+      ],
+      [
+        'poc-web',
+        'giorgiosaud.io/api/poc/*',
+      ],
+      [
+        'poc-connector',
+        'oidc_tokens → getToken()',
+      ],
+      [
+        'poc-api',
+        'valida el JWT cada vez',
+      ],
+    ],
+    hops: [
+      [
+        '↓ cookie + token de Turnstile',
+        '↑ { sku, available }',
+      ],
+      [
+        '↓ stock(sku) por RPC',
+        '↑ solo los campos conocidos',
+      ],
+      [
+        '↓ Bearer JWT',
+        '↑ { available: 12 }',
+      ],
+    ],
+    note: 'el JWT se queda acá',
+  },
+}[lang]
+
+const id = `flow-${lang}`
+const nodeY = [
+  46,
+  156,
+  316,
+  436,
+]
+const boxH = 56
+const fwdX = 95
+const retX = 165
+
+// Each packet travels one hop inside its slot of the loop (fractions of DURATION)
+const DURATION = 9
+const packets = [
+  {
+    x: fwdX,
+    from: nodeY[0] + boxH,
+    to: nodeY[1],
+    start: 0.02,
+    end: 0.13,
+    jwt: false,
+  },
+  {
+    x: fwdX,
+    from: nodeY[1] + boxH,
+    to: nodeY[2],
+    start: 0.15,
+    end: 0.27,
+    jwt: false,
+  },
+  {
+    x: fwdX,
+    from: nodeY[2] + boxH,
+    to: nodeY[3],
+    start: 0.29,
+    end: 0.4,
+    jwt: true,
+  },
+  {
+    x: retX,
+    from: nodeY[3],
+    to: nodeY[2] + boxH,
+    start: 0.46,
+    end: 0.57,
+    jwt: false,
+  },
+  {
+    x: retX,
+    from: nodeY[2],
+    to: nodeY[1] + boxH,
+    start: 0.59,
+    end: 0.71,
+    jwt: false,
+  },
+  {
+    x: retX,
+    from: nodeY[1],
+    to: nodeY[0] + boxH,
+    start: 0.73,
+    end: 0.84,
+    jwt: false,
+  },
+].map(p => ({
+  ...p,
+  path: `M${p.x},${p.from} V${p.to}`,
+  keyTimes: `0;${p.start};${p.end};1`,
+  opacityTimes: `0;${p.start};${p.start + 0.005};${p.end};${p.end + 0.005};1`,
+}))
+const gaps = [
+  [
+    nodeY[0] + boxH,
+    nodeY[1],
+  ],
+  [
+    nodeY[1] + boxH,
+    nodeY[2],
+  ],
+  [
+    nodeY[2] + boxH,
+    nodeY[3],
+  ],
+]
+---
+
+<figure class="connector-flow">
+  <svg viewBox="0 0 520 520" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+    <title id={`${id}-title`}>{copy.title}</title>
+    <desc id={`${id}-desc`}>{copy.desc}</desc>
+
+    <rect class="zone" x="12" y="14" width="496" height="220" />
+    <text class="zone-label" x="24" y="32">{copy.public}</text>
+    <rect class="zone zone--private" x="12" y="282" width="496" height="226" />
+    <text class="zone-label" x="24" y="300">{copy.private}</text>
+
+    {gaps.map(([from, to]) => (
+      <g>
+        <line class="wire" x1={fwdX} y1={from} x2={fwdX} y2={to} />
+        <line class="wire" x1={retX} y1={from} x2={retX} y2={to} />
+      </g>
+    ))}
+
+    {copy.nodes.map(([name, sub], i) => (
+      <g class:list={['node', { 'node--public': i < 2 }]}>
+        <rect x="30" y={nodeY[i]} width="200" height={boxH} />
+        <text class="node-name" x="44" y={nodeY[i] + 24}>{name}</text>
+        <text class="node-sub" x="44" y={nodeY[i] + 43}>{sub}</text>
+      </g>
+    ))}
+
+    {copy.hops.map(([down, up], i) => {
+      const mid = (gaps[i][0] + gaps[i][1]) / 2
+      return (
+        <g class:list={['hop', { 'hop--jwt': i === 2 }]}>
+          <text x="246" y={mid - 4}>{down}</text>
+          <text class="hop-back" x="246" y={mid + 14}>{up}</text>
+        </g>
+      )
+    })}
+    <text class="jwt-note" x="246" y={nodeY[2] + 33}>{copy.note}</text>
+
+    <g class="packets" aria-hidden="true">
+      {packets.map(p => (
+        <circle class:list={['packet', { 'packet--jwt': p.jwt }]} r={p.jwt ? 6 : 5} cx="0" cy="0" opacity="0">
+          <animateMotion
+            dur={`${DURATION}s`}
+            repeatCount="indefinite"
+            path={p.path}
+            keyPoints="0;0;1;1"
+            keyTimes={p.keyTimes}
+            calcMode="linear"
+          />
+          <animate
+            attributeName="opacity"
+            dur={`${DURATION}s`}
+            repeatCount="indefinite"
+            values="0;0;1;1;0;0"
+            keyTimes={p.opacityTimes}
+          />
+        </circle>
+      ))}
+    </g>
+  </svg>
+  <figcaption>{copy.caption}</figcaption>
+</figure>
+
+<style>
+  .connector-flow {
+    margin: var(--bp-space-8) 0;
+    max-width: 38rem;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--site-color-ground-dark);
+    color: var(--site-color-on-dark);
+  }
+
+  .zone {
+    fill: none;
+    stroke: var(--site-color-line-on-dark);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+  }
+
+  .zone--private {
+    stroke: var(--site-color-accent-on-dark);
+    stroke-opacity: 0.55;
+  }
+
+  .zone-label {
+    font-family: var(--bp-font-mono);
+    font-size: 11px;
+    fill: var(--site-color-on-dark-muted);
+  }
+
+  .wire {
+    stroke: var(--site-color-line-on-dark-strong, var(--site-color-line-on-dark));
+    stroke-width: 1;
+  }
+
+  .node rect {
+    fill: var(--site-color-raised-on-dark);
+    stroke: var(--site-color-line-on-dark-strong, var(--site-color-line-on-dark));
+    stroke-width: 1;
+  }
+
+  .node:not(.node--public) rect {
+    stroke: var(--site-color-accent-on-dark);
+  }
+
+  .node-name {
+    font-family: var(--bp-font-mono);
+    font-size: 14px;
+    font-weight: 500;
+    fill: var(--site-color-on-dark);
+  }
+
+  .node-sub {
+    font-size: 11.5px;
+    fill: var(--site-color-on-dark-muted);
+  }
+
+  .hop text {
+    font-family: var(--bp-font-mono);
+    font-size: 11px;
+    fill: var(--site-color-on-dark);
+  }
+
+  .hop .hop-back {
+    fill: var(--site-color-on-dark-muted);
+  }
+
+  .hop--jwt text:first-child,
+  .jwt-note {
+    fill: var(--site-color-glint);
+  }
+
+  .jwt-note {
+    font-family: var(--bp-font-mono);
+    font-size: 11px;
+  }
+
+  .packet {
+    fill: var(--site-color-accent-on-dark);
+  }
+
+  .packet--jwt {
+    fill: var(--site-color-glint);
+    stroke: var(--site-color-accent-on-dark);
+    stroke-width: 2;
+  }
+
+  figcaption {
+    margin-top: var(--bp-space-3);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--bp-color-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .packets {
+      display: none;
+    }
+  }
+</style>
