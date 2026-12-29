@@ -6,7 +6,8 @@ description: Haz que una página pública use una API con login sin que la crede
 # Conector privado: usar una API con login sin mostrar la credencial
 
 Basado en la nota "Mi web pide datos a una API con login y en Network no sale ni un token".
-La nota lo probó en local con un issuer y un Turnstile simulados. `oidc_tokens` está
+La PoC corre en producción: la firma real de Cloudflare se valida en cada llamada.
+Los casos de tokens malos se probaron en local, con un issuer simulado. `oidc_tokens` está
 en beta: revisa la documentación actual de Cloudflare antes de fiarte de los detalles.
 
 ## Cuándo aplica

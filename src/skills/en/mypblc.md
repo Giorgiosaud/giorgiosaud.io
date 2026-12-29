@@ -6,7 +6,8 @@ description: Let a public page use an API that needs a login without the credent
 # Private connector: use an API that needs a login without showing the credential
 
 Based on the note "My Site Calls an API That Needs a Login, and No Token Shows Up in Network".
-The note tested it locally with a simulated issuer and a simulated Turnstile.
+The PoC runs in production: Cloudflare's real signature is validated on every call.
+The bad-token cases were tested locally, with a simulated issuer.
 `oidc_tokens` is in beta: check the current Cloudflare docs before relying on details.
 
 ## When this fits

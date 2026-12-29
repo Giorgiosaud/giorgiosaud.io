@@ -193,13 +193,19 @@ The PoC doesn't touch this site's Worker. It's three separate Workers, and the p
 
 Order matters: first the API, then the connector and the door last. The connector's `sub` only exists after its first deploy, so the API starts with none configured and rejects everything. I'd rather have it fail closed while I finish.
 
-## What I didn't verify
+## What I checked in production
 
-- Cloudflare's real signature I did see in production: with `wrangler tail poc-api`, each click arrives with its `Authorization` header (Wrangler shows it as `REDACTED`) and gets a 200. The bad cases (expired token, another Worker, unsigned) still run only locally, with a simulated issuer and a simulated Turnstile.
+- **Cloudflare's real signature.** With `wrangler tail poc-api`, each click arrives with its `Authorization` header (Wrangler shows it as `REDACTED`) and gets a 200.
+- **A clean Network tab.** The requests to `/api/poc/` have no `Bearer` and no `eyJ`. The only `eyJ` I found was inside `gtag.js`: base64 data in Google's script, not a token.
+- **The copied request.** The curl I copied from Network, with the cookie, got a 200, just like the Postman section says.
+
+And three things worth knowing:
+
+- I tested the seven bad tokens locally, with a simulated issuer. In production there's no way to ask Cloudflare for an expired token or one from another Worker.
 - `oidc_tokens` is in beta and the announcement doesn't mention pricing.
 - The connector does see the JWT. Whoever can deploy that Worker could pull it out, so that permission is worth as much as the credential.
 
-> **Quick check for today:** open your site, do its most important action and search for `Bearer` and `eyJ` in Network. If something shows up, does it belong to the visitor or to you?
+> **Quick check for today:** open your site, do its most important action and search for `Bearer` and `eyJ` in Network. If it shows up inside a third-party script, like `gtag.js`, that's the script's data. If it shows up in a request to your API, does it belong to the visitor or to you?
 
 ## In plain words
 
@@ -217,7 +223,6 @@ If tomorrow the API is a different one, a client's or on another cloud, the idea
 
 - [Cloudflare: OIDC Workers bindings (announcement)](https://blog.cloudflare.com/oidc-workers-bindings/)
 - [Cloudflare Docs: OIDC tokens](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/)
-- [Cloudflare Docs: custom provider gateways](https://developers.cloudflare.com/workers/configuration/federated-credentials/custom-provider-gateways/)
 - [Cloudflare Docs: service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/)
 - [Cloudflare Docs: Turnstile server-side validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)
 - [Cloudflare Docs: rate limiting in Workers](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)

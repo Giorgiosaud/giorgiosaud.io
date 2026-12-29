@@ -193,13 +193,19 @@ La PoC no toca el Worker de este sitio. Son tres Workers aparte, y el público t
 
 El orden importa: primero la API, después el conector y al final la puerta. El `sub` del conector recién existe después de su primer deploy, así que la API parte sin ninguno configurado y rechaza todo. Prefiero que falle cerrada mientras termino.
 
-## Lo que no verifiqué
+## Lo que comprobé en producción
 
-- La firma real de Cloudflare sí la vi en producción: con `wrangler tail poc-api`, cada clic llega con su header `Authorization` (Wrangler lo muestra como `REDACTED`) y responde 200. Los casos malos (token vencido, de otro Worker, sin firma) siguen probados solo en local, con un issuer y un Turnstile simulados.
+- **La firma real de Cloudflare.** Con `wrangler tail poc-api`, cada clic llega con su header `Authorization` (Wrangler lo muestra como `REDACTED`) y responde 200.
+- **Network limpio.** En los pedidos a `/api/poc/` no aparece ni `Bearer` ni `eyJ`. El único `eyJ` que encontré estaba dentro de `gtag.js`: son datos en base64 del script de Google, no un token.
+- **La petición copiada.** El curl que copié desde Network, con la cookie, respondió 200, tal como dice la sección de Postman.
+
+Y tres cosas que hay que saber:
+
+- Los siete tokens malos los probé en local, con un issuer simulado. En producción no hay cómo pedirle a Cloudflare un token vencido o de otro Worker.
 - `oidc_tokens` está en beta y el anuncio no habla de precios.
 - El conector sí ve el JWT. Quien pueda hacer deploy de ese Worker podría sacarlo, así que ese permiso vale lo mismo que la credencial.
 
-> **Revisión rápida para hoy:** abre tu sitio, haz la acción más importante y busca `Bearer` y `eyJ` en Network. Si aparece algo, ¿es del visitante o es tuyo?
+> **Revisión rápida para hoy:** abre tu sitio, haz la acción más importante y busca `Bearer` y `eyJ` en Network. Si aparece dentro de un script de terceros, como `gtag.js`, son datos del script. Si aparece en un pedido a tu API, ¿es del visitante o es tuyo?
 
 ## En palabras simples
 
@@ -217,7 +223,6 @@ Si mañana la API es otra, de un cliente o de otra nube, la idea no cambia: esa 
 
 - [Cloudflare: OIDC Workers bindings (anuncio)](https://blog.cloudflare.com/oidc-workers-bindings/)
 - [Cloudflare Docs: OIDC tokens](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/)
-- [Cloudflare Docs: custom provider gateways](https://developers.cloudflare.com/workers/configuration/federated-credentials/custom-provider-gateways/)
 - [Cloudflare Docs: service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/)
 - [Cloudflare Docs: validación de Turnstile en el servidor](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)
 - [Cloudflare Docs: rate limiting en Workers](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
