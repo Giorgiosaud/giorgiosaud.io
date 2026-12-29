@@ -1,0 +1,257 @@
+---
+/**
+ * A small "Note to self" aside: a mono label, a brass rule and one line from
+ * NOTES_TO_SELF. Rendered with the first line (no-JS fallback); a tiny script
+ * picks one at random per visit and uses the same one for every instance on
+ * the page. Variants: "margin" (note sidebar / end of a note on mobile) and
+ * "footer" (one quiet line on every page).
+ */
+import { NOTES_TO_SELF } from '@helpers/notes-to-self'
+// Handwriting only for these lines: a note to self reads as written by hand
+import '@fontsource/caveat/600.css'
+import { getLang } from '@i18n/utils'
+
+interface Props {
+  variant?: 'margin' | 'footer' | 'hero'
+  /** Show it on one side of the 64rem breakpoint only */
+  showOn?: 'desktop' | 'mobile'
+}
+
+const { variant = 'margin', showOn } = Astro.props
+const lang = getLang(Astro.currentLocale)
+const lines = NOTES_TO_SELF.map(line => line[lang])
+const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
+---
+
+<aside
+  class:list={['note-to-self', `note-to-self--${variant}`, showOn && `only-${showOn}`]}
+  aria-label={label}
+  data-note-to-self={JSON.stringify(lines)}
+>
+  <span class="label">{label}</span>
+  <p class="line"><span class="marker">{lines[0]}</span></p>
+</aside>
+
+<script>
+  function pickNoteToSelf() {
+    const all = document.querySelectorAll<HTMLElement>('[data-note-to-self]')
+    if (all.length === 0) return
+    const lines: string[] = JSON.parse(all[0].dataset.noteToSelf ?? '[]')
+    if (lines.length === 0) return
+    // Never repeat a line on the same page: skip fixed ones (the home band
+    // motto) and give each instance (hero, footer) a different line
+    const fixed = Array.from(
+      document.querySelectorAll('[data-note-fixed]'),
+      el => el.textContent?.replace(/[“”"]/g, '').trim() ?? '',
+    )
+    const pool = lines
+      .filter(l => !fixed.includes(l))
+      .sort(() => Math.random() - 0.5)
+    all.forEach((el, i) => {
+      const line = pool[i % pool.length] ?? lines[0]
+      const p = el.querySelector('.marker')
+      if (!p) return
+      p.classList.remove('is-split', 'is-drawn')
+      p.textContent = line
+    })
+  }
+
+  // Wrap each visual line of a marker in its own span (by word offsetTop)
+  function splitLines(marker: HTMLElement) {
+    const text = marker.textContent ?? ''
+    marker.textContent = ''
+    const words = text.split(/(\s+)/).map(part => {
+      const span = document.createElement('span')
+      span.textContent = part
+      marker.append(span)
+      return span
+    })
+    const lines: string[] = []
+    let top: number | null = null
+    for (const w of words) {
+      if (top === null || (w.textContent?.trim() && w.offsetTop > top + 2)) {
+        lines.push('')
+        top = w.offsetTop
+      }
+      lines[lines.length - 1] += w.textContent
+    }
+    marker.textContent = ''
+    lines.forEach((line, i) => {
+      const span = document.createElement('span')
+      span.className = 'marker-line'
+      span.style.setProperty('--i', String(i))
+      span.textContent = i < lines.length - 1 ? line.trimEnd() : line
+      marker.append(span)
+      if (i < lines.length - 1) marker.append(' ')
+    })
+    marker.classList.add('is-split')
+  }
+
+  // Highlight each note the first time it is on screen, line by line
+  function drawMarkers() {
+    const markers = document.querySelectorAll<HTMLElement>(
+      '.note-to-self .marker:not(.is-split)',
+    )
+    if (!('IntersectionObserver' in window) || markers.length === 0) return
+    const io = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          entry.target.classList.add('is-drawn')
+          io.unobserve(entry.target)
+        }
+      },
+      { threshold: 0.6 },
+    )
+    markers.forEach(m => {
+      if (m.offsetParent === null) return
+      splitLines(m)
+      io.observe(m)
+    })
+  }
+
+  pickNoteToSelf()
+  drawMarkers()
+  document.addEventListener('astro:page-load', () => {
+    pickNoteToSelf()
+    drawMarkers()
+  })
+</script>
+
+<style>
+  .note-to-self {
+    /* Text color before the marker is drawn */
+    --_pre-ink: var(--bp-color-text);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bp-space-2);
+    padding-left: var(--bp-space-4);
+    border-left: 1px solid var(--site-color-accent);
+  }
+
+  .label {
+    font-family: var(--bp-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--bp-color-text-muted);
+  }
+
+  /* Highlighter: a brass marker stroke behind the words (midnight text on
+     brass is 7.6:1 in both modes). It draws in from the left when the note
+     scrolls into view; static where scroll timelines or motion are off. */
+  .line {
+    margin: 0;
+    font-family: 'Caveat', var(--site-font-display), cursive;
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  /* Highlighter: a fluorescent-yellow stroke drawn by hand, slightly
+     tilted with rough ends (inline SVG, stretched per line fragment) */
+  .marker {
+    color: #0b1526;
+    padding: 0.1em 0.35em;
+    margin-inline: -0.1em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M3 12 C40 8 110 5 197 4 L199 9 L196 31 C130 33 60 35 4 37 L1 30 Z' fill='%23fde047' fill-opacity='0.92'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* With JS the line is split into one span per visual line and each line
+     is highlighted in turn, left to right, like a real marker pass. Without
+     JS or with reduced motion the whole stroke is simply already painted. */
+  .marker.is-split {
+    background-size: 0 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .marker :global(.marker-line) {
+    padding: 0.1em 0.35em;
+    margin-inline: -0.1em;
+    background-image: inherit;
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    color: var(--_pre-ink);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .marker.is-drawn :global(.marker-line) {
+    animation: marker-draw 550ms cubic-bezier(0.6, 0.1, 0.4, 1) both;
+    animation-delay: calc(var(--i) * 520ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marker.is-drawn :global(.marker-line) {
+      animation: none;
+      background-size: 100% 100%;
+      color: #0b1526;
+    }
+  }
+
+  @keyframes marker-draw {
+    from {
+      background-size: 0% 100%;
+      color: var(--_pre-ink);
+    }
+    to {
+      background-size: 100% 100%;
+      color: #0b1526;
+    }
+  }
+
+  @media (width < 64rem) {
+    .only-desktop {
+      display: none;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .only-mobile {
+      display: none;
+    }
+  }
+
+  /* Hero: beside the note title on the midnight band, slightly tilted like
+     an annotation written on the page */
+  .note-to-self--hero {
+    --_pre-ink: var(--site-color-on-dark);
+    border-left-color: var(--site-color-accent-on-dark);
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+
+    .label {
+      color: var(--site-color-on-dark-muted);
+    }
+
+    .line {
+      font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+    }
+  }
+
+  /* Footer: its own row above the links, large, the last thing on a page */
+  .note-to-self--footer {
+    /* Full row inside the footer's wrapping flex row */
+    flex-basis: 100%;
+    --_pre-ink: var(--site-color-on-dark);
+    border-left: 0;
+    padding-left: 0;
+    padding-bottom: var(--bp-space-8);
+    border-bottom: 1px solid var(--site-color-line-on-dark);
+
+    .label {
+      color: var(--site-color-on-dark-muted);
+    }
+
+    .line {
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      line-height: 1.3;
+      max-width: 30ch;
+    }
+  }
+</style>

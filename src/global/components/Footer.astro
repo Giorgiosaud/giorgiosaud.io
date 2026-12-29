@@ -1,4 +1,5 @@
 ---
+import NoteToSelf from '@components/NoteToSelf.astro'
 import { getLang, useTranslatedPath } from '@i18n/utils'
 
 const lang = getLang(Astro.currentLocale)
@@ -55,6 +56,7 @@ const links = [
 
 <footer class="site-footer full-width" data-track-section="footer">
   <div class="inner">
+    <NoteToSelf variant="footer" />
     <div class="brand">
       <a class="logo site-glint" href={translatePath('home', lang)}>
         <span class="glint-text">Giorgiosaud</span><span class="logo-accent glint-text">.io</span>

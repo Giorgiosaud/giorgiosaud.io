@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import NoteToSelf from '@components/NoteToSelf.astro'
 import { getPublishedNotes } from '@helpers/collections'
 import { formatNoteDate, noteHref } from '@helpers/notes'
 import { getLang, useTranslatedPath, useTranslations } from '@i18n/utils'
@@ -37,6 +38,7 @@ const pageHead =
           <a class="bp-btn site-btn--glint" href={translatePath('notebook', lang)}>{t('hero.notebook')}</a>
           <a class="bp-btn bp-btn--secondary on-dark" href="https://github.com/giorgiosaud" rel="noopener" target="_blank">{t('hero.githubProfileButton')}</a>
         </div>
+        <NoteToSelf variant="hero" />
       </div>
       <div class="recent">
         <h2>{t('notes.starred.title')}</h2>

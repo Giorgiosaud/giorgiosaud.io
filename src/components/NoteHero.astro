@@ -1,4 +1,5 @@
 ---
+import NoteToSelf from '@components/NoteToSelf.astro'
 /**
  * Note page header: midnight band with breadcrumb, title, lede, byline and
  * the reader actions (AI summary, other language, share).
@@ -63,8 +64,13 @@ const transitionId = noteId.replace(/[^a-zA-Z0-9_-]/g, '-')
       </nav>
       {showDraftBadge && <span class="bp-badge bp-badge--warning">DRAFT</span>}
     </div>
-    <h1 id="note-title" style={`view-transition-name:note-title-${transitionId}`}>{title}</h1>
-    {description && <p class="lede">{description}</p>}
+    <div class="head">
+      <div class="title-block">
+        <h1 id="note-title" style={`view-transition-name:note-title-${transitionId}`}>{title}</h1>
+        {description && <p class="lede">{description}</p>}
+      </div>
+      <NoteToSelf variant="hero" />
+    </div>
     <div class="meta">
       <p class="byline">
         <span itemprop="author">Jorge Saud</span> ·
@@ -148,6 +154,26 @@ const transitionId = noteId.replace(/[^a-zA-Z0-9_-]/g, '-')
 
   .code {
     color: var(--site-color-accent-on-dark);
+  }
+
+  /* Title and lede on the left; the note to self beside the title on
+     desktop, under the lede on mobile */
+  .head {
+    display: grid;
+    gap: var(--bp-space-8);
+
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+      align-items: end;
+      gap: var(--bp-space-12);
+    }
+  }
+
+  .title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.375rem;
+    min-width: 0;
   }
 
   h1 {

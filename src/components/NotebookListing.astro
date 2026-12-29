@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import NoteToSelf from '@components/NoteToSelf.astro'
 import { getPublishedNotes } from '@helpers/collections'
 import Base from '@templates/Base.astro'
 import { renderNoteRow } from '../helpers/note-row'
@@ -81,8 +82,13 @@ if (!hasQuery) {
 <Base title={t.title} pathToTranslate="notebook">
   <section class="notebook-hero full-width" aria-labelledby="notebook-title">
     <div class="notebook-hero__inner">
-      <h1 id="notebook-title">{t.title}</h1>
-      <p class="lede">{t.lede}</p>
+      <div class="head">
+        <div class="title-block">
+          <h1 id="notebook-title">{t.title}</h1>
+          <p class="lede">{t.lede}</p>
+        </div>
+        <NoteToSelf variant="hero" />
+      </div>
       <div class="search-bar">
         <label for="search-input">{t.searchLabel}</label>
         <input

@@ -13,8 +13,8 @@ const { translatePath } = useTranslatedPath(lang)
 const es = lang === 'es'
 
 const description = es
-  ? 'La página que buscas no está en el cuaderno. Puede que el código corto esté mal o que la nota se haya movido.'
-  : 'The page you are looking for is not in the notebook. The short code may be wrong, or the note moved.'
+  ? 'No tengo una tool conectada que llegue a esa página: puede que el código corto esté mal o que la nota se haya movido. Pero sí puedo sugerirte las notas de abajo.'
+  : "I don't have a tool connected that can reach that page: the short code may be wrong, or the note moved. But I can suggest the notes below."
 const suggestions = (await getPublishedNotes(lang)).slice(0, 3)
 ---
 
@@ -29,7 +29,7 @@ const suggestions = (await getPublishedNotes(lang)).slice(0, 3)
   </StatusHero>
   {suggestions.length > 0 && (
     <section class="suggestions" aria-labelledby="suggestions-title" data-track-section="404_suggestions">
-      <SectionHeader title={es ? '¿Quizás alguna de estas?' : 'Maybe one of these?'} id="suggestions-title" />
+      <SectionHeader title={es ? 'Mi modelo solo fue entrenado con estos posts ;)' : 'My model was only trained on these posts ;)'} id="suggestions-title" />
       <ul>
         {suggestions.map(note => (
           <li>
