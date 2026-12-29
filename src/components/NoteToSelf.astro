@@ -12,15 +12,12 @@ import '@fontsource/caveat/600.css'
 import { getLang } from '@i18n/utils'
 
 interface Props {
-  variant?: 'margin' | 'footer'
+  variant?: 'margin' | 'footer' | 'hero'
   /** Show it on one side of the 64rem breakpoint only */
   showOn?: 'desktop' | 'mobile'
-  /** Selector of an article: the note moves to its middle (before the h2
-   * closest to the halfway point), so it is read mid-note, not at the end */
-  middleOf?: string
 }
 
-const { variant = 'margin', showOn, middleOf } = Astro.props
+const { variant = 'margin', showOn } = Astro.props
 const lang = getLang(Astro.currentLocale)
 const lines = NOTES_TO_SELF.map(line => line[lang])
 const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
@@ -30,7 +27,6 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
   class:list={['note-to-self', `note-to-self--${variant}`, showOn && `only-${showOn}`]}
   aria-label={label}
   data-note-to-self={JSON.stringify(lines)}
-  data-middle-of={middleOf}
 >
   <span class="label">{label}</span>
   <p class="line"><span class="marker">{lines[0]}</span></p>
@@ -45,17 +41,49 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
     const line = lines[Math.floor(Math.random() * lines.length)]
     all.forEach(el => {
       const p = el.querySelector('.marker')
-      if (p) p.textContent = line
+      if (!p) return
+      p.classList.remove('is-split', 'is-drawn')
+      p.textContent = line
     })
   }
 
-  // Draw the marker the first time each note is on screen
+  // Wrap each visual line of a marker in its own span (by word offsetTop)
+  function splitLines(marker: HTMLElement) {
+    const text = marker.textContent ?? ''
+    marker.textContent = ''
+    const words = text.split(/(\s+)/).map(part => {
+      const span = document.createElement('span')
+      span.textContent = part
+      marker.append(span)
+      return span
+    })
+    const lines: string[] = []
+    let top: number | null = null
+    for (const w of words) {
+      if (top === null || (w.textContent?.trim() && w.offsetTop > top + 2)) {
+        lines.push('')
+        top = w.offsetTop
+      }
+      lines[lines.length - 1] += w.textContent
+    }
+    marker.textContent = ''
+    lines.forEach((line, i) => {
+      const span = document.createElement('span')
+      span.className = 'marker-line'
+      span.style.setProperty('--i', String(i))
+      span.textContent = i < lines.length - 1 ? line.trimEnd() : line
+      marker.append(span)
+      if (i < lines.length - 1) marker.append(' ')
+    })
+    marker.classList.add('is-split')
+  }
+
+  // Highlight each note the first time it is on screen, line by line
   function drawMarkers() {
     const markers = document.querySelectorAll<HTMLElement>(
-      '.note-to-self .marker:not(.is-drawn)',
+      '.note-to-self .marker:not(.is-split)',
     )
     if (!('IntersectionObserver' in window) || markers.length === 0) return
-    document.documentElement.classList.add('js-marker')
     const io = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
@@ -67,38 +95,15 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
       { threshold: 0.6 },
     )
     markers.forEach(m => {
+      if (m.offsetParent === null) return
+      splitLines(m)
       io.observe(m)
     })
   }
 
-  // Move notes with data-middle-of into the middle of that article
-  function placeInMiddle() {
-    document
-      .querySelectorAll<HTMLElement>('.note-to-self[data-middle-of]')
-      .forEach(note => {
-        const article = document.querySelector(note.dataset.middleOf ?? '')
-        if (!article || article.contains(note)) return
-        const blocks = Array.from(article.children)
-        if (blocks.length < 6) return
-        const half = blocks.length / 2
-        const headings = blocks.filter(el => el.tagName === 'H2')
-        // Before the h2 nearest the middle; else before the middle block
-        const anchor =
-          headings.sort(
-            (a, b) =>
-              Math.abs(blocks.indexOf(a) - half) -
-              Math.abs(blocks.indexOf(b) - half),
-          )[0] ?? blocks[Math.floor(half)]
-        note.classList.add('is-inline')
-        article.insertBefore(note, anchor)
-      })
-  }
-
-  placeInMiddle()
   pickNoteToSelf()
   drawMarkers()
   document.addEventListener('astro:page-load', () => {
-    placeInMiddle()
     pickNoteToSelf()
     drawMarkers()
   })
@@ -147,20 +152,36 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
     -webkit-box-decoration-break: clone;
   }
 
-  /* Drawn once when the note comes into view (script adds .is-drawing);
-     without JS or with reduced motion it is simply already painted */
-  :global(.js-marker) .marker:not(.is-drawn) {
-    background-size: 0% 100%;
-    color: var(--_pre-ink);
+  /* With JS the line is split into one span per visual line and each line
+     is highlighted in turn, left to right, like a real marker pass. Without
+     JS or with reduced motion the whole stroke is simply already painted. */
+  .marker.is-split {
+    background-size: 0 0;
+    padding: 0;
+    margin: 0;
   }
 
-  .marker.is-drawn {
-    animation: marker-draw 700ms var(--bp-ease) both;
+  .marker :global(.marker-line) {
+    padding: 0.1em 0.35em;
+    margin-inline: -0.1em;
+    background-image: inherit;
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    color: var(--_pre-ink);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .marker.is-drawn :global(.marker-line) {
+    animation: marker-draw 550ms cubic-bezier(0.6, 0.1, 0.4, 1) both;
+    animation-delay: calc(var(--i) * 520ms);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .marker.is-drawn {
+    .marker.is-drawn :global(.marker-line) {
       animation: none;
+      background-size: 100% 100%;
+      color: #0b1526;
     }
   }
 
@@ -175,11 +196,6 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
     }
   }
 
-  /* Inside the article: breathing room like a pull quote */
-  .is-inline {
-    margin-block: var(--bp-space-10);
-  }
-
   @media (width < 64rem) {
     .only-desktop {
       display: none;
@@ -189,6 +205,23 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
   @media (width >= 64rem) {
     .only-mobile {
       display: none;
+    }
+  }
+
+  /* Hero: beside the note title on the midnight band, slightly tilted like
+     an annotation written on the page */
+  .note-to-self--hero {
+    --_pre-ink: var(--site-color-on-dark);
+    border-left-color: var(--site-color-accent-on-dark);
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+
+    .label {
+      color: var(--site-color-on-dark-muted);
+    }
+
+    .line {
+      font-size: clamp(1.5rem, 2.4vw, 1.875rem);
     }
   }
 

@@ -1,4 +1,6 @@
 ---
+import NoteToSelf from '@components/NoteToSelf.astro'
+
 /**
  * Midnight band for status pages (404, offline): large title, lede and a
  * row of actions passed through the default slot.
@@ -13,8 +15,13 @@ const { title, description } = Astro.props
 
 <section class="status-hero full-width" aria-labelledby="status-title" data-track-section="status_hero">
   <div class="inner">
-    <h1 id="status-title">{title}</h1>
-    <p class="lede">{description}</p>
+    <div class="head">
+      <div class="title-block">
+        <h1 id="status-title">{title}</h1>
+        <p class="lede">{description}</p>
+      </div>
+      <NoteToSelf variant="hero" />
+    </div>
     <div class="actions">
       <slot />
     </div>
@@ -22,6 +29,27 @@ const { title, description } = Astro.props
 </section>
 
 <style>
+
+  /* Title and lede on the left; the note to self beside them on desktop,
+     under the lede on mobile */
+  .head {
+    display: grid;
+    gap: var(--bp-space-8);
+
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+      align-items: end;
+      gap: var(--bp-space-12);
+    }
+  }
+
+  .title-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--_title-gap, 1.375rem);
+    min-width: 0;
+  }
+
   .status-hero {
     background: var(--site-color-ground-dark);
     color: var(--site-color-on-dark);

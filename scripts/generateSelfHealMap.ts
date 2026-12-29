@@ -26,6 +26,12 @@ function extractSelfHealing(raw: string): string | undefined {
   return match?.[1]
 }
 
+/** A `slug:` in the frontmatter becomes the entry id (and the URL) */
+function extractSlug(raw: string): string | undefined {
+  const frontmatter = raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''
+  return frontmatter.match(/^slug:\s*["']?([^"'\s]+)["']?/m)?.[1]
+}
+
 const map: Record<string, string> = {}
 
 const enDir = join(root, 'src/content/notes/en')
@@ -40,7 +46,9 @@ for (const filePath of enFiles) {
   const raw = await readFile(filePath, 'utf-8')
   const code = extractSelfHealing(raw)
   if (code) {
-    const slug = filePath.replace(enDir + '/', '').replace(/\.(md|mdx)$/, '')
+    const slug =
+      extractSlug(raw) ??
+      filePath.replace(enDir + '/', '').replace(/\.(md|mdx)$/, '')
     map[code] = `/notebook/${slug}`
   }
 }
@@ -49,7 +57,9 @@ for (const filePath of esFiles) {
   const raw = await readFile(filePath, 'utf-8')
   const code = extractSelfHealing(raw)
   if (code) {
-    const slug = filePath.replace(esDir + '/', '').replace(/\.(md|mdx)$/, '')
+    const slug =
+      extractSlug(raw) ??
+      filePath.replace(esDir + '/', '').replace(/\.(md|mdx)$/, '')
     map[`es:${code}`] = `/es/cuaderno/${slug}`
   }
 }
