@@ -116,6 +116,29 @@ export const GET: APIRoute = async ({ params }) => {
       }
     }
 
+    // Comments keep the first code a note had (legacySelfHealing)
+    for (const [lang, notes] of [
+      [
+        'en',
+        enNotes,
+      ],
+      [
+        'es',
+        esNotes,
+      ],
+    ] as const) {
+      for (const note of notes) {
+        for (const legacy of note.data.legacySelfHealing ?? []) {
+          if (noteMap.has(legacy)) continue
+          noteMap.set(legacy, {
+            title: note.data.title,
+            slug: note.id,
+            lang,
+          })
+        }
+      }
+    }
+
     const enrichedComments = userComments.map(comment => {
       const noteInfo = noteMap.get(comment.noteSelfHealing)
       return {

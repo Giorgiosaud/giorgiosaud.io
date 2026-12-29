@@ -7,14 +7,20 @@ export async function getStaticPaths() {
   const notes = await getRoutableNotes('en')
   return notes
     .filter(note => note.data.selfHealing)
-    .map(note => ({
-      params: {
-        selfheal: note.data.selfHealing,
-      },
-      props: {
-        noteId: note.id.replace(/\.(md|mdx)$/, ''),
-      },
-    }))
+    .flatMap(note =>
+      // Current code plus any legacy ones, so links shared before a rename work
+      [
+        note.data.selfHealing,
+        ...(note.data.legacySelfHealing ?? []),
+      ].map(code => ({
+        params: {
+          selfheal: code,
+        },
+        props: {
+          noteId: note.id.replace(/\.(md|mdx)$/, ''),
+        },
+      })),
+    )
 }
 
 const { noteId } = Astro.props

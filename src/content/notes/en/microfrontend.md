@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: "000003"
+selfHealing: mcrfrn
+legacySelfHealing:
+  - "000003"
 title: "Micro Frontends: What They Are and When They Make Sense"
 description: Discover the essentials of Micro Frontend Architecture and how it empowers developers to create efficient, scalable web applications.
 publishDate: 2023-05-08T15:39:00.000Z

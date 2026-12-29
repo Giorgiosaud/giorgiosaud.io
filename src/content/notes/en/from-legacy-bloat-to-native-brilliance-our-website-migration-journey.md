@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: FLBTNB
+selfHealing: hwmgrt
+legacySelfHealing:
+  - "FLBTNB"
 title: "How I Migrated My Site from Legacy Bloat to Native Web Standards"
 description: Discover my journey of migrating to modern web standards, overcoming challenges, and achieving a faster, more accessible website.
 image:

@@ -5,7 +5,9 @@ description: "pnpm 11 se niega a instalar cualquier cosa publicada en las últim
 publishDate: 2026-11-13
 cover: ../../../assets/images/pnpm-minimum-release-age-quarantine.webp
 coverAlt: "Cajas de paquetes esperando tras una barrera de cuarentena con un reloj, mientras una caja atraviesa a la fuerza un agujero en la barrera"
-selfHealing: pnpm11
+selfHealing: pnpmrl
+legacySelfHealing:
+  - "pnpm11"
 lang: es
 category: DevOps
 author: 000001-jorge-saud

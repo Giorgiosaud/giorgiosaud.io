@@ -1,7 +1,9 @@
 ---
 draft: false
 title: "Venezuela: Re-architecting a Nation for Global Investment"
-selfHealing: VPRNFG
+selfHealing: vnzlrr
+legacySelfHealing:
+  - "VPRNFG"
 description: A Solution Architect's perspective on the technical and industrial priorities required for Venezuela's global repositioning in 2026.
 publishDate: 2026-01-09T23:29:22.207Z
 category: Strategy

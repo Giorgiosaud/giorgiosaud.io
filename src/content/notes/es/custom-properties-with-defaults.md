@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: LVCSTP
+selfHealing: cstmpr
+legacySelfHealing:
+  - "LVCSTP"
 starred: false
 title: "Custom properties con valores por defecto: pseudo-privadas vs @property"
 description: Aprende a manejar valores predeterminados en variables CSS usando la técnica clásica "pseudo-privada" y la moderna regla @property.

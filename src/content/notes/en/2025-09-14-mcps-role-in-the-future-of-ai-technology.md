@@ -4,7 +4,9 @@ title: "What I Expect from MCP in the New World of AI"
 description: MCP is set to revolutionize AI by enabling secure, personalized interactions with apps, making technology smarter and more useful for everyone.
 cover: ../../../assets/images/mcps-role-in-the-future-of-ai-technology.png
 coverAlt: The near future of Persons With AI
-selfHealing: MCPNRF
+selfHealing: whtxpc
+legacySelfHealing:
+  - "MCPNRF"
 slug: mcps-role-in-the-future-of-ai-technology
 publishDate: 2025-09-14T03:00:00.000Z
 category: AI

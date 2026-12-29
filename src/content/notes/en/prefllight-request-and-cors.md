@@ -1,7 +1,9 @@
 ---
 draft: false
 title: "Preflight Requests and CORS: What Actually Happens"
-selfHealing: "000007"
+selfHealing: prflgh
+legacySelfHealing:
+  - "000007"
 description: Understand CORS and Preflight Requests to enhance your web app's security and optimize cross-domain resource sharing.
 publishDate: 2024-05-30T21:46:00.000Z
 category: Integration

@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: 0JSCRS
+selfHealing: sscrsl
+legacySelfHealing:
+  - "0JSCRS"
 title: "CSS Carousels Without JavaScript Are Almost Here in Chrome"
 description: How to build interactive carousels using only HTML and CSS, thanks to the new scroll-marker and scroll-marker-group properties.
 category: Development

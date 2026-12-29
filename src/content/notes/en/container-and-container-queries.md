@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: CQX001
+selfHealing: cntnrn
+legacySelfHealing:
+  - "CQX001"
 starred: true
 title: "container and @container: How I Use Container Queries"
 description: Here I will explain how I used the @container query in my redesign of notebook

@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: "000005"
+selfHealing: rpstry
+legacySelfHealing:
+  - "000005"
 title: El patrón Repository en frontend
 description: Cómo aplicar el patrón Repository en proyectos Next.js 15 App Router — repositorios de servidor, repositorios de cliente, hooks de React Query y route handlers delgados que mantienen honesta a cada capa.
 publishDate: 2026-06-14T04:00:00.000Z

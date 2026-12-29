@@ -1,7 +1,9 @@
 ---
 fmContentType: Notas
 draft: false
-selfHealing: "000010"
+selfHealing: lfhlng
+legacySelfHealing:
+  - "000010"
 title: "URLs autocorregidas en Astro: renombrar posts sin romper links"
 description: Descubre cómo implementar URLs autocorregidas en Astro para mejorar la accesibilidad y la experiencia del usuario en tu blog.
 publishDate: 2024-07-19T15:39:00.000Z

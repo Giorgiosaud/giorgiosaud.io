@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: NCSSPG
+selfHealing: hwmsng
+legacySelfHealing:
+  - "NCSSPG"
 starred: true
 title: "How I'm Using the New CSS Global Properties on My Website"
 description: Discover how to enhance your website with new CSS global properties for theme support and smooth transitions, simplifying web development.

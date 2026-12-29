@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: CQX001
+selfHealing: cntnrn
+legacySelfHealing:
+  - "CQX001"
 starred: true
 title: "container y @container: cómo uso las container queries"
 description: Aquí explico cómo utilicé la consulta @container en el rediseño de mi notebook

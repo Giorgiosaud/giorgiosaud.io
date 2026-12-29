@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: LVCSTP
+selfHealing: cstmpr
+legacySelfHealing:
+  - "LVCSTP"
 starred: false
 title: "Custom Properties with Defaults: Pseudo-Private vs @property"
 description: Learn how to handle default values in CSS variables using the classic "pseudo-private" technique and the modern @property rule.

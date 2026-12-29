@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: "000008"
+selfHealing: whycll
+legacySelfHealing:
+  - "000008"
 starred: true
 title: "Why I Call the Repository Pattern Data Layer Architecture"
 description: The Repository pattern simplifies API connections, enhancing UI code by separating data handling in a structured Data Layer architecture.

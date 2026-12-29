@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: "000002"
+selfHealing: srcstn
+legacySelfHealing:
+  - "000002"
 title: "srcset and sizes: Stop Serving 2x Images to 1x Screens"
 description: Learn to optimize images with the <img> tag using srcset and sizes for better performance and responsiveness in web design.
 publishDate: 2023-05-08T15:39:00.000Z

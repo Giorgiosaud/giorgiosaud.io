@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: "000005"
+selfHealing: rpstry
+legacySelfHealing:
+  - "000005"
 title: Repository pattern in frontend
 description: How the Repository Pattern applies to Next.js 15 App Router projects — server repos, client repos, React Query hooks, and thin route handlers that keep every layer honest.
 publishDate: 2026-06-14T04:00:00.000Z

@@ -45,6 +45,8 @@ const { page, pathToTranslateNote } = Astro.props
 const { Content, headings } = await render(page)
 const { draft, title, publishDate, cover, coverAlt, description, selfHealing } =
   page.data
+// Comment threads stay keyed by the first code a note had
+const commentsId = page.data.legacySelfHealing?.[0] ?? selfHealing
 const transitionId = page.id.replace(/[^a-zA-Z0-9_-]/g, '-')
 const hasCover = Boolean(cover && coverAlt)
 
@@ -98,7 +100,7 @@ const relatedNotes = getRelatedNotes(page, allNotes)
   <div class="comments-wrapper">
     <CommentsSection
       client:load
-      noteId={selfHealing}
+      noteId={commentsId}
       lang="es"
       turnstileSiteKey={TURNSTILE_SITE_KEY}
     />

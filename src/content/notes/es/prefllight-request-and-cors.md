@@ -1,7 +1,9 @@
 ---
 draft: false
 title: "Peticiones preflight y CORS: lo que pasa de verdad"
-selfHealing: "000007"
+selfHealing: prflgh
+legacySelfHealing:
+  - "000007"
 description: Explora cómo CORS y las solicitudes preflight optimizan la seguridad y el acceso a recursos en aplicaciones web modernas.
 publishDate: 2024-05-30T21:46:00.000Z
 category: Integration

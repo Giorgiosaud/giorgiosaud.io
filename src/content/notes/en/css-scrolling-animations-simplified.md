@@ -1,6 +1,8 @@
 ---
 draft: false
-selfHealing: "000016"
+selfHealing: nmtntm
+legacySelfHealing:
+  - "000016"
 starred: true
 title: "animation-timeline and animation-range: Scroll Animations Simplified"
 description: Master CSS scrolling animations with our simplified guide, focusing on native solutions using animation-timeline and animation-range.

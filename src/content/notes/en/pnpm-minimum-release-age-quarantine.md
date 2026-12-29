@@ -5,7 +5,9 @@ description: "pnpm 11 refuses to install anything published in the last 24 hours
 publishDate: 2026-11-13
 cover: ../../../assets/images/pnpm-minimum-release-age-quarantine.webp
 coverAlt: "Package boxes waiting behind a glowing quarantine barrier with a clock, while one box is forced through a hole punched in the barrier"
-selfHealing: pnpm11
+selfHealing: pnpmrl
+legacySelfHealing:
+  - "pnpm11"
 lang: en
 category: DevOps
 author: 000001-jorge-saud

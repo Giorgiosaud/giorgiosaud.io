@@ -5,7 +5,9 @@ description: "Learn how to build a type-safe internationalization system with re
 publishDate: 2026-01-02
 cover: ../../../assets/images/type-safe-i18n-typescript.png
 coverAlt: Type-Safe i18n illustration
-selfHealing: typsf1
+selfHealing: typsfn
+legacySelfHealing:
+  - "typsf1"
 lang: en
 category: Development
 author: 000001-jorge-saud
