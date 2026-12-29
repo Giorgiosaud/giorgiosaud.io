@@ -63,7 +63,7 @@ Translate while maintaining professional tone and project narrative structure.
 Portfolio entries use the `9xxxxx` pattern:
 - Start with `9` to distinguish from notes
 - Follow with 5 characters (no vowels/dashes)
-- Example: `900001`, `900002`, `9abcdf`
+- Example: `900001`, `900002`, `9bcdfg`
 
 ## Category Guidelines
 

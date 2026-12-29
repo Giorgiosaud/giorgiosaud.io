@@ -67,6 +67,7 @@ poweredBy: "React Training"
 - Prefer SVG for scalability
 - Ensure HTTPS
 - Verify image is publicly accessible
+- Its origin must be in `img-src` in `src/config/csp.ts` and `public/_headers`; `tests/unit/config/csp.test.ts` fails otherwise
 
 ### `title`
 - Official name of the certification/badge

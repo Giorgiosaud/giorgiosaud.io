@@ -105,9 +105,8 @@ The `selfHealing` code enables two features:
 2. Links the EN and ES versions of the same post for the "read in [language]" button
 
 Rules:
-- Exactly 6 characters
-- No vowels (`aeiouAEIOU`) and no dashes
-- Regex: `/^[^aeiouAEIOU-]{6}$/`
+- Exactly 6 lowercase consonants: no vowels, digits or dashes
+- Regex: `SELF_HEALING_REGEX` in `src/config/constants.ts` (`/^[b-df-hj-np-tv-z]{6}$/`)
 
 ## Category Guidelines
 
