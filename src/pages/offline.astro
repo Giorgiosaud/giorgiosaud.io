@@ -12,10 +12,10 @@ const es = lang === 'es'
 
 <Base title="Offline" pathToTranslate="home" contentGroup="offline">
   <StatusHero title={t('offline.title')} description={t('offline.description')}>
-    <button class="bp-btn bp-btn--lg" type="button" data-reload>
+    <button class="bp-btn site-btn--glint" type="button" data-reload>
       {es ? 'Intentar de nuevo' : 'Try again'}
     </button>
-    <a class="bp-btn bp-btn--lg on-dark" href={translatePath('home', lang)}>
+    <a class="bp-btn on-dark" href={translatePath('home', lang)}>
       {es ? 'Volver al inicio' : 'Back home'}
     </a>
   </StatusHero>

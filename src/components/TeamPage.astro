@@ -39,7 +39,7 @@ const notes = (await getPublishedNotes(lang))
     <div class="links">
       {links.map((link, i) => (
         <a
-          class:list={['bp-btn bp-btn--lg', i > 0 && 'bp-btn--secondary on-dark']}
+          class:list={['bp-btn', i > 0 && 'bp-btn--secondary on-dark']}
           href={link.href}
           rel="me noopener"
           target="_blank"

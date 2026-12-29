@@ -9,9 +9,46 @@
  * The same split applies to the site's own button-like components: the
  * filter .chip (--site-chip-border-radius, .chip--pill) and the nav links
  * (--site-nav-link-border-radius).
+ *
+ * Gold glint: .bp-btn.site-btn--glint adds one light sweep across a brass
+ * button on hover. It only adds a background-image and an animation, two
+ * properties the DS button never sets, so it does not restyle .bp-btn.
  */
 @layer site-base {
   .site-btn--pill {
     --btn-border-radius: var(--bp-radius-full);
+  }
+
+  .site-btn--glint {
+    background-image: linear-gradient(
+      110deg,
+      transparent 40%,
+      color-mix(in srgb, var(--site-color-glint) 70%, transparent) 50%,
+      transparent 60%
+    );
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    background-repeat: no-repeat;
+
+    &:hover,
+    &:focus-visible {
+      animation: site-glint 900ms var(--bp-ease) both;
+    }
+  }
+
+  @keyframes site-glint {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-btn--glint:hover,
+    .site-btn--glint:focus-visible {
+      animation: none;
+    }
   }
 }

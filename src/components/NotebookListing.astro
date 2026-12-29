@@ -51,14 +51,24 @@ const t = ui[lang]
 const collectionKey = lang === 'en' ? 'collections' : 'colecciones'
 const chipId = (id: string) => id.replace(/^\d{4}-\d{2}-\d{2}-/, '')
 
-const collections = await getCollection(collectionKey)
 const url = Astro.url
 const hasQuery = url.searchParams.has('q') || url.searchParams.has('collection')
+
+const allNotes = await getPublishedNotes(lang)
+// Only collections with at least one published note get a chip; the set stays
+// the same whatever filter is active, so "All" always brings every chip back
+const usedCollections = new Set(
+  allNotes.flatMap(note =>
+    (note.data.collections ?? []).map(ref => chipId(ref.id)),
+  ),
+)
+const collections = (await getCollection(collectionKey)).filter(col =>
+  usedCollections.has(chipId(col.id)),
+)
 
 let initialHtml = ''
 let initialTotal = 0
 if (!hasQuery) {
-  const allNotes = await getPublishedNotes(lang)
   const result = runSearch(allNotes, {
     lang,
     page: 1,

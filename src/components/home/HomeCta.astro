@@ -10,7 +10,7 @@ const { translatePath } = useTranslatedPath(lang)
 <section class="home-cta full-width" data-track-section="home_cta">
   <div class="inner">
     <p>{t('cta.description')}</p>
-    <a class="bp-btn bp-btn--lg on-brass" href={translatePath('notebook', lang)}>{t('cta.action')}</a>
+    <a class="bp-btn on-brass" href={translatePath('notebook', lang)}>{t('cta.action')}</a>
   </div>
 </section>
 
@@ -33,6 +33,7 @@ const { translatePath } = useTranslatedPath(lang)
 
   p {
     font-family: var(--site-font-display);
+    font-weight: var(--site-font-display-weight);
     font-size: clamp(2.25rem, 4.4vw, 3.5rem);
     line-height: 1.05;
     max-width: 16ch;

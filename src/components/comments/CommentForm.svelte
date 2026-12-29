@@ -148,7 +148,7 @@ async function handleSubmit(e: Event) {
         >{t.cancel}</button
       >
     {/if}
-    <button type="submit" disabled={!canSubmit} class="bp-btn bp-btn--sm">
+    <button type="submit" disabled={!canSubmit} class="bp-btn bp-btn--sm site-btn--glint">
       {isSubmitting ? "…" : t.post}
     </button>
   </div>

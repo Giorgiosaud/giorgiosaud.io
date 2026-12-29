@@ -77,7 +77,6 @@ function renderResults(
   data: SearchResponse,
   container: HTMLElement,
   noResultsText: string,
-  chipEls: NodeListOf<HTMLButtonElement>,
   lang: 'en' | 'es',
 ): void {
   const countEl = document.getElementById('results-count')
@@ -87,20 +86,11 @@ function renderResults(
   }
   if (data.results.length === 0) {
     container.innerHTML = `<li class="no-results"><p>${noResultsText}</p></li>`
-    chipEls.forEach(chip => {
-      chip.hidden = chip.dataset.collectionChip !== ''
-    })
     return
   }
   container.innerHTML = data.results
     .map(note => renderNoteRow(note, lang))
     .join('')
-
-  const presentCollections = new Set(data.results.flatMap(n => n.collections))
-  chipEls.forEach(chip => {
-    const id = chip.dataset.collectionChip ?? ''
-    chip.hidden = id !== '' && !presentCollections.has(id)
-  })
 }
 
 /** Pages to show: first, last, current ±1; gaps become `null` (ellipsis). */
@@ -235,7 +225,7 @@ export function initNotebookSearch(options: {
         lang,
       })
       if (!skipResults) {
-        renderResults(data, resultsEl, options.noResultsText, chipEls, lang)
+        renderResults(data, resultsEl, options.noResultsText, lang)
       }
       if (paginationEl) {
         renderPagination(

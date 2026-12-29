@@ -166,7 +166,7 @@ function goBack() {
   <div class="container" bind:this={containerRef}>
     <button
       type="button"
-      class="bp-btn bp-btn--sm signin-trigger"
+      class="bp-btn bp-btn--sm site-btn--glint signin-trigger"
       onclick={() => (showMenu = !showMenu)}
       aria-expanded={showMenu}
       aria-haspopup="true"

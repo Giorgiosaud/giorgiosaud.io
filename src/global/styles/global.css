@@ -73,12 +73,12 @@
     color: var(--bp-color-text);
   }
 
-  /* Display serif for the top three levels; Gloock has a single weight */
+  /* Display face for the top three levels (Bricolage Grotesque 600) */
   h1,
   h2,
   h3 {
     font-family: var(--site-font-display);
-    font-weight: var(--bp-font-weight-regular);
+    font-weight: var(--site-font-display-weight);
     line-height: 1.1;
   }
 
