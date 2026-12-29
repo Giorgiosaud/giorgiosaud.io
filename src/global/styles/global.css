@@ -173,4 +173,86 @@
       transform: translateX(0) scale(1);
     }
   }
+
+  /* Typed selfHealing code: the letters land one by one in gold, a glint
+     sweeps them, the title fades in, then the note opens (selfheal-keys.ts) */
+  .selfheal-magic {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--bp-space-4);
+    padding: var(--bp-space-6);
+    background: color-mix(
+      in srgb,
+      var(--site-color-ground-dark) 0%,
+      transparent
+    );
+    color: var(--site-color-on-dark);
+    text-align: center;
+    transition: background 400ms var(--bp-ease);
+    pointer-events: none;
+
+    &.is-on {
+      background: color-mix(
+        in srgb,
+        var(--site-color-ground-dark) 92%,
+        transparent
+      );
+    }
+  }
+
+  .selfheal-magic__code {
+    display: flex;
+    gap: 0.08em;
+    font-family: var(--bp-font-mono);
+    font-weight: var(--bp-font-weight-medium);
+    font-size: clamp(3rem, 12vw, 8rem);
+    line-height: 1;
+  }
+
+  .selfheal-magic__char {
+    background-image: linear-gradient(
+      100deg,
+      var(--site-color-main) 40%,
+      var(--site-color-glint) 50%,
+      var(--site-color-main) 60%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+
+  .is-on .selfheal-magic__char {
+    animation:
+      selfheal-land 380ms var(--bp-ease) calc(var(--i) * 70ms) forwards,
+      site-text-glint 900ms var(--bp-ease) 520ms forwards;
+  }
+
+  .selfheal-magic__title {
+    max-width: 36ch;
+    font-family: var(--site-font-display);
+    font-weight: var(--site-font-display-weight);
+    font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+    line-height: 1.25;
+    opacity: 0;
+    transition: opacity 400ms var(--bp-ease) 650ms;
+  }
+
+  .is-on .selfheal-magic__title {
+    opacity: 1;
+  }
+
+  @keyframes selfheal-land {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }

@@ -86,6 +86,11 @@ type AnalyticsEvent =
       note_id: string
       lang: Lang
     }
+  | {
+      event: 'selfheal_typed'
+      code: string
+      lang: Lang
+    }
 
 export type AuthMethod = 'email' | 'passkey' | 'github' | 'google' | 'facebook'
 
