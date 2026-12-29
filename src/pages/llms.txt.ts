@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content'
+import { SKILLS, skillPath } from '@helpers/skills'
 import type { APIRoute } from 'astro'
 
 export const GET: APIRoute = async () => {
@@ -16,6 +17,14 @@ export const GET: APIRoute = async () => {
 Every note is available in two formats:
 - HTML: \`/notebook/{slug}\`
 - Markdown: \`/notebook/{slug}.md\` — served with \`Content-Type: text/markdown; charset=utf-8\`
+
+## Skills
+
+Implementation notes that ship a SKILL.md for agents (read it, analyze it, ask the user before applying):
+${sorted
+  .filter(n => n.data.selfHealing in SKILLS.en)
+  .map(n => `- [${n.data.title}](${skillPath(n.data.selfHealing)})`)
+  .join('\n')}
 
 ## Notes
 ${sorted.map(n => `- [${n.data.title}](/notebook/${n.id}.md): ${n.data.description || ''}`).join('\n')}

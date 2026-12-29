@@ -91,6 +91,12 @@ type AnalyticsEvent =
       code: string
       lang: Lang
     }
+  | {
+      event: 'skill_action'
+      note_id: string
+      action: 'copy_prompt' | 'view'
+      lang: Lang
+    }
 
 export type AuthMethod = 'email' | 'passkey' | 'github' | 'google' | 'facebook'
 
