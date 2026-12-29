@@ -41,6 +41,8 @@ self.addEventListener('push', event => {
       badge: '/favicon.svg',
       data: data.data,
       tag: data.tag,
+      // Admin messages ask to stay on screen; new-post broadcasts close on their own
+      requireInteraction: data.requireInteraction === true,
     }),
   )
 })

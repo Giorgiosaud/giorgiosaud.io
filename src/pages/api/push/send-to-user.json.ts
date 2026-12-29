@@ -71,6 +71,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       body: messageBody,
       icon: '/favicon.svg',
       tag: `admin-notify-${Date.now()}`,
+      requireInteraction: true,
       data: {
         url: url || '/',
         type: 'admin-notification',
