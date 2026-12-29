@@ -27,7 +27,7 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
   data-note-to-self={JSON.stringify(lines)}
 >
   <span class="label">{label}</span>
-  <p class="line">{lines[0]}</p>
+  <p class="line"><span class="marker">{lines[0]}</span></p>
 </aside>
 
 <script>
@@ -38,7 +38,7 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
     if (lines.length === 0) return
     const line = lines[Math.floor(Math.random() * lines.length)]
     all.forEach(el => {
-      const p = el.querySelector('.line')
+      const p = el.querySelector('.marker')
       if (p) p.textContent = line
     })
   }
@@ -63,14 +63,53 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
     color: var(--bp-color-text-muted);
   }
 
+  /* Highlighter: a brass marker stroke behind the words (midnight text on
+     brass is 7.6:1 in both modes). It draws in from the left when the note
+     scrolls into view; static where scroll timelines or motion are off. */
   .line {
     margin: 0;
     font-family: var(--site-font-display);
     font-weight: var(--site-font-display-weight);
     font-size: 1.0625rem;
-    line-height: 1.35;
-    color: var(--bp-color-text);
+    line-height: 1.5;
     text-wrap: pretty;
+  }
+
+  .marker {
+    color: var(--bp-primary-fg);
+    padding: 0.05em 0.25em;
+    background-image: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--site-color-main) 85%, transparent),
+      var(--site-color-main) 8%,
+      var(--site-color-main) 92%,
+      color-mix(in srgb, var(--site-color-main) 80%, transparent)
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .marker {
+        animation: marker-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 35%;
+      }
+    }
+  }
+
+  @keyframes marker-draw {
+    from {
+      background-size: 0% 100%;
+      color: var(--bp-color-text);
+    }
+    to {
+      background-size: 100% 100%;
+      color: var(--bp-primary-fg);
+    }
   }
 
   @media (width < 64rem) {
@@ -96,7 +135,6 @@ const label = lang === 'es' ? 'Nota para mí' : 'Note to self'
 
     .line {
       font-size: 0.9375rem;
-      color: var(--site-color-on-dark);
     }
   }
 </style>
