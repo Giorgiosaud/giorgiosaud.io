@@ -44,3 +44,6 @@ worker-configuration.d.ts
 !.dev.vars.example
 !.env.example
 .cloudflare/
+
+# Posts to announce, written by notifyNewPosts.ts --plan during the deploy
+.notify-plan.json

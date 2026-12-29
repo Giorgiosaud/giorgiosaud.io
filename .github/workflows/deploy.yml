@@ -43,13 +43,12 @@ jobs:
           GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
           TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
           VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
-      - name: Notify new posts
-        # Runs before the deploy: a note counts as new while its URL still returns 404
-        run: bun scripts/notifyNewPosts.ts
+      - name: Plan new-post notifications
+        # Before the deploy: a note counts as new while its URL still returns 404.
+        # Saves the list in .notify-plan.json; nothing is sent yet.
+        run: bun scripts/notifyNewPosts.ts --plan
         env:
           SITE_URL: https://giorgiosaud.io
-          # Must match the Worker secret with the same name (checked by the broadcast endpoint)
-          NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
       # The cf CLI needs Node.js 22.18+ (it does not run on Bun)
       - uses: actions/setup-node@v5
         with:
@@ -60,3 +59,11 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Notify new posts
+        # After the deploy: reads the plan, waits until each post answers 200, then
+        # broadcasts. Skipped when the deploy fails, so no push points at a missing page.
+        run: bun scripts/notifyNewPosts.ts --send
+        env:
+          SITE_URL: https://giorgiosaud.io
+          # Must match the Worker secret with the same name (checked by the broadcast endpoint)
+          NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
